@@ -67,8 +67,8 @@
   /* 배송 방식 — 국내 3종 + 해외우편(이메일 문의) */
   var SHIPPING = {
     post: { id: 'post', fee: 1200, maxQty: 1 },
-    registered: { id: 'registered', fee: 1800, maxQty: 3 },
-    cu: { id: 'cu', fee: 1800, maxQty: Infinity },
+    registered: { id: 'registered', fee: 2000, maxQty: 3 },
+    cu: { id: 'cu', fee: 2000, maxQty: Infinity },
     intl: { id: 'intl', fee: 0, maxQty: Infinity }
   };
   var SHIP_IDS = ['post', 'registered', 'cu', 'intl'];

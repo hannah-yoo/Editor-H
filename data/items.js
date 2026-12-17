@@ -92,7 +92,7 @@ window.STORE_ITEMS = [
     id: 'jang-4',
     series: '《장, 장, 장.》',
     title: '제4권호',
-    description: '2027년 발간 예정 · 지금은 주문할 수 없습니다.',
+    description: '2027년 발간 예정.',
     price: 6000,
     originalPrice: 8000,
     bundle: true,
@@ -111,7 +111,7 @@ window.STORE_ITEMS = [
     en: {
       series: '《Wardrobes, Yards, Records》',
       title: 'Issue 04',
-      description: 'Publishing in 2027 · not available to order yet.',
+      description: 'Publishing in 2027.',
       cover: {
         kicker: 'ISSUE 04',
         title: '홈마로 살아남기',

@@ -16,7 +16,7 @@ var SHEET_ID = '1ChJ5RmJT-QskmwfUseEF-6MJxuJdUOChishqufoKcS0'; // 인디 잡지 
 var ORDER_SHEET = '판매내역';
 var INQUIRY_SHEET = '문의내역';
 
-/* 판매내역 (18열) */
+/* 판매내역 (19열) */
 var ORDER_HEADERS = [
   '주문일시',
   '주문번호',
@@ -35,7 +35,8 @@ var ORDER_HEADERS = [
   '요청사항',
   '입금확인',
   '배송상태',
-  '운송장번호'
+  '운송장번호',
+  '묶음할인'
 ];
 
 var O = {
@@ -56,7 +57,8 @@ var O = {
   memo: 14,
   depositStatus: 15,
   shippingStatus: 16,
-  tracking: 17
+  tracking: 17,
+  discount: 18
 };
 
 /* 문의내역 (9열) */
@@ -125,6 +127,7 @@ function appendOrder_(data) {
     row[O.email] = data.email || '';
     row[O.depositDate] = data.depositDate || '';
     row[O.memo] = data.memo || '';
+    row[O.discount] = data.discount || 0;
     row[O.depositStatus] = '확인요청';
     row[O.shippingStatus] = '접수';
     row[O.tracking] = '';
@@ -305,6 +308,11 @@ function ensureHeader_(sheet, headers) {
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
     sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
     sheet.setFrozenRows(1);
+    return;
+  }
+  /* 이미 쓰던 시트에 열이 늘어난 경우(예: 묶음할인) 빈 머리글만 채웁니다 */
+  for (var c = 0; c < headers.length; c++) {
+    if (!String(firstRow[c] || '').trim()) sheet.getRange(1, c + 1).setValue(headers[c]);
   }
 }
 

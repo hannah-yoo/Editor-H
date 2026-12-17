@@ -54,6 +54,8 @@
       seriesEn: en.series || item.series || '',
       titleEn: en.title || item.title || '',
       descEn: en.description || item.description || '',
+      bundle: item.bundle === true,
+      comingSoon: item.comingSoon === true,
       price: Number(item.price) || 0,
       originalPrice: Number(item.originalPrice) || Number(item.price) || 0,
       slides: images,
@@ -70,6 +72,9 @@
     intl: { id: 'intl', fee: 0, maxQty: Infinity }
   };
   var SHIP_IDS = ['post', 'registered', 'cu', 'intl'];
+
+  /* 묶음 할인 — 3권마다 2,000원 · 5권마다 3,000원, 가장 유리한 조합으로 계산 */
+  var BUNDLE_RULES = [{ qty: 5, off: 3000 }, { qty: 3, off: 2000 }];
 
   function shipName(id) { return t('ship.' + id + '.name'); }
   function shipDesc(id) { return t('ship.' + id + '.desc'); }
@@ -115,9 +120,11 @@
       var cover = (isEn() && p.coverEn) ? p.coverEn : p.cover;
       var hasCoverArt = !gallery.length && !!cover;
       var isGallery = gallery.length > 1;
-      var badge = isGallery
-        ? '<span class="badge">' + esc(t('card.badge')) + '</span>'
-        : '<span class="badge badge-quiet">' + esc(t('card.badge')) + '</span>';
+      var badge = p.comingSoon
+        ? '<span class="badge badge-soon">' + esc(t('card.comingSoon')) + '</span>'
+        : (isGallery
+          ? '<span class="badge">' + esc(t('card.badge')) + '</span>'
+          : '<span class="badge badge-quiet">' + esc(t('card.badge')) + '</span>');
       var off = Math.round((1 - p.price / p.originalPrice) * 1000) / 10;
       var label = productLabel(p);
 
@@ -146,7 +153,7 @@
           return '<span>' + esc(line) + '</span>';
         }).join('');
         slides = '<figure class="slide is-active">' +
-            '<div class="cover-art cover-art-' + esc(cover.theme || 'paper') + '">' +
+            '<div class="cover-art cover-art-' + esc(cover.theme || 'paper') + (cover.big ? ' is-big' : '') + '">' +
               '<div class="cover-top"><span class="cover-kicker">' + esc(cover.kicker || '') + '</span></div>' +
               '<div class="cover-mid">' +
                 '<p class="cover-title">' + lines + '</p>' +
@@ -177,16 +184,18 @@
             '<div class="card-price">' +
               '<span class="price-now">' + won(p.price) + '</span>' +
               '<span class="price-was">' + won(p.originalPrice) + '</span>' +
-              '<span class="price-off">' + esc(t('card.off', { n: off })) + '</span>' +
+              (p.comingSoon ? '' : '<span class="price-off">' + esc(t('card.off', { n: off })) + '</span>') +
             '</div>' +
-            '<div class="card-buy">' +
-              '<div class="qty">' +
-                '<button type="button" class="qty-btn qty-minus" data-id="' + p.id + '" aria-label="' + esc(t('card.ariaMinus', { name: label })) + '" disabled>−</button>' +
-                '<span class="qty-value" data-qty-for="' + p.id + '" aria-live="polite">0</span>' +
-                '<button type="button" class="qty-btn qty-plus" data-id="' + p.id + '" aria-label="' + esc(t('card.ariaPlus', { name: label })) + '">+</button>' +
-              '</div>' +
-              '<p class="card-picked" data-picked-for="' + p.id + '"></p>' +
-            '</div>' +
+            (p.comingSoon
+              ? '<div class="card-buy card-buy-soon"><p class="card-soon">' + esc(t('card.comingSoonNote')) + '</p></div>'
+              : '<div class="card-buy">' +
+                  '<div class="qty">' +
+                    '<button type="button" class="qty-btn qty-minus" data-id="' + p.id + '" aria-label="' + esc(t('card.ariaMinus', { name: label })) + '" disabled>−</button>' +
+                    '<span class="qty-value" data-qty-for="' + p.id + '" aria-live="polite">0</span>' +
+                    '<button type="button" class="qty-btn qty-plus" data-id="' + p.id + '" aria-label="' + esc(t('card.ariaPlus', { name: label })) + '">+</button>' +
+                  '</div>' +
+                  '<p class="card-picked" data-picked-for="' + p.id + '"></p>' +
+                '</div>') +
           '</div>' +
         '</article>';
     }).join('');
@@ -329,9 +338,35 @@
     return ship.fee;
   }
 
-  function grandTotal() { return subtotal() + shippingFee(); }
+  /* 묶음 할인 대상 권수 (《장, 장, 장.》처럼 bundle: true 인 상품만) */
+  function bundleQty() {
+    return PRODUCTS.reduce(function (sum, p) {
+      return p.bundle ? sum + (cart[p.id] || 0) : sum;
+    }, 0);
+  }
+
+  /* 3권 2,000원 · 5권 3,000원을 가장 유리하게 조합한 할인 금액 */
+  function bundleDiscount() {
+    var qty = bundleQty();
+    if (qty < 3) return 0;
+    var best = [0];
+    for (var n = 1; n <= qty; n++) {
+      var value = best[n - 1] || 0;
+      BUNDLE_RULES.forEach(function (rule) {
+        if (n >= rule.qty) value = Math.max(value, (best[n - rule.qty] || 0) + rule.off);
+      });
+      best[n] = value;
+    }
+    return Math.min(best[qty], subtotal());
+  }
+
+  function payableItems() { return subtotal() - bundleDiscount(); }
+
+  function grandTotal() { return payableItems() + shippingFee(); }
 
   function setQty(id, qty) {
+    var picked = productById(id);
+    if (!picked || picked.comingSoon) return;  /* 발간 예정 권호는 담기지 않습니다 */
     var next = Math.max(0, Math.min(99, qty));
     if (next === 0) delete cart[id]; else cart[id] = next;
     updateAll();
@@ -358,6 +393,7 @@
 
   function updateCards() {
     PRODUCTS.forEach(function (p) {
+      if (p.comingSoon) return;
       var q = cart[p.id] || 0;
       var valueEl = $('[data-qty-for="' + p.id + '"]');
       var minusEl = $('.qty-minus[data-id="' + p.id + '"]');
@@ -481,8 +517,11 @@
         }).join('')
       : '<li class="summary-empty">' + esc(t('summary.empty')) + '</li>';
 
+    var discount = bundleDiscount();
     if (els.summaryItems) els.summaryItems.innerHTML = html;
     if (els.sumSubtotal) els.sumSubtotal.textContent = won(subtotal());
+    if (els.sumDiscountRow) els.sumDiscountRow.hidden = discount <= 0;
+    if (els.sumDiscount) els.sumDiscount.textContent = '-' + won(discount);
     if (els.sumShipping) {
       var shipId = selectedShippingId();
       if (shipId === 'intl') els.sumShipping.textContent = t('summary.shipQuoted');
@@ -498,6 +537,10 @@
     if (els.payBreakdown) {
       if (selectedShippingId() === 'intl') {
         els.payBreakdown.textContent = t('summary.shipQuoted');
+      } else if (discount > 0) {
+        els.payBreakdown.textContent = t('form.payBreakdownSale', {
+          gross: won(subtotal()), discount: won(discount), ship: won(shippingFee())
+        });
       } else if (shippingFee() > 0) {
         els.payBreakdown.textContent = t('form.payBreakdown', { sub: won(subtotal()), ship: won(shippingFee()) });
       } else {
@@ -658,6 +701,8 @@
         (els.address2.value.trim() ? ' ' + els.address2.value.trim() : '');
     }
 
+    var gross = subtotal();
+    var discount = bundleDiscount();
     var name = els.name.value.trim();
     return {
       orderNo: orderNumber(),
@@ -670,11 +715,13 @@
       items: items,
       itemsText: items.map(function (it) { return it.name + ' ×' + it.qty; }).join(' / '),
       totalQty: totalQty(),
-      subtotal: subtotal(),
+      subtotal: gross - discount,   /* 시트의 상품금액 = 묶음 할인을 반영한 금액 */
+      grossSubtotal: gross,
+      discount: discount,
       shippingId: shipId,
       shippingMethod: shipName(shipId),
       shippingFee: ship.fee,
-      total: subtotal() + ship.fee,
+      total: gross - discount + ship.fee,
       dropoff: dropoff,
       memo: els.memo.value.trim()
     };
@@ -785,9 +832,14 @@
 
     els.confirmOrderNo.textContent = payload.orderNo;
     els.confirmAmount.textContent = won(payload.total);
-    els.confirmBreakdown.textContent = t('form.payBreakdown', {
-      sub: won(payload.subtotal), ship: won(payload.shippingFee)
-    });
+    var saving = Number(payload.discount) || 0;
+    els.confirmBreakdown.textContent = saving > 0
+      ? t('confirm.breakdownSale', {
+          gross: won(payload.grossSubtotal || (payload.subtotal + saving)),
+          discount: won(saving),
+          ship: won(payload.shippingFee)
+        })
+      : t('confirm.breakdown', { sub: won(payload.subtotal), ship: won(payload.shippingFee) });
     els.confirmBank.textContent = bankLine();
     var depositorLine = els.confirmDepositorLine;
     if (depositorLine) {
@@ -837,7 +889,8 @@
       o.items.map(function (it) { return '· ' + it.name + ' ×' + it.qty + ' — ' + won(it.amount); }).join('\n'),
       '',
       t('meta.copies') + ': ' + t('meta.copiesValue', { n: o.totalQty }),
-      t('summary.subtotal') + ': ' + won(o.subtotal),
+      t('summary.subtotal') + ': ' + won(o.grossSubtotal || (o.subtotal + (Number(o.discount) || 0))),
+      Number(o.discount) > 0 ? t('summary.discount') + ': -' + won(o.discount) : null,
       t('meta.shipping') + ': ' + o.shippingMethod,
       t('summary.shipping') + ': ' + won(o.shippingFee),
       t('meta.total') + ': ' + won(o.total),
@@ -847,7 +900,7 @@
       '',
       t('confirm.bank') + ': ' + bankLine() + ' (' + t('bank.holder') + ' ' + bankHolder() + ')'
     ];
-    return lines.join('\n');
+    return lines.filter(function (line) { return line !== null; }).join('\n');
   }
 
   /* ---------------------------------------------------------------------
@@ -1334,6 +1387,8 @@
     els.sumShipping = document.getElementById('sum-shipping');
     els.sumTotal = document.getElementById('sum-total');
     els.sumCount = document.getElementById('sum-count');
+    els.sumDiscountRow = document.getElementById('sum-discount-row');
+    els.sumDiscount = document.getElementById('sum-discount');
     els.submitTotal = document.getElementById('submit-total');
     els.cartBar = document.getElementById('cart-bar');
     els.barQty = document.getElementById('bar-qty');

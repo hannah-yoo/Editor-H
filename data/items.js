@@ -17,6 +17,9 @@
      originalPrice 정가 (원, 취소선으로 표시)
      images        미리보기 이미지 경로 목록 (2초마다 자동으로 넘어갑니다)
      cover         이미지가 없을 때 보여 줄 글자 표지 (images가 비어 있을 때만 사용)
+                   cover.big: true → 표지 제목을 크게 (신간 예고용)
+     bundle        true → 묶음 할인(3권 2,000원 · 5권 3,000원)에 포함
+     comingSoon    true → 주문 불가 (수량 버튼 대신 발간 예정 안내)
      en            영문 페이지(?lang=en)에서 쓸 값. 비워 두면 위 한글 값이 그대로 쓰입니다.
                    en: { series, title, description, cover: { title, sub, note } }
    ========================================================================== */
@@ -29,6 +32,7 @@ window.STORE_ITEMS = [
     description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
     price: 6000,
     originalPrice: 8000,
+    bundle: true,
     images: [
       'assets/items/jang-1/01.webp',
       'assets/items/jang-1/02.webp',
@@ -37,7 +41,7 @@ window.STORE_ITEMS = [
       'assets/items/jang-1/05.webp'
     ],
     en: {
-      series: '《Jang, Jang, Jang.》',
+      series: '《Wardrobes, Yards, Records》',
       title: 'Issue 01',
       description: '5 preview pages · advances automatically every 2 seconds.'
     }
@@ -49,6 +53,7 @@ window.STORE_ITEMS = [
     description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
     price: 6000,
     originalPrice: 8000,
+    bundle: true,
     images: [
       'assets/items/jang-2/01.webp',
       'assets/items/jang-2/02.webp',
@@ -57,7 +62,7 @@ window.STORE_ITEMS = [
       'assets/items/jang-2/05.webp'
     ],
     en: {
-      series: '《Jang, Jang, Jang.》',
+      series: '《Wardrobes, Yards, Records》',
       title: 'Issue 02',
       description: '5 preview pages · advances automatically every 2 seconds.'
     }
@@ -69,6 +74,7 @@ window.STORE_ITEMS = [
     description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
     price: 6000,
     originalPrice: 8000,
+    bundle: true,
     images: [
       'assets/items/jang-3/01.webp',
       'assets/items/jang-3/02.webp',
@@ -77,7 +83,7 @@ window.STORE_ITEMS = [
       'assets/items/jang-3/05.webp'
     ],
     en: {
-      series: '《Jang, Jang, Jang.》',
+      series: '《Wardrobes, Yards, Records》',
       title: 'Issue 03',
       description: '5 preview pages · advances automatically every 2 seconds.'
     }
@@ -86,27 +92,31 @@ window.STORE_ITEMS = [
     id: 'jang-4',
     series: '《장, 장, 장.》',
     title: '제4권호',
-    description: '표지 이미지 준비 중 · 미리보기는 곧 올라갑니다.',
+    description: '2027년 발간 예정 · 지금은 주문할 수 없습니다.',
     price: 6000,
     originalPrice: 8000,
+    bundle: true,
+    comingSoon: true,
     /* 이미지가 준비되면 assets/items/jang-4/ 에 넣고 아래처럼 채우세요.
        images: ['assets/items/jang-4/01.webp']  */
     images: [],
     cover: {
       theme: 'paper',
-      kicker: 'INDEPENDENT MAGAZINE',
-      title: '장, 장, 장.',
-      sub: '제4권호',
-      note: '표지 이미지 준비 중'
+      big: true,
+      kicker: 'ISSUE 04',
+      title: '홈마로 살아남기',
+      sub: '',
+      note: '2027 Coming Soon'
     },
     en: {
-      series: '《Jang, Jang, Jang.》',
+      series: '《Wardrobes, Yards, Records》',
       title: 'Issue 04',
-      description: 'Cover coming soon · previews will follow.',
+      description: 'Publishing in 2027 · not available to order yet.',
       cover: {
-        title: 'Jang, Jang, Jang.',
-        sub: 'Issue 04',
-        note: 'Cover coming soon'
+        kicker: 'ISSUE 04',
+        title: '홈마로 살아남기',
+        sub: '',
+        note: '2027 Coming Soon'
       }
     }
   },
@@ -114,7 +124,7 @@ window.STORE_ITEMS = [
     id: 'blue-things',
     series: '《내가 믿지 못한 푸른 것들》',
     title: '',
-    description: '표지 이미지 준비 중 · 표지가 준비되면 이 자리에 들어갑니다.',
+    description: '한동안 판매를 쉬고 있습니다.',
     price: 5000,
     originalPrice: 6000,
     /* 지금은 사이트에 보이지 않게 해 둡니다.
@@ -128,15 +138,15 @@ window.STORE_ITEMS = [
       kicker: 'EDITOR H',
       title: '내가 믿지 못한\n푸른 것들',
       sub: '',
-      note: '표지 이미지 준비 중'
+      note: ''
     },
     en: {
       series: '《Blue Things I Couldn’t Believe》',
       title: '',
-      description: 'Cover coming soon · it will take this place once the cover is ready.',
+      description: 'Not on sale for a while.',
       cover: {
         title: 'Blue Things\nI Couldn’t Believe',
-        note: 'Cover coming soon'
+        note: ''
       }
     }
   }

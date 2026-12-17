@@ -34,7 +34,7 @@
   var INK_SOFT = '#2D2924';   /* 작은 안내 글자 */
   var ZIP_INK = '#181816';    /* 우편번호 상자 테두리·글자 */
   var RULE = '#6E675C';       /* 칸을 나누는 선 */
-  var CUT = '#8C8477';        /* 재단선 */
+  var CUT = '#D8D8D8';        /* 재단선 — 거의 보이지 않을 만큼 연하게 */
 
   var state = {
     orders: [],
@@ -900,7 +900,7 @@
 
     if (prefs.guide) {
       out.push('<rect x="0.15" y="0.15" width="' + n(W - 0.3) + '" height="' + n(H - 0.3) +
-        '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.16" stroke-dasharray="1.4 1.4"/>');
+        '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.15" stroke-opacity="0.55" stroke-dasharray="1.4 1.4"/>');
     }
 
     /* ---------- 보내는 사람 ---------- */
@@ -1020,7 +1020,7 @@
 
     if (opts.guide) {
       out.push('<rect x="0.15" y="0.15" width="' + n(W - 0.3) + '" height="' + n(H - 0.3) +
-        '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.16" stroke-dasharray="1.4 1.4"/>');
+        '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.15" stroke-opacity="0.55" stroke-dasharray="1.4 1.4"/>');
     }
 
     var name = String(sender.name || '').trim() || '보내는 사람';

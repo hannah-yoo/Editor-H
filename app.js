@@ -11,6 +11,7 @@
   var BANK = CONFIG.BANK || { name: '우리은행', account: '1002-758-265291', holder: '유해나' };
   var CONTACT = CONFIG.CONTACT || { email: 'editor.h.books@gmail.com' };
   var CONTACT_EMAIL = CONTACT.email || 'editor.h.books@gmail.com';
+  var PAY = CONFIG.PAY || {};
   var APPS_SCRIPT_URL = (CONFIG.APPS_SCRIPT_URL || '').trim();
 
   var I18N = window.EditorHI18n || {
@@ -413,6 +414,7 @@
   function updateAll() {
     applyBank();
     updateCards();
+    updatePrices();
     updateShippingState();
     updateSummary();
     updateCartBar();
@@ -443,6 +445,18 @@
       if (plusEl) plusEl.disabled = q >= 99;
       if (pickedEl) pickedEl.textContent = q > 0 ? t('card.picked', { n: q }) : '';
       if (card) card.classList.toggle('is-picked', q > 0);
+    });
+  }
+
+  /* 통화를 바꾸면 카드의 가격도 그 통화로 다시 씁니다. */
+  function updatePrices() {
+    PRODUCTS.forEach(function (p) {
+      var card = $('.card[data-id="' + p.id + '"]');
+      if (!card) return;
+      var now = $('.price-now', card);
+      var was = $('.price-was', card);
+      if (now) now.textContent = won(p.price);
+      if (was) was.textContent = won(p.originalPrice);
     });
   }
 
@@ -1392,6 +1406,63 @@
   }
 
   /* ---------------------------------------------------------------------
+     7-1. 해외 결제 (Venmo · 支付宝) — 누르면 상세가 열립니다
+     --------------------------------------------------------------------- */
+  function applyPay() {
+    var venmo = String(PAY.VENMO || '').trim();
+    var node = document.getElementById('venmo-id');
+    if (node && venmo) node.textContent = venmo;
+    var qr = document.getElementById('alipay-qr-img');
+    if (qr && PAY.ALIPAY_QR) qr.setAttribute('data-qr-src', PAY.ALIPAY_QR);
+  }
+
+  function bindPayMethods() {
+    var wrap = document.querySelector('[data-pay-methods]');
+    if (!wrap) return;
+    var buttons = $$('[data-pay-toggle]', wrap);
+    var panels = $$('[data-pay-panel]', wrap);
+    var qr = document.getElementById('alipay-qr-img');
+    var qrEmpty = wrap.querySelector('[data-qr-empty]');
+    var qrRequested = false;
+
+    /* QR 은 支付宝 패널을 처음 열 때만 불러옵니다. */
+    function loadQr() {
+      if (!qr || qrRequested) return;
+      qrRequested = true;
+      qr.addEventListener('load', function () {
+        qr.hidden = false;
+        if (qrEmpty) qrEmpty.hidden = true;
+      });
+      qr.addEventListener('error', function () {
+        qr.hidden = true;
+        if (qrEmpty) qrEmpty.hidden = false;
+      });
+      var src = qr.getAttribute('data-qr-src');
+      if (src) qr.src = src;
+    }
+
+    function setOpen(name) {
+      buttons.forEach(function (btn) {
+        var on = btn.getAttribute('data-pay-toggle') === name;
+        btn.classList.toggle('is-open', on);
+        btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-pay-panel') !== name;
+      });
+      if (name === 'alipay') loadQr();
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-pay-toggle');
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+        setOpen(isOpen ? null : name);   /* 다시 누르면 접히고, 다른 로고를 누르면 그쪽으로 바뀝니다 */
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      7-2. 문의하기 모달
      --------------------------------------------------------------------- */
   function bindInquiry() {
@@ -1601,9 +1672,17 @@
       });
     }
 
+    applyPay();
     bindCopyButtons();
+    bindPayMethods();
     bindInquiry();
     updateAll();
+
+    /* 통화가 바뀌면 금액을 그 통화로 다시 그립니다. */
+    I18N.onCurrency(function () {
+      updatePrices();
+      updateAll();
+    });
 
     /* 언어가 바뀌면 사전으로 다시 그리는 부분 */
     I18N.onChange(function () {

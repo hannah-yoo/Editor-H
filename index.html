@@ -31,14 +31,24 @@
       <a href="#guide" data-i18n="nav.guide">안내</a>
       <button type="button" class="nav-btn" data-inquiry-open data-i18n="nav.inquiry">문의</button>
     </nav>
-    <div class="lang-switch" role="group" aria-label="언어 선택" data-i18n-aria="a11y.lang">
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KR</button>
-      <span class="lang-sep" aria-hidden="true">/</span>
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-      <span class="lang-sep" aria-hidden="true">/</span>
-      <button type="button" class="lang-btn lang-btn-cjk" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
-      <span class="lang-sep" aria-hidden="true">/</span>
-      <button type="button" class="lang-btn lang-btn-cjk" data-lang="ja" aria-pressed="false" lang="ja">JP</button>
+    <div class="header-tools">
+      <!-- 표시 통화 — 실제 결제는 원화(KRW) 기준, USD·CNY 는 참고 환산 -->
+      <div class="currency-switch" role="group" aria-label="통화 선택" data-i18n-aria="a11y.currency">
+        <button type="button" class="cur-btn is-active" data-currency="KRW" aria-pressed="true"><span class="cur-sym" aria-hidden="true">₩</span>KRW</button>
+        <span class="cur-sep" aria-hidden="true">·</span>
+        <button type="button" class="cur-btn" data-currency="USD" aria-pressed="false"><span class="cur-sym" aria-hidden="true">$</span>USD</button>
+        <span class="cur-sep" aria-hidden="true">·</span>
+        <button type="button" class="cur-btn" data-currency="CNY" aria-pressed="false"><span class="cur-sym" aria-hidden="true">¥</span>CNY</button>
+      </div>
+      <div class="lang-switch" role="group" aria-label="언어 선택" data-i18n-aria="a11y.lang">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KR</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn lang-btn-cjk" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn lang-btn-cjk" data-lang="ja" aria-pressed="false" lang="ja">JP</button>
+      </div>
     </div>
   </div>
 </header>
@@ -116,6 +126,7 @@
               <div class="summary-row summary-total"><span data-i18n="summary.total">총 결제금액</span><span id="sum-total">0원</span></div>
             </div>
             <p class="summary-count" id="sum-count">총 0권</p>
+            <p class="currency-note" data-currency-note data-i18n="currency.note" hidden>기준: KRW · 참고용 환산 금액 · 실제 해외 결제 시 최종 금액 안내</p>
           </div>
 
           <div class="panel panel-bank" id="bank-panel" data-domestic>
@@ -165,7 +176,7 @@
                 <span class="ship-inner">
                   <span class="ship-line">
                     <span class="ship-name" data-i18n="ship.post.name">일반우편</span>
-                    <span class="ship-fee" data-i18n="ship.post.fee">1,200원</span>
+                    <span class="ship-fee" data-i18n-html="ship.post.fee">1,200원</span>
                   </span>
                   <span class="ship-desc" data-desc>추적 불가 · 1권까지만 선택할 수 있어요</span>
                 </span>
@@ -175,7 +186,7 @@
                 <span class="ship-inner">
                   <span class="ship-line">
                     <span class="ship-name" data-i18n="ship.registered.name">준등기</span>
-                    <span class="ship-fee" data-i18n="ship.registered.fee">2,000원</span>
+                    <span class="ship-fee" data-i18n-html="ship.registered.fee">2,000원</span>
                   </span>
                   <span class="ship-desc" data-desc>추적 가능 · 3권까지 선택할 수 있어요</span>
                 </span>
@@ -185,7 +196,7 @@
                 <span class="ship-inner">
                   <span class="ship-line">
                     <span class="ship-name" data-i18n="ship.cu.name">CU끼리택배</span>
-                    <span class="ship-fee" data-i18n="ship.cu.fee">2,000원</span>
+                    <span class="ship-fee" data-i18n-html="ship.cu.fee">2,000원</span>
                   </span>
                   <span class="ship-desc" data-desc>권수 제한 없음 · 받으실 CU 지점으로 배송</span>
                 </span>
@@ -195,7 +206,7 @@
                 <span class="ship-inner">
                   <span class="ship-line">
                     <span class="ship-name" data-i18n="ship.parcel.name">일반택배</span>
-                    <span class="ship-fee" data-i18n="ship.parcel.fee">3,500원</span>
+                    <span class="ship-fee" data-i18n-html="ship.parcel.fee">3,500원</span>
                   </span>
                   <span class="ship-desc" data-desc>권수 제한 없음 · 우편번호·주소로 배송</span>
                 </span>
@@ -302,6 +313,7 @@
                 <span class="pay-bank-holder" data-i18n="form.payHolder">예금주 유해나</span>
                 <button type="button" class="copy-btn copy-btn-line" data-copy-target="pay-bank" data-i18n="form.copyAccount">계좌번호 복사</button>
               </div>
+              <p class="currency-note currency-note-pay" data-currency-note data-i18n="currency.note" hidden>기준: KRW · 참고용 환산 금액 · 실제 해외 결제 시 최종 금액 안내</p>
               <p class="pay-note" data-i18n-html="form.payNote"><strong>위 계좌로 먼저 입금</strong>한 뒤 주문서를 보내 주세요.</p>
             </div>
 
@@ -390,10 +402,10 @@
         <div class="guide-card">
           <h3 data-i18n="guide.shipTitle">배송 방식과 포장·배송비</h3>
           <ul class="guide-list">
-            <li><span class="guide-k" data-i18n="guide.postK">일반우편</span><span class="guide-v" data-i18n="guide.postV">1,200원</span><span class="guide-d" data-i18n="guide.postD">추적 불가 · 1권까지만</span></li>
-            <li><span class="guide-k" data-i18n="guide.regK">준등기</span><span class="guide-v" data-i18n="guide.regV">2,000원</span><span class="guide-d" data-i18n="guide.regD">추적 가능 · 3권까지</span></li>
-            <li><span class="guide-k" data-i18n="guide.cuK">CU끼리택배</span><span class="guide-v" data-i18n="guide.cuV">2,000원</span><span class="guide-d" data-i18n="guide.cuD">권수 제한 없음 · CU 지점 수령</span></li>
-            <li><span class="guide-k" data-i18n="guide.parcelK">일반택배</span><span class="guide-v" data-i18n="guide.parcelV">3,500원</span><span class="guide-d" data-i18n="guide.parcelD">권수 제한 없음 · 집으로 배송</span></li>
+            <li><span class="guide-k" data-i18n="guide.postK">일반우편</span><span class="guide-v" data-i18n-html="guide.postV">1,200원</span><span class="guide-d" data-i18n="guide.postD">추적 불가 · 1권까지만</span></li>
+            <li><span class="guide-k" data-i18n="guide.regK">준등기</span><span class="guide-v" data-i18n-html="guide.regV">2,000원</span><span class="guide-d" data-i18n="guide.regD">추적 가능 · 3권까지</span></li>
+            <li><span class="guide-k" data-i18n="guide.cuK">CU끼리택배</span><span class="guide-v" data-i18n-html="guide.cuV">2,000원</span><span class="guide-d" data-i18n="guide.cuD">권수 제한 없음 · CU 지점 수령</span></li>
+            <li><span class="guide-k" data-i18n="guide.parcelK">일반택배</span><span class="guide-v" data-i18n-html="guide.parcelV">3,500원</span><span class="guide-d" data-i18n="guide.parcelD">권수 제한 없음 · 집으로 배송</span></li>
             <li><span class="guide-k" data-i18n="guide.intlK">해외우편</span><span class="guide-v" data-i18n="guide.intlV">문의 후 진행</span><span class="guide-d" data-i18n="guide.intlD">해외 포장·배송비·결제 방법은 이메일로 안내해 드려요</span></li>
           </ul>
           <p class="guide-hint" data-i18n="guide.shipHint">담은 권수가 방식을 넘어서면 그 방식은 선택할 수 없게 바뀌어요.</p>
@@ -406,6 +418,48 @@
             <li data-i18n-html="guide.step3">입금이 확인되면 주문 순서대로 포장해 발송해요.</li>
           </ol>
           <p class="guide-hint" data-i18n="guide.payHint">입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.</p>
+
+          <!-- 해외 결제 — Venmo · 支付宝 (누르면 상세가 열립니다) -->
+          <div class="pay-methods" data-pay-methods>
+            <p class="pay-methods-label" data-i18n="pay.label">해외 결제</p>
+            <div class="pay-methods-row">
+              <button type="button" class="pay-btn" data-pay-toggle="venmo" aria-expanded="false" aria-controls="pay-venmo">
+                <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                  <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
+                  <path class="mark-stroke" d="M9.4 9.6 14 19.1 18.6 9.6"/>
+                </svg>
+                <span class="pay-btn-name">Venmo</span>
+              </button>
+              <button type="button" class="pay-btn" data-pay-toggle="alipay" aria-expanded="false" aria-controls="pay-alipay">
+                <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                  <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
+                  <text class="mark-glyph" x="14" y="19">支</text>
+                </svg>
+                <span class="pay-btn-name zh" lang="zh-Hans">支付宝</span>
+              </button>
+            </div>
+
+            <div class="pay-panel" id="pay-venmo" data-pay-panel="venmo" hidden>
+              <p class="pay-panel-label" data-i18n="pay.venmoId">Venmo 아이디</p>
+              <p class="pay-id">
+                <span class="pay-id-value" id="venmo-id">hannah.yoo.hy@gmail.com</span>
+                <button type="button" class="copy-btn" data-copy-target="venmo-id" data-i18n="ui.copy">복사</button>
+              </p>
+              <p class="pay-panel-note" data-i18n="pay.venmoNote">Venmo로 보내실 때는 금액과 주문자명을 메모에 적어 주세요. 해외 배송은 받으실 주소도 이메일로 함께 알려 주세요.</p>
+            </div>
+
+            <div class="pay-panel" id="pay-alipay" data-pay-panel="alipay" hidden>
+              <p class="pay-panel-label" data-i18n="pay.alipayQr">支付宝 QR</p>
+              <figure class="pay-qr">
+                <img class="pay-qr-img" id="alipay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+                <div class="pay-qr-empty" data-qr-empty hidden>
+                  <span class="pay-qr-mark" aria-hidden="true">▦</span>
+                  <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
+                </div>
+              </figure>
+              <p class="pay-panel-note" data-i18n="pay.alipayNote">支付宝 앱에서 QR을 스캔해 보내 주세요. 보내신 뒤 주문자명을 메모로 알려 주시면 확인이 빨라요.</p>
+            </div>
+          </div>
         </div>
         <div class="guide-card">
           <div class="guide-card-head">
@@ -413,8 +467,8 @@
             <span class="guide-sale-badge" data-i18n="guide.saleBadge">스토어 오픈 기념 25% 할인</span>
           </div>
           <ul class="guide-list">
-            <li><span class="guide-k title-heavy" data-i18n="guide.saleK">장, 장, 장.</span><span class="guide-v" data-i18n="guide.saleV">6,000원</span><span class="guide-d" data-i18n="guide.saleD">정가 8,000원 · 권당</span></li>
-            <li><span class="guide-k" data-i18n="guide.bundleK">여러 권 할인</span><span class="guide-v" data-i18n="guide.bundleV">3권 −2,000원 · 5권 −3,000원</span><span class="guide-d" data-i18n="guide.bundleD">가장 유리한 조합으로 자동 계산해요</span></li>
+            <li><span class="guide-k title-heavy" data-i18n="guide.saleK">장, 장, 장.</span><span class="guide-v" data-i18n-html="guide.saleV">6,000원</span><span class="guide-d" data-i18n-html="guide.saleD">정가 8,000원 · 권당</span></li>
+            <li><span class="guide-k" data-i18n="guide.bundleK">여러 권 할인</span><span class="guide-v" data-i18n-html="guide.bundleV">3권 −2,000원 · 5권 −3,000원</span><span class="guide-d" data-i18n="guide.bundleD">가장 유리한 조합으로 자동 계산해요</span></li>
           </ul>
           <p class="guide-sale-note" data-i18n="guide.saleNote">기간 한정 오픈 기념 특가 · 상시 할인이 아니에요</p>
         </div>

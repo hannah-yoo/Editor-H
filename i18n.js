@@ -42,7 +42,7 @@
       'hero.cta1': '매거진 보기',
       'hero.cta2': '배송·입금 안내',
       'hero.priceLabel': '세일 가격',
-      'hero.price': '<strong class="title-heavy">장, 장, 장.</strong> 제1–4권호 · 권당 6,000원 (정가 8,000원)',
+      'hero.price': '<strong class="title-heavy">장, 장, 장.</strong> 제1–4권호 · 권당 <span class="money" data-krw="6000">6,000원</span> (정가 <span class="money" data-krw="8000">8,000원</span>)',
       'hero.priceNote': '스토어 오픈 기념 25% 할인 · 상시 할인이 아니에요',
       'hero.bankLabel': '입금 계좌',
       'hero.bank': '우리은행 1002-758-265291 (예금주 유해나)',
@@ -85,16 +85,16 @@
       'form.shipTitle': '배송 방식',
       'form.shipNote': '담은 수량에 따라 고를 수 있는 방식이 달라져요.',
       'ship.post.name': '일반우편',
-      'ship.post.fee': '1,200원',
+      'ship.post.fee': '<span class="money" data-krw="1200">1,200원</span>',
       'ship.post.desc': '추적 불가 · 1권까지만 선택할 수 있어요',
       'ship.registered.name': '준등기',
-      'ship.registered.fee': '2,000원',
+      'ship.registered.fee': '<span class="money" data-krw="2000">2,000원</span>',
       'ship.registered.desc': '추적 가능 · 3권까지 선택할 수 있어요',
       'ship.parcel.name': '일반택배',
-      'ship.parcel.fee': '3,500원',
+      'ship.parcel.fee': '<span class="money" data-krw="3500">3,500원</span>',
       'ship.parcel.desc': '권수 제한 없음 · 우편번호·주소로 집까지 배송',
       'ship.cu.name': 'CU끼리택배',
-      'ship.cu.fee': '2,000원',
+      'ship.cu.fee': '<span class="money" data-krw="2000">2,000원</span>',
       'ship.cu.desc': '권수 제한 없음 · 받으실 CU 지점으로 배송',
       'ship.intl.name': '해외우편',
       'ship.intl.fee': '문의 후 진행',
@@ -180,16 +180,16 @@
       'guide.payTitle': '입금과 발송',
       'guide.saleTitle': '세일 가격',
       'guide.postK': '일반우편',
-      'guide.postV': '1,200원',
+      'guide.postV': '<span class="money" data-krw="1200">1,200원</span>',
       'guide.postD': '추적 불가 · 1권까지만',
       'guide.regK': '준등기',
-      'guide.regV': '2,000원',
+      'guide.regV': '<span class="money" data-krw="2000">2,000원</span>',
       'guide.regD': '추적 가능 · 3권까지',
       'guide.parcelK': '일반택배',
-      'guide.parcelV': '3,500원',
+      'guide.parcelV': '<span class="money" data-krw="3500">3,500원</span>',
       'guide.parcelD': '권수 제한 없음 · 집으로 배송',
       'guide.cuK': 'CU끼리택배',
-      'guide.cuV': '2,000원',
+      'guide.cuV': '<span class="money" data-krw="2000">2,000원</span>',
       'guide.cuD': '권수 제한 없음 · CU 지점 수령',
       'guide.intlK': '해외우편',
       'guide.intlV': '문의 후 진행',
@@ -200,12 +200,12 @@
       'guide.step3': '입금이 확인되면 주문 순서대로 포장해 발송해요.',
       'guide.payHint': '입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.',
       'guide.saleK': '장, 장, 장.',
-      'guide.saleV': '6,000원',
-      'guide.saleD': '정가 8,000원 · 권당',
+      'guide.saleV': '<span class="money" data-krw="6000">6,000원</span>',
+      'guide.saleD': '정가 <span class="money" data-krw="8000">8,000원</span> · 권당',
       'guide.saleBadge': '스토어 오픈 기념 25% 할인',
       'guide.saleNote': '기간 한정 오픈 기념 특가 · 상시 할인이 아니에요',
       'guide.bundleK': '여러 권 할인',
-      'guide.bundleV': '3권 −2,000원 · 5권 −3,000원',
+      'guide.bundleV': '3권 −<span class="money" data-krw="2000">2,000원</span> · 5권 −<span class="money" data-krw="3000">3,000원</span>',
       'guide.bundleD': '가장 유리한 조합으로 자동 계산해요',
 
       'footer.title': '장, 장, 장.',
@@ -323,6 +323,17 @@
       'langNotice.aria': '언어 안내',
       'langNotice.text': '브라우저 언어에 맞춰 한국어로 보여 드려요.',
       'langNotice.keep': '한국어로 보기'
+
+      /* 통화 선택 · 해외 결제 안내 */
+      'a11y.currency': '통화 선택',
+      'currency.note': '기준: KRW · 참고용 환산 금액 · 실제 해외 결제 시 최종 금액 안내',
+      'pay.label': '해외 결제',
+      'pay.venmoId': 'Venmo 아이디',
+      'pay.venmoNote': 'Venmo로 보내실 때는 금액과 주문자명을 메모에 적어 주세요. 해외 배송은 받으실 주소도 이메일로 함께 알려 주세요.',
+      'pay.alipayQr': '支付宝 QR',
+      'pay.alipayNote': '支付宝 앱에서 QR을 스캔해 보내 주세요. 보내신 뒤 주문자명을 메모로 알려 주시면 확인이 빨라요.',
+      'pay.qrPending': 'QR 이미지 준비 중',
+      'pay.qrAlt': '支付宝 송금 QR 코드'
     },
 
     /* ======================= English ======================= */
@@ -352,7 +363,7 @@
       'hero.cta1': 'Browse the issues',
       'hero.cta2': 'Shipping & payment',
       'hero.priceLabel': 'Sale price',
-      'hero.price': '<strong class="title-heavy">Wardrobes, Yards, Records</strong> Issues 01–04 · ₩6,000 each (list ₩8,000)',
+      'hero.price': '<strong class="title-heavy">Wardrobes, Yards, Records</strong> Issues 01–04 · <span class="money" data-krw="6000">₩6,000</span> each (list <span class="money" data-krw="8000">₩8,000</span>)',
       'hero.priceNote': 'Store Launch Special · 25% Off · Not a permanent price',
       'hero.bankLabel': 'Bank transfer',
       'hero.bank': 'Woori Bank 1002-758-265291 (account holder 유해나)',
@@ -395,16 +406,16 @@
       'form.shipTitle': 'Shipping',
       'form.shipNote': 'The methods you can choose depend on how many copies you add.',
       'ship.post.name': 'Standard Mail',
-      'ship.post.fee': '₩1,200',
+      'ship.post.fee': '<span class="money" data-krw="1200">₩1,200</span>',
       'ship.post.desc': 'No tracking · up to 1 copy',
       'ship.registered.name': 'Registered Mail',
-      'ship.registered.fee': '₩2,000',
+      'ship.registered.fee': '<span class="money" data-krw="2000">₩2,000</span>',
       'ship.registered.desc': 'Tracked · up to 3 copies',
       'ship.parcel.name': 'Standard Parcel',
-      'ship.parcel.fee': '₩3,500',
+      'ship.parcel.fee': '<span class="money" data-krw="3500">₩3,500</span>',
       'ship.parcel.desc': 'No limit · delivered to your postal address',
       'ship.cu.name': 'CU Parcel',
-      'ship.cu.fee': '₩2,000',
+      'ship.cu.fee': '<span class="money" data-krw="2000">₩2,000</span>',
       'ship.cu.desc': 'No limit · pickup at a CU store',
       'ship.intl.name': 'International',
       'ship.intl.fee': 'Email inquiry',
@@ -490,16 +501,16 @@
       'guide.payTitle': 'Payment & dispatch',
       'guide.saleTitle': 'Sale price',
       'guide.postK': 'Standard Mail',
-      'guide.postV': '₩1,200',
+      'guide.postV': '<span class="money" data-krw="1200">₩1,200</span>',
       'guide.postD': 'No tracking · 1 copy only',
       'guide.regK': 'Registered Mail',
-      'guide.regV': '₩2,000',
+      'guide.regV': '<span class="money" data-krw="2000">₩2,000</span>',
       'guide.regD': 'Tracked · up to 3 copies',
       'guide.parcelK': 'Standard Parcel',
-      'guide.parcelV': '₩3,500',
+      'guide.parcelV': '<span class="money" data-krw="3500">₩3,500</span>',
       'guide.parcelD': 'No limit · delivered to your door',
       'guide.cuK': 'CU Parcel',
-      'guide.cuV': '₩2,000',
+      'guide.cuV': '<span class="money" data-krw="2000">₩2,000</span>',
       'guide.cuD': 'No limit · pickup at a CU store',
       'guide.intlK': 'International',
       'guide.intlV': 'Email inquiry',
@@ -510,12 +521,12 @@
       'guide.step3': 'Once the deposit is confirmed, orders are packed and shipped in order.',
       'guide.payHint': 'If the depositor name differs from the orderer, add it in the depositor field.',
       'guide.saleK': 'Wardrobes, Yards, Records',
-      'guide.saleV': '₩6,000',
-      'guide.saleD': 'List ₩8,000 · per copy',
+      'guide.saleV': '<span class="money" data-krw="6000">₩6,000</span>',
+      'guide.saleD': 'List <span class="money" data-krw="8000">₩8,000</span> · per copy',
       'guide.saleBadge': 'Store Launch Special · 25% Off',
       'guide.saleNote': 'Limited launch special — not a permanent price',
       'guide.bundleK': 'Multi-Copy Discount',
-      'guide.bundleV': '3 issues −₩2,000 · 5 issues −₩3,000',
+      'guide.bundleV': '3 issues −<span class="money" data-krw="2000">₩2,000</span> · 5 issues −<span class="money" data-krw="3000">₩3,000</span>',
       'guide.bundleD': 'Calculated automatically with the best combination',
 
       'footer.title': 'Wardrobes, Yards, Records',
@@ -632,6 +643,17 @@
       'langNotice.aria': 'Language notice',
       'langNotice.text': 'We switched this page to English based on your browser language.',
       'langNotice.keep': 'Keep English'
+
+      /* Currency · international payment */
+      'a11y.currency': 'Currency',
+      'currency.note': 'Base: KRW · Reference conversion only · Final amount confirmed at payment',
+      'pay.label': 'International payment',
+      'pay.venmoId': 'Venmo ID',
+      'pay.venmoNote': 'When you pay with Venmo, note the amount and your name. For international shipping, email us your address as well.',
+      'pay.alipayQr': '支付宝 QR',
+      'pay.alipayNote': 'Scan the QR in the 支付宝 app to send. Add your name in the note and we can confirm faster.',
+      'pay.qrPending': 'QR image coming soon',
+      'pay.qrAlt': '支付宝 transfer QR code'
     },
 
     /* ======================= 简体中文 ======================= */
@@ -661,7 +683,7 @@
       'hero.cta1': '查看杂志',
       'hero.cta2': '配送·付款指南',
       'hero.priceLabel': '特惠价',
-      'hero.price': '<strong class="title-heavy">藏, 场, 状.</strong> 第1–4期 · 每本 ₩6,000（原价 ₩8,000）',
+      'hero.price': '<strong class="title-heavy">藏, 场, 状.</strong> 第1–4期 · 每本 <span class="money" data-krw="6000">₩6,000</span>（原价 <span class="money" data-krw="8000">₩8,000</span>）',
       'hero.priceNote': '商店开幕纪念 75 折 · 非常设折扣',
       'hero.bankLabel': '汇款账户',
       'hero.bank': '友利银行 1002-758-265291（户名 유해나）',
@@ -704,16 +726,16 @@
       'form.shipTitle': '配送方式',
       'form.shipNote': '可选的配送方式会随加入的数量而变化。',
       'ship.post.name': '普通邮件',
-      'ship.post.fee': '₩1,200',
+      'ship.post.fee': '<span class="money" data-krw="1200">₩1,200</span>',
       'ship.post.desc': '无法查询 · 限1本',
       'ship.registered.name': '准挂号',
-      'ship.registered.fee': '₩2,000',
+      'ship.registered.fee': '<span class="money" data-krw="2000">₩2,000</span>',
       'ship.registered.desc': '可查询 · 最多3本',
       'ship.parcel.name': '普通快递',
-      'ship.parcel.fee': '₩3,500',
+      'ship.parcel.fee': '<span class="money" data-krw="3500">₩3,500</span>',
       'ship.parcel.desc': '不限本数 · 按邮编地址送到家',
       'ship.cu.name': 'CU便利店取件',
-      'ship.cu.fee': '₩2,000',
+      'ship.cu.fee': '<span class="money" data-krw="2000">₩2,000</span>',
       'ship.cu.desc': '不限本数 · 送至指定CU门店',
       'ship.intl.name': '海外邮寄',
       'ship.intl.fee': '需邮件咨询',
@@ -799,16 +821,16 @@
       'guide.payTitle': '汇款与寄出',
       'guide.saleTitle': '特惠价格',
       'guide.postK': '普通邮件',
-      'guide.postV': '₩1,200',
+      'guide.postV': '<span class="money" data-krw="1200">₩1,200</span>',
       'guide.postD': '无法查询 · 限1本',
       'guide.regK': '准挂号',
-      'guide.regV': '₩2,000',
+      'guide.regV': '<span class="money" data-krw="2000">₩2,000</span>',
       'guide.regD': '可查询 · 最多3本',
       'guide.parcelK': '普通快递',
-      'guide.parcelV': '₩3,500',
+      'guide.parcelV': '<span class="money" data-krw="3500">₩3,500</span>',
       'guide.parcelD': '不限本数 · 送到家',
       'guide.cuK': 'CU便利店取件',
-      'guide.cuV': '₩2,000',
+      'guide.cuV': '<span class="money" data-krw="2000">₩2,000</span>',
       'guide.cuD': '不限本数 · CU门店取件',
       'guide.intlK': '海外邮寄',
       'guide.intlV': '需邮件咨询',
@@ -819,12 +841,12 @@
       'guide.step3': '确认到款后，将按订单顺序包装寄出。',
       'guide.payHint': '如汇款人姓名与订户不同，请填写订单中的汇款人姓名一栏。',
       'guide.saleK': '藏, 场, 状.',
-      'guide.saleV': '₩6,000',
-      'guide.saleD': '原价 ₩8,000 · 每本',
+      'guide.saleV': '<span class="money" data-krw="6000">₩6,000</span>',
+      'guide.saleD': '原价 <span class="money" data-krw="8000">₩8,000</span> · 每本',
       'guide.saleBadge': '商店开幕纪念 75 折',
       'guide.saleNote': '限时开幕特惠 · 非常设折扣',
       'guide.bundleK': '多本优惠',
-      'guide.bundleV': '3本 −₩2,000 · 5本 −₩3,000',
+      'guide.bundleV': '3本 −<span class="money" data-krw="2000">₩2,000</span> · 5本 −<span class="money" data-krw="3000">₩3,000</span>',
       'guide.bundleD': '自动按最优惠组合计算',
 
       'footer.title': '藏, 场, 状.',
@@ -941,6 +963,17 @@
       'langNotice.aria': '语言提示',
       'langNotice.text': '已根据浏览器语言切换为中文。',
       'langNotice.keep': '继续使用中文'
+
+      /* 货币选择 · 海外支付 */
+      'a11y.currency': '选择货币',
+      'currency.note': '基准：KRW · 仅供参考的换算金额 · 实际支付时以最终金额为准',
+      'pay.label': '海外支付',
+      'pay.venmoId': 'Venmo 账号',
+      'pay.venmoNote': '使用 Venmo 付款时，请在备注中填写金额和下单人姓名。海外配送请一并邮件告知收货地址。',
+      'pay.alipayQr': '支付宝 QR',
+      'pay.alipayNote': '请在支付宝 App 中扫码付款。付款后在备注中填写下单人姓名，确认会更快。',
+      'pay.qrPending': 'QR 图片准备中',
+      'pay.qrAlt': '支付宝转账二维码'
     },
 
     /* ======================= 日本語 ======================= */
@@ -970,7 +1003,7 @@
       'hero.cta1': 'マガジンを見る',
       'hero.cta2': '配送・お支払いのご案内',
       'hero.priceLabel': 'セール価格',
-      'hero.price': '<strong class="title-heavy">蔵, 場, 状.</strong> 第1–4号 · 1冊 ₩6,000（定価 ₩8,000）',
+      'hero.price': '<strong class="title-heavy">蔵, 場, 状.</strong> 第1–4号 · 1冊 <span class="money" data-krw="6000">₩6,000</span>（定価 <span class="money" data-krw="8000">₩8,000</span>）',
       'hero.priceNote': 'ストアオープン記念 25% OFF · 期間限定のオープン記念価格',
       'hero.bankLabel': '振込先',
       'hero.bank': 'ウリ銀行 1002-758-265291（口座名義 유해나）',
@@ -1013,16 +1046,16 @@
       'form.shipTitle': '配送方法',
       'form.shipNote': '入れた冊数によって選べる方法が変わります。',
       'ship.post.name': '普通郵便',
-      'ship.post.fee': '₩1,200',
+      'ship.post.fee': '<span class="money" data-krw="1200">₩1,200</span>',
       'ship.post.desc': '追跡なし · 1冊のみ',
       'ship.registered.name': '準書留',
-      'ship.registered.fee': '₩2,000',
+      'ship.registered.fee': '<span class="money" data-krw="2000">₩2,000</span>',
       'ship.registered.desc': '追跡あり · 3冊まで',
       'ship.parcel.name': '宅配便',
-      'ship.parcel.fee': '₩3,500',
+      'ship.parcel.fee': '<span class="money" data-krw="3500">₩3,500</span>',
       'ship.parcel.desc': '冊数制限なし · 郵便番号・住所へお届け',
       'ship.cu.name': 'CUコンビニ受け取り',
-      'ship.cu.fee': '₩2,000',
+      'ship.cu.fee': '<span class="money" data-krw="2000">₩2,000</span>',
       'ship.cu.desc': '冊数制限なし · ご指定のCU店舗へ',
       'ship.intl.name': '海外郵便',
       'ship.intl.fee': 'メールにてご案内',
@@ -1108,16 +1141,16 @@
       'guide.payTitle': '入金と発送',
       'guide.saleTitle': 'セール価格',
       'guide.postK': '普通郵便',
-      'guide.postV': '₩1,200',
+      'guide.postV': '<span class="money" data-krw="1200">₩1,200</span>',
       'guide.postD': '追跡なし · 1冊のみ',
       'guide.regK': '準書留',
-      'guide.regV': '₩2,000',
+      'guide.regV': '<span class="money" data-krw="2000">₩2,000</span>',
       'guide.regD': '追跡あり · 3冊まで',
       'guide.parcelK': '宅配便',
-      'guide.parcelV': '₩3,500',
+      'guide.parcelV': '<span class="money" data-krw="3500">₩3,500</span>',
       'guide.parcelD': '冊数制限なし · ご自宅へお届け',
       'guide.cuK': 'CUコンビニ受け取り',
-      'guide.cuV': '₩2,000',
+      'guide.cuV': '<span class="money" data-krw="2000">₩2,000</span>',
       'guide.cuD': '冊数制限なし · CU店舗で受け取り',
       'guide.intlK': '海外郵便',
       'guide.intlV': 'メールにてご案内',
@@ -1128,12 +1161,12 @@
       'guide.step3': '入金確認後、ご注文順に梱包して発送します。',
       'guide.payHint': '振込人名義が注文者と異なる場合は、注文フォームの振込人名義欄にご記入ください。',
       'guide.saleK': '蔵, 場, 状.',
-      'guide.saleV': '₩6,000',
-      'guide.saleD': '定価 ₩8,000 · 1冊',
+      'guide.saleV': '<span class="money" data-krw="6000">₩6,000</span>',
+      'guide.saleD': '定価 <span class="money" data-krw="8000">₩8,000</span> · 1冊',
       'guide.saleBadge': 'ストアオープン記念 25% OFF',
       'guide.saleNote': '期間限定のオープン記念価格 · 通常価格ではありません',
       'guide.bundleK': 'まとめ買い割引',
-      'guide.bundleV': '3冊 −₩2,000 · 5冊 −₩3,000',
+      'guide.bundleV': '3冊 −<span class="money" data-krw="2000">₩2,000</span> · 5冊 −<span class="money" data-krw="3000">₩3,000</span>',
       'guide.bundleD': '最もお得な組み合わせで自動計算',
 
       'footer.title': '蔵, 場, 状.',
@@ -1250,6 +1283,17 @@
       'langNotice.aria': '言語のお知らせ',
       'langNotice.text': 'ブラウザの言語に合わせて日本語に切り替えました。',
       'langNotice.keep': '日本語のまま見る'
+
+      /* 通貨の選択 · 海外のお支払い */
+      'a11y.currency': '通貨の選択',
+      'currency.note': '基準：KRW · 参考換算額 · 実際のお支払い時の最終金額をご案内します',
+      'pay.label': '海外のお支払い',
+      'pay.venmoId': 'Venmo ID',
+      'pay.venmoNote': 'Venmoでお送りいただく際は、金額とご注文者名をメモにご記入ください。海外配送はお届け先の住所もメールでお知らせください。',
+      'pay.alipayQr': '支付宝 QR',
+      'pay.alipayNote': '支付宝アプリでQRを読み取ってお送りください。お名前をメモに添えていただくと確認が早くなります。',
+      'pay.qrPending': 'QR画像を準備中です',
+      'pay.qrAlt': '支付宝送金QRコード'
     }
   };
 
@@ -1265,6 +1309,46 @@
   var autoDetected = false;
   var listeners = [];
   var numberFormats = {};
+
+  /* ---------- 통화 (KRW · USD · CNY) ----------
+     화면에 보이는 금액은 모두 이 파일의 money() 를 거칩니다.
+     환율은 config.js 의 CURRENCY_RATES — '1단위 외화 = 몇 원' 입니다. */
+  var CURRENCIES = ['KRW', 'USD', 'CNY'];
+  var CURRENCY_KEY = 'editorh-currency-v1';
+  var RATE_FALLBACK = { KRW: 1, USD: 1400, CNY: 200 };
+  var currency = 'KRW';
+  var currencyListeners = [];
+
+  function rates() {
+    var conf = (window.STORE_CONFIG && window.STORE_CONFIG.CURRENCY_RATES) || {};
+    var out = { KRW: 1 };
+    ['USD', 'CNY'].forEach(function (code) {
+      var v = Number(conf[code]);
+      out[code] = (isFinite(v) && v > 0) ? v : RATE_FALLBACK[code];
+    });
+    return out;
+  }
+
+  function normalizeCurrency(value) {
+    if (!value) return null;
+    var v = String(value).trim().toUpperCase();
+    if (v === 'KR' || v === 'WON' || v === 'KRW') return 'KRW';
+    if (v === 'US' || v === 'DOLLAR' || v === 'USD') return 'USD';
+    if (v === 'CN' || v === 'RMB' || v === 'YUAN' || v === 'CNY') return 'CNY';
+    return null;
+  }
+
+  /* 통화 정하기: 주소의 ?currency= → 저장된 선택 → KRW */
+  function detectCurrency() {
+    var fromUrl = null;
+    try {
+      fromUrl = normalizeCurrency(new URLSearchParams(window.location.search).get('currency'));
+    } catch (e) { fromUrl = null; }
+    if (fromUrl) return fromUrl;
+    var stored = null;
+    try { stored = normalizeCurrency(window.localStorage.getItem(CURRENCY_KEY)); } catch (e) { stored = null; }
+    return stored || 'KRW';
+  }
 
   /* 'ko' / 'ko-KR' / 'kr' / 'korean' 같은 표기를 ko·en·zh·ja 중 하나로 정리합니다. */
   function normalize(value) {
@@ -1333,12 +1417,40 @@
     });
   }
 
+  /* 금액 표시 — 통화가 KRW 면 기존 그대로, USD·CNY 면 참고 환산 금액을 보여 줍니다. */
   function money(n) {
+    var value = Number(n) || 0;
+    if (currency === 'USD') {
+      if (!numberFormats.usd) {
+        numberFormats.usd = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return '$' + numberFormats.usd.format(value / (rates().USD || RATE_FALLBACK.USD));
+    }
+    if (currency === 'CNY') {
+      if (!numberFormats.cny) numberFormats.cny = new Intl.NumberFormat('en-US');
+      return '¥' + numberFormats.cny.format(Math.round(value / (rates().CNY || RATE_FALLBACK.CNY)));
+    }
     var ko = current === 'ko';
     var key = ko ? 'ko' : 'intl';
     if (!numberFormats[key]) numberFormats[key] = new Intl.NumberFormat(ko ? 'ko-KR' : 'en-US');
-    var value = numberFormats[key].format(Number(n) || 0);
-    return ko ? value + '원' : '₩' + value;
+    var shown = numberFormats[key].format(value);
+    return ko ? shown + '원' : '₩' + shown;
+  }
+
+  /* [data-krw="6000"] 가 붙은 자리는 현재 통화로 다시 씁니다.
+     [data-currency-note] 는 KRW 일 때 숨깁니다. */
+  function applyCurrency() {
+    each('[data-krw]', function (el) {
+      var raw = parseFloat(el.getAttribute('data-krw'));
+      el.textContent = money(isFinite(raw) ? raw : 0);
+    });
+    each('[data-currency-note]', function (el) { el.hidden = currency === 'KRW'; });
+    each('button[data-currency]', function (btn) {
+      var active = btn.getAttribute('data-currency') === currency;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.documentElement.setAttribute('data-currency-mode', currency.toLowerCase());
   }
 
   function each(selector, fn) {
@@ -1366,6 +1478,10 @@
       var key = el.getAttribute('data-i18n-aria');
       if (STRINGS[current][key] !== undefined || STRINGS.ko[key] !== undefined) el.setAttribute('aria-label', t(key));
     });
+    each('[data-i18n-alt]', function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (STRINGS[current][key] !== undefined || STRINGS.ko[key] !== undefined) el.setAttribute('alt', t(key));
+    });
 
     var year = new Date().getFullYear();
     each('[data-i18n-year]', function (el) {
@@ -1384,6 +1500,9 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+
+    /* 사전을 다시 그리면 [data-krw] 자리가 원화 표기로 돌아오므로 통화를 다시 입힙니다. */
+    applyCurrency();
   }
 
   function setMeta(attr, value, content) {
@@ -1418,6 +1537,33 @@
 
   function onChange(fn) {
     if (typeof fn === 'function') listeners.push(fn);
+  }
+
+  /* ---------- 통화 바꾸기 ---------- */
+  function setCurrency(next, options) {
+    var code = normalizeCurrency(next);
+    if (!code) return;
+    currency = code;
+    var opts = options || {};
+    if (opts.persist !== false) {
+      try { window.localStorage.setItem(CURRENCY_KEY, currency); } catch (e) { /* 무시 */ }
+    }
+    if (opts.updateUrl !== false) {
+      try {
+        var url = new URL(window.location.href);
+        if (currency === 'KRW') url.searchParams.delete('currency');
+        else url.searchParams.set('currency', currency.toLowerCase());
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) { /* 주소를 바꿀 수 없는 환경은 건너뜁니다 */ }
+    }
+    applyCurrency();
+    currencyListeners.forEach(function (fn) {
+      try { fn(currency); } catch (e) { /* 한 곳이 실패해도 나머지는 계속 */ }
+    });
+  }
+
+  function onCurrency(fn) {
+    if (typeof fn === 'function') currencyListeners.push(fn);
   }
 
   /* ---------- 자동 언어 전환 안내 팝업 ----------
@@ -1472,6 +1618,15 @@
         return;
       }
 
+      /* 헤더의 KRW / USD / CNY 버튼 */
+      var curBtn = e.target.closest('button[data-currency]');
+      if (curBtn) {
+        e.preventDefault();
+        var pickCur = normalizeCurrency(curBtn.getAttribute('data-currency'));
+        if (pickCur && pickCur !== currency) setCurrency(pickCur);
+        return;
+      }
+
       /* 헤더의 KR / EN / 中文 / JP 버튼 */
       var btn = e.target.closest('button[data-lang]');
       if (!btn) return;
@@ -1487,6 +1642,8 @@
   var picked = detect();
   current = picked.lang;
   autoDetected = picked.auto;
+  /* 시작: 주소의 ?currency= → 저장된 선택 → KRW */
+  currency = detectCurrency();
 
   window.EditorHI18n = {
     t: t,
@@ -1497,7 +1654,12 @@
     onChange: onChange,
     autoDetected: isAuto,
     hideNotice: hideLangNotice,
-    supported: SUPPORTED.slice()
+    supported: SUPPORTED.slice(),
+    currency: function () { return currency; },
+    setCurrency: setCurrency,
+    onCurrency: onCurrency,
+    currencies: CURRENCIES.slice(),
+    rates: rates
   };
 
   function boot() {

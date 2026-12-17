@@ -19,6 +19,22 @@ window.STORE_CONFIG = {
     holder: '유해나'
   },
 
+  /* 화면 표시용 참고 환율 — 1 USD = 1,400원, 1 CNY = 200원.
+     아래 숫자는 '1단위 외화 = 몇 원' 인지를 적는 곳입니다. (KRW 는 1 고정)
+     실제 결제는 언제나 원화(KRW) 기준이고, 이 환율은 화면에 참고 금액을 보여 줄 때만 씁니다. */
+  CURRENCY_RATES: {
+    KRW: 1,
+    USD: 1400,
+    CNY: 200
+  },
+
+  /* 해외 결제 안내 — Venmo 아이디(이메일)와 支付宝 QR 이미지 경로.
+     QR 은 assets/pay/alipay-qr.png 에 이미지를 넣으면 자동으로 나타납니다. */
+  PAY: {
+    VENMO: 'hannah.yoo.hy@gmail.com',
+    ALIPAY_QR: 'assets/pay/alipay-qr.png'
+  },
+
   /* 문의처 */
   CONTACT: {
     instagram: '@hannah.yoo.hy',

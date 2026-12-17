@@ -869,6 +869,7 @@
   function shortItems(text) {
     return String(text || '')
       .replace(/장,\s*장,\s*장\.\s*/g, '')
+      .replace(/제\s*(\d+)\s*[-–~]\s*(\d+)\s*권호/g, '$1–$2권호')
       .replace(/제\s*(\d+)\s*권호/g, '$1권호')
       .replace(/\s*\/\s*/g, ' · ')
       .replace(/\s+/g, ' ')

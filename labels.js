@@ -947,7 +947,7 @@
     if (order.detail) addressText += (addressText ? ' ' : '') + order.detail;
     if (!addressText) addressText = '—';
 
-    var size = 2.6, lineHeight = 3.05;
+    var size = 2.6, lineHeight = 2.9;
     var lines = wrap(addressText, 55.4, size, 0);
     if (lines.length > 4) {
       size = 2.35; lineHeight = 2.75;
@@ -961,7 +961,7 @@
       lines = lines.slice(0, 4);
       lines[3] = trimTo(lines[3] + '…', 55.4, size);
     }
-    var ay = 18.6;
+    var ay = 18.2;
     lines.forEach(function (line) {
       out.push(txt(line, 45, ay, size, { fill: INK }));
       ay += lineHeight;

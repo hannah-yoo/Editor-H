@@ -11,90 +11,24 @@
   var APPS_SCRIPT_URL = (CONFIG.APPS_SCRIPT_URL || '').trim();
 
   /* ---------------------------------------------------------------------
-     상품 — 가격이나 구성은 이 목록만 고치면 사이트 전체에 반영됩니다.
-     slides 배열의 이미지는 assets/slides/ 아래에 있습니다.
+     상품 목록은 data/items.js 에서 불러옵니다.
+     (상품 추가·가격 수정은 그 파일만 고치면 됩니다)
      --------------------------------------------------------------------- */
-  var PRODUCTS = [
-    {
-      id: 'jang-1',
-      series: '《장, 장, 장.》',
-      title: '제1권호',
-      desc: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
-      price: 6000,
-      originalPrice: 8000,
-      slides: [
-        'assets/slides/issue1/1-01.webp',
-        'assets/slides/issue1/1-02.webp',
-        'assets/slides/issue1/1-03.webp',
-        'assets/slides/issue1/1-04.webp',
-        'assets/slides/issue1/1-05.webp'
-      ]
-    },
-    {
-      id: 'jang-2',
-      series: '《장, 장, 장.》',
-      title: '제2권호',
-      desc: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
-      price: 6000,
-      originalPrice: 8000,
-      slides: [
-        'assets/slides/issue2/2-01.webp',
-        'assets/slides/issue2/2-02.webp',
-        'assets/slides/issue2/2-03.webp',
-        'assets/slides/issue2/2-04.webp',
-        'assets/slides/issue2/2-05.webp'
-      ]
-    },
-    {
-      id: 'jang-3',
-      series: '《장, 장, 장.》',
-      title: '제3권호',
-      desc: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
-      price: 6000,
-      originalPrice: 8000,
-      slides: [
-        'assets/slides/issue3/3-01.webp',
-        'assets/slides/issue3/3-02.webp',
-        'assets/slides/issue3/3-03.webp',
-        'assets/slides/issue3/3-04.webp',
-        'assets/slides/issue3/3-05.webp'
-      ]
-    },
-    {
-      id: 'jang-4',
-      series: '《장, 장, 장.》',
-      title: '제4권호',
-      desc: '표지 이미지 준비 중 · 미리보기는 곧 올라갑니다.',
-      price: 6000,
-      originalPrice: 8000,
-      /* 표지 이미지가 준비되면 아래 cover 대신
-         slides: ['assets/covers/jang-4-01.webp'] 처럼 바꿔 주세요. */
-      cover: {
-        theme: 'paper',
-        kicker: 'INDEPENDENT MAGAZINE',
-        title: '장, 장, 장.',
-        sub: '제4권호',
-        note: '표지 이미지 준비 중'
-      }
-    },
-    {
-      id: 'blue',
-      series: '《내가 믿지 못한 푸른 것들》',
-      title: '',
-      desc: '표지 이미지 준비 중 · 표지가 준비되면 이 자리에 들어갑니다.',
-      price: 5000,
-      originalPrice: 6000,
-      /* 표지 이미지가 준비되면 아래 cover 대신
-         slides: ['assets/covers/blue-things-01.webp'] 처럼 바꿔 주세요. */
-      cover: {
-        theme: 'blue',
-        kicker: 'EDITOR H',
-        title: '내가 믿지 못한\n푸른 것들',
-        sub: '',
-        note: '표지 이미지 준비 중'
-      }
-    }
-  ];
+  var STORE_ITEMS = Array.isArray(window.STORE_ITEMS) ? window.STORE_ITEMS : [];
+
+  var PRODUCTS = STORE_ITEMS.map(function (item) {
+    var images = Array.isArray(item.images) ? item.images : [];
+    return {
+      id: item.id,
+      series: item.series || '',
+      title: item.title || '',
+      desc: item.description || '',
+      price: Number(item.price) || 0,
+      originalPrice: Number(item.originalPrice) || Number(item.price) || 0,
+      slides: images,
+      cover: images.length ? null : (item.cover || null)
+    };
+  });
 
   /* 배송 방식 */
   var SHIPPING = {
@@ -453,6 +387,14 @@
     if (els.sumTotal) els.sumTotal.textContent = won(grandTotal());
     if (els.sumQty) els.sumQty.textContent = totalQty();
     if (els.submitTotal) els.submitTotal.textContent = won(grandTotal());
+
+    /* 입금 확인 블록 */
+    if (els.payTotal) els.payTotal.textContent = won(grandTotal());
+    if (els.payBreakdown) {
+      els.payBreakdown.textContent = '상품 ' + won(subtotal()) + ' + 배송비 ' +
+        (shippingFee() > 0 ? won(shippingFee()) : '0원 (배송 방식 미선택)');
+    }
+    if (els.agreeAmount) els.agreeAmount.textContent = won(grandTotal());
   }
 
   function updateCartBar() {
@@ -501,6 +443,10 @@
     setError('Address', '');
     setError('Cu', '');
     setError('Form', '');
+    if (els.errDepositor) { els.errDepositor.textContent = ''; els.errDepositor.hidden = true; }
+    if (els.errDeposit) { els.errDeposit.textContent = ''; els.errDeposit.hidden = true; }
+    if (els.depositor) { var dw = els.depositor.closest('.field'); if (dw) dw.classList.remove('has-error'); }
+    if (els.depositDate) { var ddw = els.depositDate.closest('.field'); if (ddw) ddw.classList.remove('has-error'); }
 
     var name = els.name.value.trim();
     if (!name) { setError('Name', '주문자명을 입력해 주세요.'); ok = false; firstBad = firstBad || els.name; }
@@ -539,8 +485,20 @@
       }
     }
 
+    if (!els.depositor.value.trim()) {
+      if (els.errDepositor) { els.errDepositor.textContent = '입금자명을 입력해 주세요. (통장에 찍히는 이름)'; els.errDepositor.hidden = false; }
+      var dw2 = els.depositor.closest('.field'); if (dw2) dw2.classList.add('has-error');
+      ok = false; firstBad = firstBad || els.depositor;
+    }
+
+    if (!els.depositDate.value) {
+      if (els.errDeposit) { els.errDeposit.textContent = '입금한 날짜를 선택해 주세요.'; els.errDeposit.hidden = false; }
+      var ddw2 = els.depositDate.closest('.field'); if (ddw2) ddw2.classList.add('has-error');
+      ok = false; firstBad = firstBad || els.depositDate;
+    }
+
     if (!els.agree.checked) {
-      setError('Form', '주문 내용과 입금 안내를 확인해 주세요.');
+      setError('Form', '위 계좌로 입금을 완료한 뒤 확인란에 체크해 주세요.');
       ok = false;
       firstBad = firstBad || els.agree;
     }
@@ -699,8 +657,8 @@
     }
 
     els.confirmLede.textContent = status === 'ok'
-      ? '아래 주문번호로 접수되었습니다. 총 결제금액을 입금해 주세요.'
-      : '아래 주문 내용을 확인하고 입금해 주세요.';
+      ? '입금하신 내용으로 접수되었습니다. 입금이 확인되면 주문 순서대로 발송합니다.'
+      : '아래 주문 내용을 확인해 주세요. 입금이 확인되면 발송합니다.';
 
     els.confirmVisible = true;
     els.main.hidden = true;
@@ -731,6 +689,7 @@
       '주문자명: ' + o.name,
       '연락처: ' + o.phone,
       '입금자명: ' + o.depositor,
+      '입금일: ' + (o.depositDate || '—'),
       '',
       '주문 상품',
       o.items.map(function (it) { return '· ' + it.name + ' ×' + it.qty + ' — ' + won(it.amount); }).join('\n'),
@@ -787,7 +746,7 @@
       totalQty: payload.totalQty,
       total: payload.total,
       shippingMethod: payload.shippingMethod,
-      depositStatus: '미확인',
+      depositStatus: '확인요청',
       shippingStatus: '접수',
       tracking: ''
     }, 'orderNo');
@@ -1267,6 +1226,12 @@
     els.errAddress = document.getElementById('err-address');
     els.errCu = document.getElementById('err-cu');
     els.errForm = document.getElementById('err-form');
+    els.errDepositor = document.getElementById('err-depositor');
+    els.errDeposit = document.getElementById('err-deposit');
+    els.payTotal = document.getElementById('pay-total');
+    els.payBreakdown = document.getElementById('pay-breakdown');
+    els.payBank = document.getElementById('pay-bank');
+    els.agreeAmount = document.getElementById('agree-amount');
     els.lookupForm = document.getElementById('lookup-form');
     els.lookupName = document.getElementById('lookup-name');
     els.lookupOrder = document.getElementById('lookup-order');
@@ -1300,6 +1265,7 @@
     if (bankAccount) bankAccount.textContent = BANK.account;
     var bankHolder = document.getElementById('bank-holder');
     if (bankHolder) bankHolder.textContent = BANK.holder;
+    if (els.payBank) els.payBank.textContent = BANK.name + ' ' + BANK.account;
     var year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
 
@@ -1332,6 +1298,17 @@
         var evt = pair[0] === 'agree' ? 'change' : 'input';
         node.addEventListener(evt, function () { setError(pair[1], ''); });
       });
+
+    ['depositor', 'deposit-date'].forEach(function (id) {
+      var node = document.getElementById(id);
+      if (!node) return;
+      node.addEventListener('input', function () {
+        var err = id === 'depositor' ? els.errDepositor : els.errDeposit;
+        if (err) { err.textContent = ''; err.hidden = true; }
+        var wrap = node.closest('.field');
+        if (wrap) wrap.classList.remove('has-error');
+      });
+    });
 
     document.getElementById('order-form').addEventListener('submit', submitOrder);
 

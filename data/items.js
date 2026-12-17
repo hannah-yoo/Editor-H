@@ -1,0 +1,104 @@
+/* ==========================================================================
+   에디터 H 스토어 — 상품 목록 (data/items.js)
+
+   상품을 고치거나 새로 넣을 때 이 파일만 보면 됩니다.
+
+   ■ 새 상품 넣는 2단계
+     1) `assets/items/<아이디>/` 폴더를 만들고 미리보기 이미지를 넣습니다.
+        - 파일 이름은 01.jpg, 02.jpg … 처럼 순서대로 (3:4 세로 비율 권장)
+     2) 아래 목록에 같은 모양의 항목을 하나 추가합니다. `id`는 폴더 이름과 같게.
+
+   ■ 값 설명
+     id            폴더 이름 (assets/items/<id>/)
+     series        시리즈 이름 — 카드 위 작은 글씨
+     title         권호/제목 — 카드 큰 제목 (없으면 series가 제목이 됩니다)
+     description   카드에 보이는 한 줄 설명
+     price         연말 세일가 (원)
+     originalPrice 정가 (원, 취소선으로 표시)
+     images        미리보기 이미지 경로 목록 (2초마다 자동으로 넘어갑니다)
+     cover         이미지가 없을 때 보여 줄 글자 표지 (images가 비어 있을 때만 사용)
+   ========================================================================== */
+
+window.STORE_ITEMS = [
+  {
+    id: 'jang-1',
+    series: '《장, 장, 장.》',
+    title: '제1권호',
+    description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
+    price: 6000,
+    originalPrice: 8000,
+    images: [
+      'assets/items/jang-1/01.webp',
+      'assets/items/jang-1/02.webp',
+      'assets/items/jang-1/03.webp',
+      'assets/items/jang-1/04.webp',
+      'assets/items/jang-1/05.webp'
+    ]
+  },
+  {
+    id: 'jang-2',
+    series: '《장, 장, 장.》',
+    title: '제2권호',
+    description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
+    price: 6000,
+    originalPrice: 8000,
+    images: [
+      'assets/items/jang-2/01.webp',
+      'assets/items/jang-2/02.webp',
+      'assets/items/jang-2/03.webp',
+      'assets/items/jang-2/04.webp',
+      'assets/items/jang-2/05.webp'
+    ]
+  },
+  {
+    id: 'jang-3',
+    series: '《장, 장, 장.》',
+    title: '제3권호',
+    description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
+    price: 6000,
+    originalPrice: 8000,
+    images: [
+      'assets/items/jang-3/01.webp',
+      'assets/items/jang-3/02.webp',
+      'assets/items/jang-3/03.webp',
+      'assets/items/jang-3/04.webp',
+      'assets/items/jang-3/05.webp'
+    ]
+  },
+  {
+    id: 'jang-4',
+    series: '《장, 장, 장.》',
+    title: '제4권호',
+    description: '표지 이미지 준비 중 · 미리보기는 곧 올라갑니다.',
+    price: 6000,
+    originalPrice: 8000,
+    /* 이미지가 준비되면 assets/items/jang-4/ 에 넣고 아래처럼 채우세요.
+       images: ['assets/items/jang-4/01.webp']  */
+    images: [],
+    cover: {
+      theme: 'paper',
+      kicker: 'INDEPENDENT MAGAZINE',
+      title: '장, 장, 장.',
+      sub: '제4권호',
+      note: '표지 이미지 준비 중'
+    }
+  },
+  {
+    id: 'blue-things',
+    series: '《내가 믿지 못한 푸른 것들》',
+    title: '',
+    description: '표지 이미지 준비 중 · 표지가 준비되면 이 자리에 들어갑니다.',
+    price: 5000,
+    originalPrice: 6000,
+    /* 이미지가 준비되면 assets/items/blue-things/ 에 넣고 아래처럼 채우세요.
+       images: ['assets/items/blue-things/01.webp']  */
+    images: [],
+    cover: {
+      theme: 'blue',
+      kicker: 'EDITOR H',
+      title: '내가 믿지 못한\n푸른 것들',
+      sub: '',
+      note: '표지 이미지 준비 중'
+    }
+  }
+];

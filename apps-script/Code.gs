@@ -31,7 +31,7 @@ var ORDER_HEADERS = [
   '총결제금액',
   '배송지/CU지점',
   '이메일',
-  '입금예정일',
+  '입금일',
   '요청사항',
   '입금확인',
   '배송상태',
@@ -125,7 +125,7 @@ function appendOrder_(data) {
     row[O.email] = data.email || '';
     row[O.depositDate] = data.depositDate || '';
     row[O.memo] = data.memo || '';
-    row[O.depositStatus] = '미확인';
+    row[O.depositStatus] = '확인요청';
     row[O.shippingStatus] = '접수';
     row[O.tracking] = '';
 

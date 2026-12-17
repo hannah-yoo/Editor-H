@@ -899,6 +899,49 @@ h1, h2, h3, h4 {
   flex: 0 0 auto;
 }
 
+/* 입금 확인 블록 */
+.fieldset-pay { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 2px; padding: 16px !important; margin-top: 4px; }
+.pay-box {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+.pay-amount-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pay-label { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.pay-amount {
+  font-size: clamp(22px, 5.4vw, 28px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pay-breakdown { font-size: 12px; color: var(--muted); }
+.pay-bank {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+}
+.pay-bank-name { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pay-bank-holder { font-size: 12px; color: rgba(251, 249, 244, 0.75); }
+.pay-bank .copy-btn { margin-left: auto; border-color: rgba(251, 249, 244, 0.45); color: var(--paper); }
+.pay-bank .copy-btn:hover { background: var(--paper); color: var(--ink); }
+.pay-note { font-size: 12px; color: var(--ink-soft); line-height: 1.6; margin-top: 2px; }
+.check-pay { margin-top: 12px; font-size: 13px; }
+.check-pay strong { font-weight: 800; }
+
 .submit-block {
   display: grid;
   gap: 12px;

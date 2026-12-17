@@ -611,15 +611,19 @@
       </div>
       <div class="confirm-block confirm-bank" data-pay-show="CNY" hidden>
         <p class="confirm-label" data-i18n="confirm.payMethod">결제 수단</p>
-        <p class="confirm-bank-line confirm-pay-line"><span class="confirm-method-name" data-i18n="pay.alipayName">支付宝 (Alipay)</span> <span class="confirm-method-name" data-pay-alipay-name>Hannah Yoo</span></p>
-        <figure class="pay-qr pay-qr-confirm">
-          <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
-          <div class="pay-qr-empty" data-qr-empty hidden>
-            <span class="pay-qr-mark" aria-hidden="true">▦</span>
-            <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
+        <div class="confirm-pay-grid">
+          <div class="confirm-pay-info">
+            <p class="confirm-bank-line confirm-pay-line"><span class="confirm-method-name" data-i18n="pay.alipayName">支付宝 (Alipay)</span> <span class="confirm-method-name" data-pay-alipay-name>Hannah Yoo</span></p>
+            <p class="confirm-sub" data-pay-sent-line>보낸 사람 — · 보낸 날 —</p>
           </div>
-        </figure>
-        <p class="confirm-sub" data-pay-sent-line>보낸 사람 — · 보낸 날 —</p>
+          <figure class="pay-qr pay-qr-confirm">
+            <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+            <div class="pay-qr-empty" data-qr-empty hidden>
+              <span class="pay-qr-mark" aria-hidden="true">▦</span>
+              <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
+            </div>
+          </figure>
+        </div>
       </div>
     </div>
 

@@ -1736,9 +1736,18 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
   background: #FFFFFF;
 }
 .confirm-method-name { font-weight: 800; }
-.confirm-pay-line { justify-content: flex-start; gap: 10px; }
+.confirm-pay-grid { display: grid; gap: 12px; align-items: center; justify-items: start; }
+@media (min-width: 560px) {
+  .confirm-pay-grid { grid-template-columns: minmax(0, 1fr) auto; }
+}
+.confirm-pay-info { display: grid; gap: 6px; align-content: center; }
+.confirm-bank .confirm-pay-line {
+  justify-content: flex-start;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  font-size: 17px;
+}
 .confirm-bank .pay-qr-confirm { justify-items: start; }
-.confirm-bank .pay-qr-cap { text-align: left; }
 .confirm-pay-id {
   font-weight: 800;
   word-break: break-all;

@@ -1606,7 +1606,7 @@ function adminOrderJson_(r) {
 
 /* 주문번호 비교 — 공백·대소문자 차이를 없앱니다 */
 function normOrderNo_(value) {
-  return String(value === undefined || value === null ? '' : value).replace(/\s+/g, '').toLowerCase();
+  return String(value === undefined || value === null ? '' : value).replace(/\\s+/g, '').toLowerCase();
 }
 
 function digestHex_(value) {

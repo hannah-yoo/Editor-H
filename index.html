@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="i18n.js"></script>
 </head>
@@ -37,10 +37,23 @@
         <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KR</button>
         <span class="lang-sep" aria-hidden="true">/</span>
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn lang-btn-cjk" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn lang-btn-cjk" data-lang="ja" aria-pressed="false" lang="ja">JP</button>
       </div>
     </div>
   </div>
 </header>
+
+<!-- 브라우저 언어로 자동 전환했을 때만 보이는 안내 팝업 (i18n.js) -->
+<div class="lang-notice" data-lang-notice role="status" aria-live="polite" aria-label="언어 안내" data-i18n-aria="langNotice.aria" hidden>
+  <p class="lang-notice-text" data-i18n="langNotice.text">브라우저 언어에 맞춰 표시 언어를 바꿨습니다.</p>
+  <div class="lang-notice-actions">
+    <button type="button" class="lang-notice-btn lang-notice-keep" data-lang-notice-keep data-i18n="langNotice.keep">Keep</button>
+    <button type="button" class="lang-notice-btn lang-notice-ko" data-lang-notice-ko lang="ko">한국어</button>
+  </div>
+</div>
 
 <main id="top">
   <section class="hero">

@@ -1,11 +1,14 @@
 /* ==========================================================================
    에디터 H 스토어 — i18n.js
-   한국어 / English 문구 사전과 언어 전환 (KR / EN, ?lang=en)
+   한국어 / English / 简体中文 / 日本語 문구 사전과 언어 전환
+   (KR / EN / 中文 / JP, ?lang=ko|en|zh|ja)
    --------------------------------------------------------------------------
    · 모든 화면 문구는 이 파일의 사전에 모아 두었습니다.
    · HTML의 정적 문구는 data-i18n / data-i18n-html / data-i18n-ph / data-i18n-aria
      속성으로, app.js가 만드는 문구는 EditorHI18n.t('key') 로 불러옵니다.
-   · 문구를 고칠 때는 아래 STRINGS 의 같은 key 를 ko / en 양쪽에서 함께 고치세요.
+   · 문구를 고칠 때는 아래 STRINGS 의 같은 key 를 ko / en / zh / ja 네 곳에서 함께 고치세요.
+   · 첫 방문에 브라우저(휴대폰) 언어가 en·zh·ja 이면 그 언어로 자동 전환하고
+     화면 오른쪽 위에 안내 팝업(data-lang-notice)을 띄웁니다.
    ========================================================================== */
 
 (function () {
@@ -124,6 +127,7 @@
       'form.agreePrefix': '위 계좌로 총 결제 금액',
       'form.agreeSuffix': '입금을 완료했습니다.',
       'form.submitLabel': '입금 완료 · 주문서 보내기',
+      'form.sending': '주문서 보내는 중…',
       'form.submitNote': '입금이 확인되면 주문 순서대로 포장해 발송합니다.',
       'form.payBreakdown': '상품 {sub} + 포장·배송비 {ship}',
       'form.payBreakdownNone': '상품 {sub} + 포장·배송비 0원 (배송 방식 미선택)',
@@ -166,6 +170,8 @@
       'meta.dropoff': '배송지',
       'meta.answerLabel': '답변',
       'meta.answerWait': '아직 답변이 등록되지 않았습니다. 답변이 달리면 이 화면에 표시되고, 급한 문의는 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>으로도 보내 주세요.',
+      'status.unconfirmed': '미확인',
+      'status.received': '접수',
 
       'guide.title': '주문 안내',
       'guide.shipTitle': '배송 방식과 포장·배송비',
@@ -303,6 +309,10 @@
       'intl.mailSubject': '해외우편 문의 — 장, 장, 장. ({items})',
       'intl.mailBody': '안녕하세요,\n해외우편으로 장, 장, 장. 매거진을 받고 싶습니다.\n\n[담은 매거진]\n{lines}\n{qty} · 상품금액 {subtotal}\n\n[배송 정보]\n받는 분 성함:\n배송 국가:\n주소 (영문):\n연락처:\n이메일:\n\n[결제]\n원하시는 결제 수단 (Venmo · 支付宝):\n\n배송비까지 포함한 금액과 결제 방법을 안내해 주세요.\n감사합니다.',
       'intl.itemLine': '· {name} ×{qty}',
+
+      'langNotice.aria': '언어 안내',
+      'langNotice.text': '브라우저 언어에 맞춰 한국어로 표시합니다.',
+      'langNotice.keep': '한국어로 보기'
     },
 
     /* ======================= English ======================= */
@@ -417,6 +427,7 @@
       'form.agreePrefix': 'I have transferred the total of',
       'form.agreeSuffix': 'to the account above.',
       'form.submitLabel': 'Deposit complete · Send order',
+      'form.sending': 'Sending…',
       'form.submitNote': 'Once the deposit is confirmed, orders are packed and shipped in order.',
       'form.payBreakdown': 'Items {sub} + packaging & shipping {ship}',
       'form.payBreakdownNone': 'Items {sub} + packaging & shipping ₩0 (no method chosen)',
@@ -459,6 +470,8 @@
       'meta.dropoff': 'Delivery',
       'meta.answerLabel': 'Answer',
       'meta.answerWait': 'No answer yet. Once it is posted it appears on this screen; for anything urgent write to <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>.',
+      'status.unconfirmed': 'Unconfirmed',
+      'status.received': 'Received',
 
       'guide.title': 'Order Guide',
       'guide.shipTitle': 'Packaging & shipping rates',
@@ -596,35 +609,670 @@
       'intl.mailSubject': 'International shipping inquiry — Wardrobes, Yards, Records ({items})',
       'intl.mailBody': 'Hello,\nI would like to order Jang, Jang, Jang. with international shipping.\n\n[Issues]\n{lines}\n{qty} · {subtotal}\n\n[Delivery details]\nName:\nCountry:\nAddress (in English):\nPhone:\nEmail:\n\n[Payment]\nPreferred payment method (Venmo · 支付宝):\n\nPlease reply with the total including shipping and how to pay.\nThank you.',
       'intl.itemLine': '· {name} ×{qty}',
+
+      'langNotice.aria': 'Language notice',
+      'langNotice.text': 'We switched this page to English based on your browser language.',
+      'langNotice.keep': 'Keep English'
+    },
+
+    /* ======================= 简体中文 ======================= */
+    zh: {
+      'meta.title': '衣橱、庭院、文书 — 独立杂志',
+      'meta.description': '独立杂志“衣橱、庭院、文书”第1–3期以年末纪念25%折扣寄出。每3本减₩2,000、每5本减₩3,000组合优惠。韩国国内使用银行转账，海外请通过邮件咨询下单。',
+      'meta.ogTitle': '衣橱、庭院、文书',
+      'meta.ogDescription': '衣橱、庭院、文书 — 第1–3期 年末纪念 25% 折扣',
+
+      'a11y.skip': '跳到正文',
+      'a11y.nav': '主菜单',
+      'a11y.lang': '语言选择',
+      'a11y.brand': '衣橱、庭院、文书，返回首页',
+
+      'brand.name': '衣橱、庭院、文书',
+      'brand.sub': 'Editor H 商店',
+
+      'nav.magazine': '杂志',
+      'nav.order': '订单',
+      'nav.lookup': '订单·咨询',
+      'nav.guide': '订购指南',
+      'nav.inquiry': '咨询',
+
+      'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末特惠',
+      'hero.title': '衣橱、庭院、文书',
+      'hero.tagline': '把衣橱里的生活方式，<br>带到庭院中来。',
+      'hero.lede': '每一种与众不同的习惯都有自己的故事。以衣橱（欌）、庭院（場）、文书（狀）三种含义命名的独立杂志 <strong class="title-heavy">衣橱、庭院、文书</strong>，每一期都从衣橱般幽深的角落挖掘独特的生活方式，把它们带到众人共享的庭院，并记录成册。',
+      'hero.cta1': '查看杂志',
+      'hero.cta2': '配送·付款指南',
+      'hero.priceLabel': '特惠价',
+      'hero.price': '<strong class="title-heavy">衣橱、庭院、文书</strong> 第1~3期 · 每本 ₩6,000（原价 ₩8,000）',
+      'hero.bankLabel': '汇款账户',
+      'hero.bank': '友利银行 1002-758-265291（户名 유해나）',
+
+      'shop.title': '杂志',
+      'shop.note': '请按期刊选择数量。可选的配送方式会随加入的数量而变化。',
+      'shop.bundle': '每3本减 ₩2,000 · 每5本减 ₩3,000',
+      'shop.noscript': '请开启浏览器 JavaScript 以使用订单。咨询：<a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>',
+
+      'order.title': '订单',
+      'order.note': '请核对金额和账户后<strong>先完成汇款</strong>，再提交订单。系统会发放订单号，确认到款后将安排寄出。',
+
+      'summary.title': '订单汇总',
+      'summary.empty': '还没有加入杂志。',
+      'summary.subtotal': '商品金额',
+      'summary.shipping': '包装·运费',
+      'summary.total': '应付总额',
+      'summary.discount': '组合优惠',
+      'summary.count': { one: '共 {n}本', other: '共 {n}本' },
+      'summary.shipNone': '尚未选择配送方式',
+      'summary.shipQuoted': '另行通知',
+
+      'bank.title': '银行转账',
+      'bank.holder': '户名',
+      'bank.hint': '如汇款人姓名与订户不同，请在订单中注明。',
+      'ui.copy': '复制',
+      'ui.copied': '已复制',
+
+      'form.orderer': '订户信息',
+      'form.name': '订户姓名',
+      'form.namePh': '姓名',
+      'form.required': '必填',
+      'form.optional': '选填',
+      'form.phone': '联系电话',
+      'form.phonePh': '010-0000-0000',
+      'form.email': '邮箱',
+      'form.emailPh': 'example@mail.com',
+
+      'form.shipTitle': '配送方式',
+      'form.shipNote': '可选的配送方式会随加入的数量而变化。',
+      'ship.post.name': '普通邮件',
+      'ship.post.fee': '₩1,200',
+      'ship.post.desc': '无法查询 · 限1本',
+      'ship.registered.name': '准挂号',
+      'ship.registered.fee': '₩2,000',
+      'ship.registered.desc': '可查询 · 最多3本',
+      'ship.parcel.name': '普通快递',
+      'ship.parcel.fee': '₩3,500',
+      'ship.parcel.desc': '不限本数 · 按邮编地址送到家',
+      'ship.cu.name': 'CU便利店取件',
+      'ship.cu.fee': '₩2,000',
+      'ship.cu.desc': '不限本数 · 送至指定CU门店',
+      'ship.intl.name': '海外邮寄',
+      'ship.intl.fee': '需邮件咨询',
+      'ship.intl.desc': '不限本数 · 包装·运费由邮件告知',
+      'ship.need': '加入1本以上杂志后即可选择',
+      'ship.max': '{name} — 最多只能选 {maxText}（当前 {qtyText}）',
+      'ship.off': '当前共 {qtyText}，无法使用{name}。请选择其他配送方式。',
+
+      'form.postcode': '邮编',
+      'form.postcodePh': '00000',
+      'form.address': '地址',
+      'form.addressPh': '街道地址',
+      'form.address2': '详细地址',
+      'form.address2Ph': '楼栋·房间号（如适用）',
+      'form.cuStore': '取件的CU门店名称',
+      'form.cuStorePh': '例：CU 弘大店',
+      'form.cuStoreHint': '请准确填写取件门店名称。如果不确定，填写最近的CU门店即可，我们确认后会告知您。',
+
+      'form.requestTitle': '备注',
+      'form.memo': '备注',
+      'form.memoPh': '包装、配送相关的要求请写在这里。',
+
+      'form.payTitle': '汇款确认',
+      'form.payLabel': '汇款金额',
+      'form.payHolder': '户名 유해나',
+      'form.copyAccount': '复制账号',
+      'form.payNote': '请<strong>先向上述账户汇款</strong>，再提交订单。',
+      'form.depositor': '汇款人姓名',
+      'form.depositorPh': '银行流水上显示的名字',
+      'form.depositDate': '汇款日期',
+      'form.agreePrefix': '我已向上述账户汇出应付总额',
+      'form.agreeSuffix': '。',
+      'form.submitLabel': '已汇款 · 提交订单',
+      'form.sending': '正在发送…',
+      'form.submitNote': '确认到款后，将按订单顺序包装寄出。',
+      'form.payBreakdown': '商品 {sub} + 包装·运费 {ship}',
+      'form.payBreakdownNone': '商品 {sub} + 包装·运费 ₩0（未选配送方式）',
+      'form.payBreakdownSale': '商品 {gross} − 组合优惠 {discount} + 包装·运费 {ship}',
+
+      'lookup.title': '我的订单·咨询查询',
+      'lookup.note': '无需注册即可查询订单记录和咨询答复。只有姓名与确认信息相符时才会显示，最新的排在最前。',
+      'lookup.name': '姓名',
+      'lookup.namePh': '订户姓名或汇款人姓名',
+      'lookup.code': '订单号 / 咨询号',
+      'lookup.phone': '联系电话',
+      'lookup.email': '邮箱',
+      'lookup.date': '下单日 / 汇款日',
+      'lookup.hint': '请填写姓名，并在上方项目中<strong>至少填写一项</strong>。只会显示信息相符的订单和咨询。',
+      'lookup.button': '查询',
+      'lookup.loading': '查询中…',
+      'lookup.initial': '查询结果将显示在这里。',
+      'lookup.empty': '没有找到相符的订单或咨询。请再次确认姓名写法和查询信息。<br>如果仍然找不到，请来信 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>。',
+      'lookup.noteDemo': '当前为预览模式。连接 Apps Script 之前，只能查询在本浏览器留下的订单和咨询。',
+      'lookup.noteFail': '无法载入订单和咨询。仅显示本浏览器中保存的记录。',
+      'lookup.count': { one: '订单 {orders} 笔 · 咨询 {inquiries} 条', other: '订单 {orders} 笔 · 咨询 {inquiries} 条' },
+      'lookup.orders': '订单记录',
+      'lookup.inquiries': '咨询与答复',
+      'lookup.errName': '请输入姓名。',
+      'lookup.errNeed': '除姓名外，请至少填写订单号、咨询号、邮箱、电话、日期中的一项。',
+      'lookup.answered': '已答复',
+      'lookup.waiting': '待答复',
+
+      'meta.orderedAt': '下单时间',
+      'meta.depositDate': '汇款日期',
+      'meta.copies': '总本数',
+      'meta.copiesValue': { one: '{n}本', other: '{n}本' },
+      'meta.shipping': '配送方式',
+      'meta.total': '应付总额',
+      'meta.depositStatus': '汇款确认',
+      'meta.tracking': '快递单号',
+      'meta.items': '订购商品',
+      'meta.receivedAt': '受理时间',
+      'meta.relatedOrder': '相关订单',
+      'meta.dropoff': '配送地点',
+      'meta.answerLabel': '答复',
+      'meta.answerWait': '答复尚未登记。答复发布后会显示在此页面；如有急事，也可来信 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>。',
+      'status.unconfirmed': '未确认',
+      'status.received': '已受理',
+
+      'guide.title': '订购指南',
+      'guide.shipTitle': '配送方式与包装·运费',
+      'guide.payTitle': '汇款与寄出',
+      'guide.saleTitle': '特惠价格',
+      'guide.postK': '普通邮件',
+      'guide.postV': '₩1,200',
+      'guide.postD': '无法查询 · 限1本',
+      'guide.regK': '准挂号',
+      'guide.regV': '₩2,000',
+      'guide.regD': '可查询 · 最多3本',
+      'guide.parcelK': '普通快递',
+      'guide.parcelV': '₩3,500',
+      'guide.parcelD': '不限本数 · 送到家',
+      'guide.cuK': 'CU便利店取件',
+      'guide.cuV': '₩2,000',
+      'guide.cuD': '不限本数 · CU门店取件',
+      'guide.intlK': '海外邮寄',
+      'guide.intlV': '需邮件咨询',
+      'guide.intlD': '海外包装·运费·支付方式由邮件告知',
+      'guide.shipHint': '当加入的数量超过某方式上限时，该方式将无法选择。',
+      'guide.step1': '提交订单后会获得<strong>订单号</strong>。',
+      'guide.step2': '向<strong>友利银行 1002-758-265291</strong>（户名 유해나）汇出应付总额。',
+      'guide.step3': '确认到款后，将按订单顺序包装寄出。',
+      'guide.payHint': '如汇款人姓名与订户不同，请填写订单中的汇款人姓名一栏。',
+      'guide.saleK': '衣橱、庭院、文书',
+      'guide.saleV': '₩6,000',
+      'guide.saleD': '原价 ₩8,000 · 每本',
+      'guide.saleHint': '混选各期也按每本价格计算。',
+      'guide.bundleK': '组合优惠',
+      'guide.bundleV': '3本 −₩2,000 · 5本 −₩3,000',
+      'guide.bundleD': '自动按最优惠组合计算',
+
+      'footer.title': '衣橱、庭院、文书',
+      'footer.sub': 'Editor H 商店 · EDITOR H STORE',
+      'footer.contact': '联系',
+      'footer.inquire': '联系我们',
+      'footer.copy': '© {year} Editor H 商店。所有图片与文字的著作权归作者所有。',
+      'footer.instagram': 'Instagram @hannah.yoo.hy',
+
+      'bar.qty': { one: '共 {n}本', other: '共 {n}本' },
+      'bar.cta': '填写订单',
+
+      'confirm.eyebrow': 'ORDER RECEIVED',
+      'confirm.title': '已收到您的汇款订单',
+      'confirm.ledeOk': '已按您提交的汇款信息受理。确认到款后，将按订单顺序寄出。',
+      'confirm.ledeCheck': '请确认以下订单内容。确认到款后即安排寄出。',
+      'confirm.orderNo': '订单号',
+      'confirm.total': '应付总额',
+      'confirm.bank': '汇款账户',
+      'confirm.items': '订单内容',
+      'confirm.copyOrderNo': '复制订单号',
+      'confirm.copyAccount': '复制账户',
+      'confirm.copyOrder': '复制订单内容',
+      'confirm.newOrder': '填写新订单',
+      'confirm.lookup': '我的订单·咨询查询',
+      'confirm.help': '关于到款确认或配送的疑问，请来信 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a> 或使用本站的<strong>联系我们</strong>。',
+      'confirm.noticeDemo': '当前为预览模式。config.js 中尚未填写 Apps Script 网址，订单没有被记录到表格。请复制下面的订单内容并发送至 hannah.yoo.hy@gmail.com。',
+      'confirm.noticeError': '未能确认自动受理。请保存订单号，并复制下面的订单内容发送至 hannah.yoo.hy@gmail.com。',
+      'confirm.shipLine': '{method} · 包装·运费 {fee} · {dropoff}',
+      'confirm.breakdown': '商品 {sub} + 包装·运费 {ship}',
+      'confirm.breakdownSale': '商品 {gross} − 组合优惠 {discount} + 包装·运费 {ship}',
+      'confirm.depositorLine': '户名 유해나 · 汇款人 {depositor} · 汇款日 {date}',
+      'confirm.itemLine': '{name} ×{qty}',
+
+      'inquiry.title': '联系我们',
+      'inquiry.lede': '关于订单、汇款或配送的疑问，请在下方<strong>咨询表单</strong>留言。答复可在<strong>我的订单·咨询查询</strong>中查看。',
+      'inquiry.emailLabel': '邮箱',
+      'inquiry.copyAddr': '复制地址',
+      'inquiry.formTitle': '在本站留言咨询',
+      'inquiry.name': '姓名',
+      'inquiry.contact': '邮箱或电话',
+      'inquiry.contactPh': 'example@mail.com / 010-0000-0000',
+      'inquiry.contactHint': '用于联系和回复。填写邮箱时，我们也会通过邮件答复。',
+      'inquiry.orderNo': '相关订单号',
+      'inquiry.message': '咨询内容',
+      'inquiry.messagePh': '请写下您的疑问。',
+      'inquiry.submit': '发送咨询',
+      'inquiry.sending': '发送中…',
+      'inquiry.note': '提交后会获得咨询号，答复登记后可在<strong>我的订单·咨询查询</strong>中查看。',
+      'inquiry.doneTitle': '咨询已受理',
+      'inquiry.doneOk': '咨询已受理。答复登记后可在<strong>我的订单·咨询查询</strong>中查看。',
+      'inquiry.doneError': '未能确认自动受理。请保存咨询号，并同时告知 hannah.yoo.hy@gmail.com。',
+      'inquiry.doneDemo': '当前为预览模式。内容只保存在本浏览器；连接 Apps Script 后将记录到表格（咨询记录）中。',
+      'inquiry.reset': '再写一条咨询',
+      'inquiry.close': '关闭',
+      'inquiry.ariaClose': '关闭咨询窗口',
+      'inquiry.errName': '请输入姓名。',
+      'inquiry.errContact': '请填写用于接收答复的邮箱或电话。',
+      'inquiry.errContactFormat': '请填写邮箱地址或手机号码。',
+      'inquiry.errMessage': '请填写咨询内容。',
+
+      'errors.name': '请输入订户姓名。',
+      'errors.phone': '请输入联系电话。',
+      'errors.phoneFormat': '请填写正确的联系电话。（例：010-0000-0000）',
+      'errors.email': '请确认邮箱地址。',
+      'errors.itemFirst': '请加入至少1本杂志。',
+      'errors.shipPick': '请选择配送方式。',
+      'errors.shipMatch': '请选择与数量相符的配送方式。',
+      'errors.postcode': '请输入邮编。',
+      'errors.address': '请输入地址。',
+      'errors.cu': '请输入取件的CU门店名称。',
+      'errors.depositor': '请输入汇款人姓名。（银行流水上显示的名字）',
+      'errors.depositDate': '请选择汇款日期。',
+      'errors.agree': '请先向上述账户汇款，然后勾选确认框。',
+
+      'card.badge': '年末特惠',
+      'card.preview': '预览',
+      'card.cover': '封面',
+      'card.picked': { one: '已加入 {n}本', other: '已加入 {n}本' },
+      'card.off': '年末纪念 {n}% 折扣',
+      'card.comingSoon': '2027 Coming Soon',
+      'card.comingSoonNote': '目前无法订购。',
+      'card.ariaPrev': '上一张预览',
+      'card.ariaNext': '下一张预览',
+      'card.ariaDot': '第 {i} 张预览',
+      'card.ariaMinus': '{name} 减少数量',
+      'card.ariaPlus': '{name} 增加数量',
+      'card.group': '{name} 预览',
+      'card.alt': '{name} 预览 {i}',
+      'card.coverNote': '封面准备中',
+
+      'intl.eyebrow': 'INTERNATIONAL SHIPPING',
+      'intl.title': '海外邮寄（需先咨询）',
+      'intl.lede': '海外配送请通过邮件咨询。请一并将您选择的期刊和数量告知我们，我们会回复海外包装·运费与支付方式。此类订单不使用韩国国内的转账订单表。',
+      'intl.payLabel': '海外支付',
+      'intl.pay': '可使用 Venmo · 支付宝 — 请通过邮件告知收货地址和希望使用的支付方式，我们会回复含运费的总金额。',
+      'intl.alipayAlias': 'Alipay',
+      'intl.cartLabel': '已加入的杂志',
+      'intl.cartEmpty': '还没有加入杂志。',
+      'intl.copyEmail': '复制邮箱',
+      'intl.sendEmail': '用邮件应用打开',
+      'intl.note': '如果邮件应用没有打开，请直接发送至 hannah.yoo.hy@gmail.com。',
+      'intl.blocked': '海外邮寄不使用本站订单表，而是通过邮件进行。请查看下方说明。',
+      'intl.mailSubject': '海外邮寄咨询 — 衣橱、庭院、文书（{items}）',
+      'intl.mailBody': '您好，\n我想通过海外邮寄购买 衣橱、庭院、文书 杂志。\n\n[已选杂志]\n{lines}\n{qty} · 商品金额 {subtotal}\n\n[配送信息]\n收件人姓名：\n配送国家/地区：\n地址（英文）：\n联系电话：\n邮箱：\n\n[支付]\n希望使用的支付方式（Venmo · 支付宝）：\n\n请告知含运费的总金额和支付方式。\n谢谢。',
+      'intl.itemLine': '· {name} ×{qty}',
+
+      'langNotice.aria': '语言提示',
+      'langNotice.text': '已根据浏览器语言切换为中文。',
+      'langNotice.keep': '继续使用中文'
+    },
+
+    /* ======================= 日本語 ======================= */
+    ja: {
+      'meta.title': '箪笥、庭、文書 — 独立系マガジン',
+      'meta.description': '独立系マガジン「箪笥、庭、文書」第1–3号を年末記念25%オフでお届けします。3冊ごとに₩2,000、5冊ごとに₩3,000のセット割引。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
+      'meta.ogTitle': '箪笥、庭、文書',
+      'meta.ogDescription': '箪笥、庭、文書 — 第1–3号 年末記念 25%オフ',
+
+      'a11y.skip': '本文へスキップ',
+      'a11y.nav': 'メインメニュー',
+      'a11y.lang': '言語選択',
+      'a11y.brand': '箪笥、庭、文書、ホームへ',
+
+      'brand.name': '箪笥、庭、文書',
+      'brand.sub': 'Editor H ストア',
+
+      'nav.magazine': 'マガジン',
+      'nav.order': '注文フォーム',
+      'nav.lookup': '注文・お問い合わせ',
+      'nav.guide': 'ご注文ガイド',
+      'nav.inquiry': 'お問い合わせ',
+
+      'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末セール',
+      'hero.title': '箪笥、庭、文書',
+      'hero.tagline': '箪笥の中のライフスタイルを、<br>庭へ。',
+      'hero.lede': '変わった癖にも、それぞれの物語がある。箪笥（欌）、庭（場）、文書（狀）の三つの意味を名に持つ独立系マガジン <strong class="title-heavy">箪笥、庭、文書</strong>。号ごとに、箪笥のように奥深くに隠れた独特なライフスタイルを掘り起こし、みんなの庭へ引き出して記録します。',
+      'hero.cta1': 'マガジンを見る',
+      'hero.cta2': '配送・お支払いのご案内',
+      'hero.priceLabel': 'セール価格',
+      'hero.price': '<strong class="title-heavy">箪笥、庭、文書</strong> 第1～3号 · 1冊 ₩6,000（定価 ₩8,000）',
+      'hero.bankLabel': '振込先',
+      'hero.bank': 'ウリ銀行 1002-758-265291（口座名義 유해나）',
+
+      'shop.title': 'マガジン',
+      'shop.note': '号ごとに数量を入れてください。入れた冊数によって選べる配送方法が変わります。',
+      'shop.bundle': '3冊ごとに ₩2,000 · 5冊ごとに ₩3,000 追加割引',
+      'shop.noscript': '注文フォームを使うには、ブラウザのJavaScriptを有効にしてください。お問い合わせ：<a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>',
+
+      'order.title': '注文フォーム',
+      'order.note': '金額と口座をご確認のうえ<strong>先にご入金</strong>いただき、注文フォームを送信してください。注文番号が発行され、入金確認後に発送します。',
+
+      'summary.title': '注文内容',
+      'summary.empty': 'まだマガジンが入っていません。',
+      'summary.subtotal': '商品金額',
+      'summary.shipping': '梱包・送料',
+      'summary.total': 'お支払い合計',
+      'summary.discount': 'セット割引',
+      'summary.count': { one: '全 {n}冊', other: '全 {n}冊' },
+      'summary.shipNone': '配送方法未選択',
+      'summary.shipQuoted': '別途ご案内',
+
+      'bank.title': '銀行振込',
+      'bank.holder': '口座名義',
+      'bank.hint': '振込人名義が注文者と異なる場合は、注文フォームにご記入ください。',
+      'ui.copy': 'コピー',
+      'ui.copied': 'コピーしました',
+
+      'form.orderer': '注文者情報',
+      'form.name': '注文者名',
+      'form.namePh': 'お名前',
+      'form.required': '必須',
+      'form.optional': '任意',
+      'form.phone': '電話番号',
+      'form.phonePh': '010-0000-0000',
+      'form.email': 'メールアドレス',
+      'form.emailPh': 'example@mail.com',
+
+      'form.shipTitle': '配送方法',
+      'form.shipNote': '入れた冊数によって選べる方法が変わります。',
+      'ship.post.name': '普通郵便',
+      'ship.post.fee': '₩1,200',
+      'ship.post.desc': '追跡なし · 1冊のみ',
+      'ship.registered.name': '準書留',
+      'ship.registered.fee': '₩2,000',
+      'ship.registered.desc': '追跡あり · 3冊まで',
+      'ship.parcel.name': '宅配便',
+      'ship.parcel.fee': '₩3,500',
+      'ship.parcel.desc': '冊数制限なし · 郵便番号・住所へお届け',
+      'ship.cu.name': 'CUコンビニ受け取り',
+      'ship.cu.fee': '₩2,000',
+      'ship.cu.desc': '冊数制限なし · ご指定のCU店舗へ',
+      'ship.intl.name': '海外郵便',
+      'ship.intl.fee': 'メールにてご案内',
+      'ship.intl.desc': '冊数制限なし · 梱包・送料はメールでご案内',
+      'ship.need': 'マガジンを1冊以上入れると選べます',
+      'ship.max': '{name} — {maxText}まで選択できます（現在 {qtyText}）',
+      'ship.off': '冊数が {qtyText} になったため{name}は選べません。別の配送方法をお選びください。',
+
+      'form.postcode': '郵便番号',
+      'form.postcodePh': '00000',
+      'form.address': '住所',
+      'form.addressPh': '番地・通り名',
+      'form.address2': '建物名・部屋番号',
+      'form.address2Ph': '建物名・号室（ある場合）',
+      'form.cuStore': '受け取り先のCU店舗名',
+      'form.cuStorePh': '例：CU 弘大店',
+      'form.cuStoreHint': '受け取り先の店舗名を正確にご記入ください。店舗がわからない場合は最寄りのCU店舗名をお書きいただければ、確認してご案内します。',
+
+      'form.requestTitle': 'ご要望',
+      'form.memo': 'ご要望',
+      'form.memoPh': '梱包や配送についてのご希望をご記入ください。',
+
+      'form.payTitle': '入金確認',
+      'form.payLabel': 'ご入金額',
+      'form.payHolder': '口座名義 유해나',
+      'form.copyAccount': '口座番号をコピー',
+      'form.payNote': '<strong>上記口座へ先にお振り込み</strong>のうえ、注文フォームを送信してください。',
+      'form.depositor': '振込人名義',
+      'form.depositorPh': '通帳に表示されるお名前',
+      'form.depositDate': '振込日',
+      'form.agreePrefix': '上記口座へ合計',
+      'form.agreeSuffix': 'を振り込みました。',
+      'form.submitLabel': '入金完了 · 注文を送信',
+      'form.sending': '送信中…',
+      'form.submitNote': '入金確認後、ご注文順に梱包して発送します。',
+      'form.payBreakdown': '商品 {sub} + 梱包・送料 {ship}',
+      'form.payBreakdownNone': '商品 {sub} + 梱包・送料 {ship}（配送方法未選択）',
+      'form.payBreakdownSale': '商品 {gross} − セット割引 {discount} + 梱包・送料 {ship}',
+
+      'lookup.title': '注文・お問い合わせ照会',
+      'lookup.note': '会員登録なしで注文履歴とお問い合わせの回答を確認できます。お名前と確認情報が一致する場合のみ表示され、新しいものが上に並びます。',
+      'lookup.name': 'お名前',
+      'lookup.namePh': '注文者名または振込人名義',
+      'lookup.code': '注文番号 / お問い合わせ番号',
+      'lookup.phone': '電話番号',
+      'lookup.email': 'メールアドレス',
+      'lookup.date': '注文日 / 振込日',
+      'lookup.hint': 'お名前とあわせて、上の項目から<strong>1つ以上</strong>ご入力ください。情報が一致する注文とお問い合わせのみ表示されます。',
+      'lookup.button': '照会する',
+      'lookup.loading': '照会中…',
+      'lookup.initial': '照会結果がここに表示されます。',
+      'lookup.empty': '一致する注文・お問い合わせが見つかりませんでした。お名前の表記と確認情報をもう一度ご確認ください。<br>それでも見つからない場合は <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a> までご連絡ください。',
+      'lookup.noteDemo': 'プレビューモードです。Apps Script を接続するまでは、このブラウザに残した注文・お問い合わせのみ照会できます。',
+      'lookup.noteFail': '注文・お問い合わせを読み込めませんでした。このブラウザに残っている記録のみ表示します。',
+      'lookup.count': { one: '注文 {orders}件 · お問い合わせ {inquiries}件', other: '注文 {orders}件 · お問い合わせ {inquiries}件' },
+      'lookup.orders': '注文履歴',
+      'lookup.inquiries': 'お問い合わせと回答',
+      'lookup.errName': 'お名前をご入力ください。',
+      'lookup.errNeed': 'お名前のほか、注文番号・お問い合わせ番号・メールアドレス・電話番号・日付のうち1つ以上をご入力ください。',
+      'lookup.answered': '回答済み',
+      'lookup.waiting': '回答待ち',
+
+      'meta.orderedAt': '注文日時',
+      'meta.depositDate': '振込日',
+      'meta.copies': '合計冊数',
+      'meta.copiesValue': { one: '{n}冊', other: '{n}冊' },
+      'meta.shipping': '配送方法',
+      'meta.total': 'お支払い合計',
+      'meta.depositStatus': '入金確認',
+      'meta.tracking': '追跡番号',
+      'meta.items': '注文商品',
+      'meta.receivedAt': '受付日時',
+      'meta.relatedOrder': '関連注文',
+      'meta.dropoff': '届け先',
+      'meta.answerLabel': '回答',
+      'meta.answerWait': 'まだ回答が登録されていません。回答が付くとこの画面に表示されます。お急ぎの場合は <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a> へもお送りください。',
+      'status.unconfirmed': '未確認',
+      'status.received': '受付済み',
+
+      'guide.title': 'ご注文ガイド',
+      'guide.shipTitle': '配送方法と梱包・送料',
+      'guide.payTitle': '入金と発送',
+      'guide.saleTitle': 'セール価格',
+      'guide.postK': '普通郵便',
+      'guide.postV': '₩1,200',
+      'guide.postD': '追跡なし · 1冊のみ',
+      'guide.regK': '準書留',
+      'guide.regV': '₩2,000',
+      'guide.regD': '追跡あり · 3冊まで',
+      'guide.parcelK': '宅配便',
+      'guide.parcelV': '₩3,500',
+      'guide.parcelD': '冊数制限なし · ご自宅へお届け',
+      'guide.cuK': 'CUコンビニ受け取り',
+      'guide.cuV': '₩2,000',
+      'guide.cuD': '冊数制限なし · CU店舗で受け取り',
+      'guide.intlK': '海外郵便',
+      'guide.intlV': 'メールにてご案内',
+      'guide.intlD': '海外の梱包・送料・お支払い方法はメールでご案内',
+      'guide.shipHint': '入れた冊数が上限を超えると、その方法は選べなくなります。',
+      'guide.step1': '注文フォームを送信すると<strong>注文番号</strong>が発行されます。',
+      'guide.step2': '<strong>ウリ銀行 1002-758-265291</strong>（口座名義 유해나）へ合計金額をお振り込みください。',
+      'guide.step3': '入金確認後、ご注文順に梱包して発送します。',
+      'guide.payHint': '振込人名義が注文者と異なる場合は、注文フォームの振込人名義欄にご記入ください。',
+      'guide.saleK': '箪笥、庭、文書',
+      'guide.saleV': '₩6,000',
+      'guide.saleD': '定価 ₩8,000 · 1冊',
+      'guide.saleHint': '号を混ぜて入れても1冊あたりの価格が適用されます。',
+      'guide.bundleK': 'セット割引',
+      'guide.bundleV': '3冊 −₩2,000 · 5冊 −₩3,000',
+      'guide.bundleD': '最もお得な組み合わせで自動計算',
+
+      'footer.title': '箪笥、庭、文書',
+      'footer.sub': 'Editor H ストア · EDITOR H STORE',
+      'footer.contact': 'お問い合わせ',
+      'footer.inquire': 'お問い合わせ',
+      'footer.copy': '© {year} Editor H ストア。すべての画像と文章の著作権は作家にあります。',
+      'footer.instagram': 'Instagram @hannah.yoo.hy',
+
+      'bar.qty': { one: '全 {n}冊', other: '全 {n}冊' },
+      'bar.cta': '注文フォームへ',
+
+      'confirm.eyebrow': 'ORDER RECEIVED',
+      'confirm.title': 'お支払い済みのご注文を受け付けました',
+      'confirm.ledeOk': 'ご入金内容で受け付けました。入金確認後にご注文順に発送します。',
+      'confirm.ledeCheck': '以下のご注文内容をご確認ください。入金確認後に発送します。',
+      'confirm.orderNo': '注文番号',
+      'confirm.total': 'お支払い合計',
+      'confirm.bank': '振込先',
+      'confirm.items': 'ご注文内容',
+      'confirm.copyOrderNo': '注文番号をコピー',
+      'confirm.copyAccount': '口座をコピー',
+      'confirm.copyOrder': '注文内容をコピー',
+      'confirm.newOrder': '新しい注文フォームへ',
+      'confirm.lookup': '注文・お問い合わせ照会',
+      'confirm.help': '入金確認や配送についてご不明な点は <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a> またはサイトの<strong>お問い合わせ</strong>までお知らせください。',
+      'confirm.noticeDemo': 'プレビューモードです。config.js に Apps Script のURLがまだないため、注文はシートに記録されていません。下の注文内容をコピーして hannah.yoo.hy@gmail.com へお送りください。',
+      'confirm.noticeError': '自動受付を確認できませんでした。注文番号を保管し、下の注文内容をコピーして hannah.yoo.hy@gmail.com へお送りください。',
+      'confirm.shipLine': '{method} · 梱包・送料 {fee} · {dropoff}',
+      'confirm.breakdown': '商品 {sub} + 梱包・送料 {ship}',
+      'confirm.breakdownSale': '商品 {gross} − セット割引 {discount} + 梱包・送料 {ship}',
+      'confirm.depositorLine': '口座名義 유해나 · 振込人 {depositor} · 振込日 {date}',
+      'confirm.itemLine': '{name} ×{qty}',
+
+      'inquiry.title': 'お問い合わせ',
+      'inquiry.lede': 'ご注文・入金・配送についてのご質問は、下の<strong>お問い合わせフォーム</strong>からお寄せください。回答は<strong>注文・お問い合わせ照会</strong>で確認できます。',
+      'inquiry.emailLabel': 'メールアドレス',
+      'inquiry.copyAddr': 'アドレスをコピー',
+      'inquiry.formTitle': 'サイトからお問い合わせ',
+      'inquiry.name': 'お名前',
+      'inquiry.contact': 'メールアドレスまたは電話番号',
+      'inquiry.contactPh': 'example@mail.com / 010-0000-0000',
+      'inquiry.contactHint': 'ご連絡に使用します。メールアドレスをご記入いただくと、メールでも回答します。',
+      'inquiry.orderNo': '関連注文番号',
+      'inquiry.message': 'お問い合わせ内容',
+      'inquiry.messagePh': 'ご不明な点をご記入ください。',
+      'inquiry.submit': '送信する',
+      'inquiry.sending': '送信中…',
+      'inquiry.note': 'お問い合わせ番号が発行され、回答が登録されると<strong>注文・お問い合わせ照会</strong>で確認できます。',
+      'inquiry.doneTitle': 'お問い合わせを受け付けました',
+      'inquiry.doneOk': 'お問い合わせを受け付けました。回答が登録されると<strong>注文・お問い合わせ照会</strong>で確認できます。',
+      'inquiry.doneError': '自動受付を確認できませんでした。お問い合わせ番号を保管し、hannah.yoo.hy@gmail.com へもお知らせください。',
+      'inquiry.doneDemo': 'プレビューモードです。このブラウザにのみ保存され、Apps Script を接続するとシート（お問い合わせ履歴）に記録されます。',
+      'inquiry.reset': '新しくお問い合わせする',
+      'inquiry.close': '閉じる',
+      'inquiry.ariaClose': 'お問い合わせ画面を閉じる',
+      'inquiry.errName': 'お名前をご入力ください。',
+      'inquiry.errContact': '回答をお受け取りになるメールアドレスまたは電話番号をご記入ください。',
+      'inquiry.errContactFormat': 'メールアドレスまたは携帯電話番号をご記入ください。',
+      'inquiry.errMessage': 'お問い合わせ内容をご記入ください。',
+
+      'errors.name': '注文者名をご入力ください。',
+      'errors.phone': '電話番号をご入力ください。',
+      'errors.phoneFormat': '正しい電話番号をご入力ください。（例：010-0000-0000）',
+      'errors.email': 'メールアドレスをご確認ください。',
+      'errors.itemFirst': 'マガジンを1冊以上入れてください。',
+      'errors.shipPick': '配送方法をお選びください。',
+      'errors.shipMatch': '冊数に合った配送方法をお選びください。',
+      'errors.postcode': '郵便番号をご入力ください。',
+      'errors.address': '住所をご入力ください。',
+      'errors.cu': '受け取り先のCU店舗名をご入力ください。',
+      'errors.depositor': '振込人名義をご入力ください。（通帳に表示されるお名前）',
+      'errors.depositDate': '振込日をお選びください。',
+      'errors.agree': '上記口座へお振り込みのうえ、確認欄にチェックしてください。',
+
+      'card.badge': '年末セール',
+      'card.preview': 'プレビュー',
+      'card.cover': '表紙',
+      'card.picked': { one: '{n}冊追加', other: '{n}冊追加' },
+      'card.off': '年末記念 {n}%オフ',
+      'card.comingSoon': '2027 Coming Soon',
+      'card.comingSoonNote': '現在はご注文いただけません。',
+      'card.ariaPrev': '前のプレビュー',
+      'card.ariaNext': '次のプレビュー',
+      'card.ariaDot': '{i}枚目のプレビュー',
+      'card.ariaMinus': '{name} の数量を減らす',
+      'card.ariaPlus': '{name} の数量を増やす',
+      'card.group': '{name} のプレビュー',
+      'card.alt': '{name} プレビュー {i}',
+      'card.coverNote': '表紙準備中',
+
+      'intl.eyebrow': 'INTERNATIONAL SHIPPING',
+      'intl.title': '海外郵便（お問い合わせ後に手続き）',
+      'intl.lede': '海外への配送はメールでお問い合わせください。ご希望の号と数量をあわせてお知らせいただければ、海外の梱包・送料とお支払い方法をご案内します。この場合は韓国内の振込用注文フォームは使用しません。',
+      'intl.payLabel': '海外のお支払い',
+      'intl.pay': 'Venmo · 支付宝 でのお支払いが可能です — メールでお届け先とご希望のお支払い方法をお知らせください。送料込みの金額をご案内します。',
+      'intl.alipayAlias': 'Alipay',
+      'intl.cartLabel': '入れたマガジン',
+      'intl.cartEmpty': 'まだマガジンが入っていません。',
+      'intl.copyEmail': 'メールアドレスをコピー',
+      'intl.sendEmail': 'メールアプリで開く',
+      'intl.note': 'メールアプリが開かない場合は hannah.yoo.hy@gmail.com へ直接お送りください。',
+      'intl.blocked': '海外郵便はサイトの注文フォームではなくメールで承ります。下のご案内をご確認ください。',
+      'intl.mailSubject': '海外郵便のお問い合わせ — 箪笥、庭、文書（{items}）',
+      'intl.mailBody': 'こんにちは。\n海外郵便で 箪笥、庭、文書 のマガジンを受け取りたいです。\n\n[入れたマガジン]\n{lines}\n{qty} · 商品金額 {subtotal}\n\n[配送情報]\nお名前：\n配送国・地域：\n住所（英語）：\n電話番号：\nメールアドレス：\n\n[お支払い]\nご希望のお支払い方法（Venmo · 支付宝）：\n\n送料込みの合計金額とお支払い方法をご案内ください。\nよろしくお願いいたします。',
+      'intl.itemLine': '· {name} ×{qty}',
+
+      'langNotice.aria': '言語のお知らせ',
+      'langNotice.text': 'ブラウザの言語に合わせて日本語に切り替えました。',
+      'langNotice.keep': '日本語のまま見る'
     }
   };
 
-  var SUPPORTED = ['ko', 'en'];
+  var SUPPORTED = ['ko', 'en', 'zh', 'ja'];
   var LANG_KEY = 'editorh-lang-v1';
+  var LANG_META = {
+    ko: { html: 'ko', locale: 'ko_KR', label: '한국어' },
+    en: { html: 'en', locale: 'en_US', label: 'English' },
+    zh: { html: 'zh-Hans', locale: 'zh_CN', label: '中文' },
+    ja: { html: 'ja', locale: 'ja_JP', label: '日本語' }
+  };
   var current = 'ko';
+  var autoDetected = false;
   var listeners = [];
   var numberFormats = {};
 
+  /* 'ko' / 'ko-KR' / 'kr' / 'korean' 같은 표기를 ko·en·zh·ja 중 하나로 정리합니다. */
   function normalize(value) {
     if (!value) return null;
     var v = String(value).trim().toLowerCase();
+    if (!v) return null;
     if (v.indexOf('ko') === 0 || v === 'kr' || v === 'korean') return 'ko';
     if (v.indexOf('en') === 0 || v === 'english') return 'en';
+    if (v.indexOf('zh') === 0 || v === 'cn' || v === 'chinese' || v === '中文') return 'zh';
+    if (v.indexOf('ja') === 0 || v === 'jp' || v === 'japanese' || v === '日本語') return 'ja';
     return null;
   }
 
+  /* 브라우저(휴대폰) 언어 목록에서 지원하는 언어를 찾습니다. */
+  function browserLang() {
+    var list = [];
+    try {
+      if (navigator.languages && navigator.languages.length) {
+        list = Array.prototype.slice.call(navigator.languages);
+      }
+      if (!list.length && navigator.language) list = [navigator.language];
+    } catch (e) { list = []; }
+    for (var i = 0; i < list.length; i++) {
+      var code = normalize(list[i]);
+      if (code) return code;
+    }
+    return null;
+  }
+
+  /* 언어 정하기: 주소의 ?lang= → 저장된 선택 → 브라우저 언어 → 한국어 */
   function detect() {
     var fromUrl = null;
     try {
       fromUrl = normalize(new URLSearchParams(window.location.search).get('lang'));
     } catch (e) { fromUrl = null; }
-    if (fromUrl) return fromUrl;
+    if (fromUrl) return { lang: fromUrl, auto: false };
 
     var stored = null;
     try { stored = normalize(window.localStorage.getItem(LANG_KEY)); } catch (e) { stored = null; }
-    if (stored) return stored;
+    if (stored) return { lang: stored, auto: false };
 
-    return 'ko';
+    var fromBrowser = browserLang();
+    if (fromBrowser && fromBrowser !== 'ko') return { lang: fromBrowser, auto: true };
+
+    return { lang: 'ko', auto: false };
   }
 
   function pick(value, vars) {
@@ -649,10 +1297,11 @@
   }
 
   function money(n) {
-    var lang = current === 'en' ? 'en' : 'ko';
-    if (!numberFormats[lang]) numberFormats[lang] = new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'ko-KR');
-    var value = numberFormats[lang].format(Number(n) || 0);
-    return lang === 'en' ? '₩' + value : value + '원';
+    var ko = current === 'ko';
+    var key = ko ? 'ko' : 'intl';
+    if (!numberFormats[key]) numberFormats[key] = new Intl.NumberFormat(ko ? 'ko-KR' : 'en-US');
+    var value = numberFormats[key].format(Number(n) || 0);
+    return ko ? value + '원' : '₩' + value;
   }
 
   function each(selector, fn) {
@@ -660,7 +1309,8 @@
   }
 
   function apply() {
-    document.documentElement.lang = current === 'en' ? 'en' : 'ko';
+    var meta = LANG_META[current] || LANG_META.ko;
+    document.documentElement.lang = meta.html;
     document.documentElement.setAttribute('data-lang-mode', current);
 
     each('[data-i18n]', function (el) {
@@ -690,7 +1340,7 @@
     setMeta('name', 'description', t('meta.description'));
     setMeta('property', 'og:title', t('meta.ogTitle'));
     setMeta('property', 'og:description', t('meta.ogDescription'));
-    setMeta('property', 'og:locale', current === 'en' ? 'en_US' : 'ko_KR');
+    setMeta('property', 'og:locale', meta.locale);
 
     each('button[data-lang]', function (btn) {
       var active = btn.getAttribute('data-lang') === current;
@@ -707,17 +1357,21 @@
   function updateUrl() {
     try {
       var url = new URL(window.location.href);
-      if (current === 'en') url.searchParams.set('lang', 'en');
-      else url.searchParams.delete('lang');
+      if (current === 'ko') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', current);
       window.history.replaceState(null, '', url.toString());
     } catch (e) { /* 주소를 바꿀 수 없는 환경은 건너뜁니다 */ }
   }
 
+  /* 사용자가 직접 고른 언어만 저장합니다. (자동 감지만으로는 저장하지 않음) */
   function setLang(lang, options) {
     var next = normalize(lang) || 'ko';
     var opts = options || {};
     current = next;
-    try { window.localStorage.setItem(LANG_KEY, current); } catch (e) { /* 무시 */ }
+    autoDetected = false;
+    if (opts.persist !== false) {
+      try { window.localStorage.setItem(LANG_KEY, current); } catch (e) { /* 무시 */ }
+    }
     if (opts.updateUrl !== false) updateUrl();
     apply();
     listeners.forEach(function (fn) {
@@ -729,23 +1383,63 @@
     if (typeof fn === 'function') listeners.push(fn);
   }
 
+  /* ---------- 자동 언어 전환 안내 팝업 ----------
+     브라우저 언어로 자동 전환된 경우에만 한 번 띄우고,
+     버튼을 누르면 그 선택을 저장하고 닫습니다. */
+  function noticeEl() { return document.querySelector('[data-lang-notice]'); }
+
+  function showLangNotice() {
+    var box = noticeEl();
+    if (!box) return;
+    box.hidden = false;
+    /* 다음 프레임에 붙여야 전환 애니메이션이 보입니다 */
+    window.requestAnimationFrame(function () { box.classList.add('is-visible'); });
+  }
+
+  function hideLangNotice() {
+    var box = noticeEl();
+    if (!box) return;
+    box.classList.remove('is-visible');
+    box.hidden = true;
+  }
+
+  function isAuto() { return autoDetected; }
+
   function bindToggle() {
     document.addEventListener('click', function (e) {
-      /* 헤더의 KR / EN 버튼만 — <html data-lang-mode> 는 건드리지 않습니다 */
-      var btn = e.target.closest ? e.target.closest('button[data-lang]') : null;
+      if (!e.target.closest) return;
+
+      /* 팝업: 이 언어 그대로 보기 */
+      if (e.target.closest('[data-lang-notice-keep]')) {
+        e.preventDefault();
+        setLang(current);
+        hideLangNotice();
+        return;
+      }
+
+      /* 팝업: 한국어로 다시 보기 */
+      if (e.target.closest('[data-lang-notice-ko]')) {
+        e.preventDefault();
+        setLang('ko');
+        hideLangNotice();
+        return;
+      }
+
+      /* 헤더의 KR / EN / 中文 / JP 버튼 */
+      var btn = e.target.closest('button[data-lang]');
       if (!btn) return;
       e.preventDefault();
       var lang = normalize(btn.getAttribute('data-lang'));
+      hideLangNotice();
       if (!lang || lang === current) return;
       setLang(lang);
     });
   }
 
-  /* 시작: 주소의 ?lang= → 저장된 선택 → 한국어 */
-  current = detect();
-  try { window.localStorage.setItem(LANG_KEY, current); } catch (e) { /* 무시 */ }
-  document.documentElement.lang = current === 'en' ? 'en' : 'ko';
-  document.documentElement.setAttribute('data-lang-mode', current);
+  /* 시작: 주소의 ?lang= → 저장된 선택 → 브라우저 언어 → 한국어 */
+  var picked = detect();
+  current = picked.lang;
+  autoDetected = picked.auto;
 
   window.EditorHI18n = {
     t: t,
@@ -754,12 +1448,15 @@
     lang: function () { return current; },
     setLang: setLang,
     onChange: onChange,
+    autoDetected: isAuto,
+    hideNotice: hideLangNotice,
     supported: SUPPORTED.slice()
   };
 
   function boot() {
     apply();
     bindToggle();
+    if (autoDetected) showLangNotice();
   }
 
   if (document.readyState === 'loading') {

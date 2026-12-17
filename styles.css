@@ -18,7 +18,7 @@
   --max: 1180px;
   --gutter: clamp(18px, 4vw, 40px);
   --header-h: 64px;
-  --font: 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans',
+  --font: 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans',
           'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
           'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
 }
@@ -237,7 +237,7 @@ h1, h2, h3, h4 {
 }
 .site-nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
-/* KR / EN 언어 전환 */
+/* KR / EN / 中文 / JP 언어 전환 */
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -260,9 +260,84 @@ h1, h2, h3, h4 {
   transition: color .15s ease, border-color .15s ease;
   -webkit-tap-highlight-color: transparent;
 }
+/* 한자·가나 라벨은 자간을 좁혀 KR·EN·JP 와 같은 폭으로 맞춥니다 */
+.lang-btn-cjk {
+  letter-spacing: 0.02em;
+  font-family: 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans', sans-serif;
+}
 .lang-btn:hover { color: var(--ink); }
 .lang-btn.is-active { color: var(--ink); border-bottom-color: var(--ink); }
 .lang-sep { font-size: 10px; color: var(--line-strong); }
+
+@media (max-width: 560px) {
+  .lang-switch { gap: 2px; padding-left: 8px; }
+  .lang-btn { font-size: 10.5px; letter-spacing: 0.02em; padding: 6px 1px; }
+  .lang-btn[data-lang="en"] { letter-spacing: 0.08em; }
+  .lang-sep { display: none; }
+}
+
+/* ---------- 자동 언어 전환 안내 팝업 ----------
+   브라우저 언어로 자동 전환됐을 때만 오른쪽 위에서 살짝 내려옵니다. */
+.lang-notice {
+  position: fixed;
+  top: calc(var(--header-h) + 12px);
+  right: max(12px, env(safe-area-inset-right, 0px));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgba(20, 19, 15, 0.12);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.lang-notice.is-visible { opacity: 1; transform: translateY(0); }
+.lang-notice-text {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+.lang-notice-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.lang-notice-btn {
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 2px;
+  min-height: 30px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease;
+}
+.lang-notice-btn:hover { background: var(--paper-2); }
+.lang-notice-keep { background: var(--ink); color: var(--paper); }
+.lang-notice-keep:hover { background: var(--ink-soft); }
+.lang-notice-ko { border-color: var(--line-strong); color: var(--ink-soft); }
+
+@media (max-width: 560px) {
+  .lang-notice {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    max-width: none;
+  }
+}
 
 /* ---------- 히어로 ---------- */
 
@@ -1154,7 +1229,8 @@ h1, h2, h3, h4 {
   line-height: 1;
   white-space: nowrap;
 }
-html[data-lang-mode="en"] .pay-brand-alias { display: inline; }
+html[data-lang-mode="en"] .pay-brand-alias,
+html[data-lang-mode="ja"] .pay-brand-alias { display: inline; }
 .intl-pay-note {
   font-size: 12.5px;
   line-height: 1.65;
@@ -1815,6 +1891,53 @@ html[lang="en"] .guide-hint,
 html[lang="en"] .field-hint,
 html[lang="en"] .lookup-hint,
 html[lang="en"] .intl-lede { letter-spacing: 0.002em; }
+
+/* ---------- 중국어·일본어 조판 ----------
+   같은 본고딕(Noto Sans) 계열이되, 한자·가나 글리프가 그 지역 표기(SC / JP)로
+   나오도록 불러오는 순서만 바꿉니다. 중국어·일본어는 어절 안에서도 줄이 바뀌므로
+   word-break 를 normal 로 두어 좁은 화면에서 가로로 넘치지 않게 합니다. */
+
+html[lang="zh-Hans"] {
+  --font: 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans',
+          'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+html[lang="ja"] {
+  --font: 'Noto Sans JP', 'Noto Sans', 'Noto Sans SC', 'Noto Sans KR',
+          'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+}
+html[lang="zh-Hans"] body,
+html[lang="ja"] body {
+  letter-spacing: 0.005em;
+  line-height: 1.78;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+html[lang="zh-Hans"] h1,
+html[lang="zh-Hans"] h2,
+html[lang="zh-Hans"] h3,
+html[lang="zh-Hans"] h4,
+html[lang="ja"] h1,
+html[lang="ja"] h2,
+html[lang="ja"] h3,
+html[lang="ja"] h4 { letter-spacing: 0; }
+html[lang="zh-Hans"] .hero-title,
+html[lang="ja"] .hero-title { letter-spacing: 0.01em; line-height: 1.18; }
+html[lang="zh-Hans"] .hero-lede,
+html[lang="ja"] .hero-lede { letter-spacing: 0.012em; line-height: 1.95; }
+html[lang="zh-Hans"] .hero-tagline,
+html[lang="ja"] .hero-tagline { letter-spacing: 0.01em; }
+html[lang="zh-Hans"] .brand-name,
+html[lang="ja"] .brand-name { letter-spacing: 0; }
+html[lang="zh-Hans"] .section-title,
+html[lang="zh-Hans"] .confirm-title,
+html[lang="ja"] .section-title,
+html[lang="ja"] .confirm-title { letter-spacing: 0; }
+html[lang="zh-Hans"] .title-heavy,
+html[lang="ja"] .title-heavy { letter-spacing: 0; }
+html[lang="zh-Hans"] .lang-notice-text,
+html[lang="ja"] .lang-notice-text { letter-spacing: 0.01em; }
 
 /* ---------- 잡지 이름 표기 ----------
    책 제목 괄호(《》) 대신 굵은 글씨로 강조합니다. 700은 실제로 불러온

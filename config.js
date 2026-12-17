@@ -9,13 +9,14 @@ window.STORE_CONFIG = {
      비어 있으면 주문서는 "미리보기 모드"로 동작합니다(시트에 기록되지 않음). */
   APPS_SCRIPT_URL: '',
 
-  /* 무통장입금 계좌 */
+  /* 무통장입금 계좌 — bank.name 은 언어별 이름(ko / en / zh / ja)을 씁니다 */
   BANK: {
     name: '우리은행',
     nameEn: 'Woori Bank',
+    nameZh: '友利银行',
+    nameJa: 'ウリ銀行',
     account: '1002-758-265291',
-    holder: '유해나',
-    holderEn: '유해나'   /* 영문 화면에서도 통장에 찍힌 예금주명 그대로 보여 줍니다 */
+    holder: '유해나'
   },
 
   /* 문의처 */

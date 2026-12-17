@@ -22,11 +22,16 @@
   };
 
   function t(key, vars) { return I18N.t(key, vars); }
-  function isEn() { return I18N.lang() === 'en'; }
   function won(n) { return I18N.money(n); }
   function copyCount(n) { return t('meta.copiesValue', { n: n }); }
-  function bankName() { return isEn() ? (BANK.nameEn || BANK.name) : BANK.name; }
-  function bankHolder() { return isEn() ? (BANK.holderEn || BANK.holder) : BANK.holder; }
+  function bankName() {
+    var lang = I18N.lang();
+    if (lang === 'en') return BANK.nameEn || BANK.name;
+    if (lang === 'zh') return BANK.nameZh || BANK.name;
+    if (lang === 'ja') return BANK.nameJa || BANK.name;
+    return BANK.name;
+  }
+  function bankHolder() { return BANK.holder; }  /* 예금주명은 어느 언어에서도 통장 표기 그대로 */
   function bankLine() { return bankName() + ' ' + BANK.account; }
 
   /* ---------------------------------------------------------------------
@@ -39,29 +44,38 @@
     .filter(function (item) { return item.visible !== false; })  /* visible: false 는 사이트에서 숨김 */
     .map(function (item) {
     var images = Array.isArray(item.images) ? item.images : [];
-    var en = item.en || {};
     var cover = images.length ? null : (item.cover || null);
-    var coverEn = null;
-    if (cover) {
-      coverEn = {};
-      Object.keys(cover).forEach(function (k) { coverEn[k] = cover[k]; });
-      if (en.cover) Object.keys(en.cover).forEach(function (k) { coverEn[k] = en.cover[k]; });
-    }
+
+    /* 언어별 값(ko / en / zh / ja)을 한곳에 모읍니다.
+       비어 있는 값은 한국어 값을 그대로 씁니다. */
+    var loc = {
+      ko: { series: item.series || '', title: item.title || '', desc: item.description || '', cover: cover }
+    };
+    ['en', 'zh', 'ja'].forEach(function (code) {
+      var o = item[code] || {};
+      var c = null;
+      if (cover) {
+        c = {};
+        Object.keys(cover).forEach(function (k) { c[k] = cover[k]; });
+        if (o.cover) Object.keys(o.cover).forEach(function (k) { c[k] = o.cover[k]; });
+      }
+      loc[code] = {
+        series: o.series || loc.ko.series,
+        title: o.title || loc.ko.title,
+        desc: o.description || loc.ko.desc,
+        cover: c
+      };
+    });
+
     return {
       id: item.id,
-      series: item.series || '',
-      title: item.title || '',
-      desc: item.description || '',
-      seriesEn: en.series || item.series || '',
-      titleEn: en.title || item.title || '',
-      descEn: en.description || item.description || '',
       bundle: item.bundle === true,
       comingSoon: item.comingSoon === true,
       price: Number(item.price) || 0,
       originalPrice: Number(item.originalPrice) || Number(item.price) || 0,
       slides: images,
       cover: cover,
-      coverEn: coverEn
+      loc: loc
     };
   });
 
@@ -99,9 +113,13 @@
     return null;
   }
 
-  function productSeries(p) { return (isEn() && p.seriesEn) ? p.seriesEn : p.series; }
-  function productTitle(p) { return (isEn() && p.titleEn) ? p.titleEn : p.title; }
-  function productDesc(p) { return (isEn() && p.descEn) ? p.descEn : p.desc; }
+  function productLoc(p) {
+    return (p.loc && (p.loc[I18N.lang()] || p.loc.ko)) || {};
+  }
+  function productSeries(p) { return productLoc(p).series || ''; }
+  function productTitle(p) { return productLoc(p).title || ''; }
+  function productDesc(p) { return productLoc(p).desc || ''; }
+  function productCover(p) { return productLoc(p).cover || p.cover; }
 
   function productLabel(p) {
     var title = productTitle(p);
@@ -121,7 +139,7 @@
     if (!grid) return;
     var html = PRODUCTS.map(function (p) {
       var gallery = Array.isArray(p.slides) ? p.slides : [];
-      var cover = (isEn() && p.coverEn) ? p.coverEn : p.cover;
+      var cover = productCover(p);
       var hasCoverArt = !gallery.length && !!cover;
       var isGallery = gallery.length > 1;
       var badge = p.comingSoon
@@ -766,7 +784,7 @@
     var btn = els.submitBtn;
     btn.disabled = true;
     var originalLabel = btn.innerHTML;
-    btn.textContent = isEn() ? 'Sending…' : '주문서 보내는 중…';
+    btn.textContent = t('form.sending');
 
     function done(status) {
       btn.disabled = false;
@@ -1104,8 +1122,8 @@
   }
 
   function orderItemHtml(o) {
-    var deposit = String(o.depositStatus || (isEn() ? 'Unconfirmed' : '미확인'));
-    var ship = String(o.shippingStatus || (isEn() ? 'Received' : '접수'));
+    var deposit = String(o.depositStatus || t('status.unconfirmed'));
+    var ship = String(o.shippingStatus || t('status.received'));
     var shippingDone = /발송|배송|완료|shipped|delivered|sent/i.test(ship);
     return '<article class="order-item">' +
       '<div class="order-item-head">' +

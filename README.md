@@ -6,7 +6,10 @@ HTML · CSS · JavaScript만 쓰는 정적 사이트라서 빌드 없이 고치�
 
 - 사이트: https://hannah-yoo.github.io/Editor-H/
 - 영문 사이트: https://hannah-yoo.github.io/Editor-H/?lang=en
-  (헤더 오른쪽 `KR / EN` 버튼으로도 바뀝니다. 영문으로 바꾸면 주소에 `?lang=en`이 붙어 그대로 공유할 수 있습니다.)
+- 중국어 사이트: https://hannah-yoo.github.io/Editor-H/?lang=zh
+- 일본어 사이트: https://hannah-yoo.github.io/Editor-H/?lang=ja
+  (헤더 오른쪽 `KR / EN / 中文 / JP` 버튼으로도 바뀝니다. 언어를 바꾸면 주소에 `?lang=`이 붙어 그대로 공유할 수 있습니다.)
+  (첫 방문에 브라우저·휴대폰 언어가 English·中文·日本語이면 그 언어로 자동으로 바뀌고, 오른쪽 위에 안내 팝업이 한 번 나옵니다.)
 - 주문 기록: 구글 시트 **인디 잡지 주문 관리**
   (`판매내역` 탭에 주문이 쌓이고, `재고관리` 탭에서 권호별 재고를 관리합니다)
 
@@ -16,8 +19,8 @@ HTML · CSS · JavaScript만 쓰는 정적 사이트라서 빌드 없이 고치�
 | --- | --- |
 | `index.html` | 페이지 구조와 주문서 양식 |
 | `styles.css` | 디자인 (전체 글꼴은 본고딕 Noto Sans) |
-| `i18n.js` | **한국어 / English 문구 사전**과 `KR / EN` 전환 (`?lang=en`) |
-| `data/items.js` | **상품 목록** — 이름·가격·이미지·설명 (영문 값은 `en:`) |
+| `i18n.js` | **한국어 / English / 中文 / 日本語 문구 사전**과 `KR / EN / 中文 / JP` 전환 (`?lang=ko|en|zh|ja`), 브라우저 언어 자동 감지 |
+| `data/items.js` | **상품 목록** — 이름·가격·이미지·설명 (영문·중문·일문 값은 `en:` · `zh:` · `ja:`) |
 | `app.js` | 미리보기 슬라이드쇼, 배송 규칙, 주문서 전송, 비회원 조회 |
 | `config.js` | 계좌·문의처, Apps Script 주소 |
 | `assets/items/<아이디>/` | 상품별 미리보기 이미지 (01.webp, 02.webp …) |
@@ -124,17 +127,19 @@ var SHIPPING = {
   (문구는 `i18n.js` 의 `intl.payLabel` · `intl.pay` · `intl.alipayAlias`, 로고 모양은 `styles.css` 의 `.intl-pay-brands` · `.pay-mark`, 메일 본문 양식은 `intl.mailBody`)
 - 해외 주문은 사이트 주문서로 접수되지 않으므로 구글 시트에 쌓이지 않고, 메일로 받은 내용을 보고 직접 안내합니다.
 
-## 영문 버전 (KR / EN)
+## 다국어 (KR / EN / 中文 / JP)
 
-- 헤더 오른쪽 **KR / EN** 버튼으로 언어를 바꿉니다. `?lang=en` 주소로 바로 영문 페이지를 열 수도 있습니다.
-- 영문으로 바꾸면 주소에 `?lang=en` 이 붙고, 그 주소를 그대로 공유하면 받는 사람도 영문으로 열립니다.
-- 문구는 모두 `i18n.js` 의 `ko` / `en` 사전에 있습니다. 문구를 고칠 때는 같은 key 를 양쪽에서 함께 고치세요.
-- 상품 이름·설명의 영문 값은 `data/items.js` 의 `en:` 에 넣습니다.
+- 헤더 오른쪽 **KR / EN / 中文 / JP** 버튼으로 언어를 바꿉니다. `?lang=en` · `?lang=zh` · `?lang=ja` 주소로 바로 그 언어 페이지를 열 수도 있습니다.
+- 언어를 바꾸면 주소에 `?lang=` 이 붙고, 그 주소를 그대로 공유하면 받는 사람도 같은 언어로 엽니다.
+- **자동 전환** — 저장된 선택도 `?lang=` 주소도 없을 때, 브라우저(휴대폰) 언어가 en·zh·ja 이면 그 언어로 자동 전환하고 오른쪽 위에 작은 팝업(`langNotice.*`)을 띄웁니다. 팝업의 **이 언어 그대로** 또는 **한국어** 버튼을 누르면 그 선택이 `localStorage` 에 저장되어 다음부터는 자동 전환하지 않습니다. 한국어 브라우저나 지원하지 않는 언어는 그대로 한국어로 열립니다.
+- 문구는 모두 `i18n.js` 의 `ko` / `en` / `zh` / `ja` 사전에 있습니다. 문구를 고칠 때는 같은 key 를 네 곳에서 함께 고치세요.
+- 상품 이름·설명의 번역 값은 `data/items.js` 의 `en:` · `zh:` · `ja:` 에 넣습니다. 비워 두면 한국어 값이 그대로 쓰입니다.
 
 ### 계좌 · 문의처
 `config.js`에서 고칩니다.
-영문 화면의 예금주명(`BANK.holderEn`)도 한국어 이름 `유해나` 그대로 두었습니다.
+예금주명(`BANK.holder`)은 어느 언어 화면에서도 한국어 이름 `유해나` 그대로 두었습니다.
 (해외 구매자가 계좌이체할 때 통장에 찍힌 이름과 같아야 해서 번역하지 않습니다.)
+은행 이름은 `BANK.name` · `nameEn` · `nameZh` · `nameJa` 로 언어별로 나옵니다.
 
 ## Apps Script 연결 (3단계)
 
@@ -219,6 +224,6 @@ var SHIPPING = {
 
 - 주문 완료 화면의 **주문 내용 복사** 버튼으로 주문 내용을 복사해
   이메일로 보낼 수 있습니다. (Apps Script 연결 전에도 사용 가능)
-- 글꼴은 본고딕(Noto Sans / Noto Sans KR·SC·TC)만 사용합니다. 한자 欌 · 場 · 狀도 같은 글꼴로 보입니다.
-  영문 페이지도 같은 본고딕 계열에 라틴 문자 기준 커닝·자간을 따로 잡아 두었습니다.
+- 글꼴은 본고딕(Noto Sans / Noto Sans KR·JP·SC·TC)만 사용합니다. 한자 欌 · 場 · 狀도 같은 글꼴로 보입니다.
+  영문·중문·일문 페이지도 같은 본고딕 계열에 그 언어 기준 커닝·자간을 따로 잡아 두었습니다.
 - 문의: hannah.yoo.hy@gmail.com · 홍보용 인스타그램 [@hannah.yoo.hy](https://instagram.com/hannah.yoo.hy)

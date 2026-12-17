@@ -22,6 +22,8 @@
      comingSoon    true → 주문 불가 (수량 버튼 대신 발간 예정 안내)
      en            영문 페이지(?lang=en)에서 쓸 값. 비워 두면 위 한글 값이 그대로 쓰입니다.
                    en: { series, title, description, cover: { title, sub, note } }
+     zh / ja       중국어(?lang=zh) · 일본어(?lang=ja) 페이지에서 쓸 값. 모양은 en 과 같고,
+                   비워 둔 값은 위 한글 값이 그대로 쓰입니다.
    ========================================================================== */
 
 window.STORE_ITEMS = [
@@ -44,6 +46,16 @@ window.STORE_ITEMS = [
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 01',
       description: '5 preview pages · advances automatically every 2 seconds.'
+    },
+    zh: {
+      series: '衣橱、庭院、文书',
+      title: '第1期',
+      description: '5张预览 · 每2秒自动切换。'
+    },
+    ja: {
+      series: '箪笥、庭、文書',
+      title: '第1号',
+      description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
     }
   },
   {
@@ -65,6 +77,16 @@ window.STORE_ITEMS = [
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 02',
       description: '5 preview pages · advances automatically every 2 seconds.'
+    },
+    zh: {
+      series: '衣橱、庭院、文书',
+      title: '第2期',
+      description: '5张预览 · 每2秒自动切换。'
+    },
+    ja: {
+      series: '箪笥、庭、文書',
+      title: '第2号',
+      description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
     }
   },
   {
@@ -86,6 +108,16 @@ window.STORE_ITEMS = [
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 03',
       description: '5 preview pages · advances automatically every 2 seconds.'
+    },
+    zh: {
+      series: '衣橱、庭院、文书',
+      title: '第3期',
+      description: '5张预览 · 每2秒自动切换。'
+    },
+    ja: {
+      series: '箪笥、庭、文書',
+      title: '第3号',
+      description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
     }
   },
   {
@@ -112,6 +144,28 @@ window.STORE_ITEMS = [
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 04',
       description: 'Publishing in 2027.',
+      cover: {
+        kicker: 'ISSUE 04',
+        title: '홈마로 살아남기',
+        sub: '',
+        note: '2027 Coming Soon'
+      }
+    },
+    zh: {
+      series: '衣橱、庭院、文书',
+      title: '第4期',
+      description: '预定2027年出版。',
+      cover: {
+        kicker: 'ISSUE 04',
+        title: '홈마로 살아남기',
+        sub: '',
+        note: '2027 Coming Soon'
+      }
+    },
+    ja: {
+      series: '箪笥、庭、文書',
+      title: '第4号',
+      description: '2027年発刊予定。',
       cover: {
         kicker: 'ISSUE 04',
         title: '홈마로 살아남기',
@@ -146,6 +200,24 @@ window.STORE_ITEMS = [
       description: 'Not on sale for a while.',
       cover: {
         title: 'Blue Things\nI Couldn’t Believe',
+        note: ''
+      }
+    },
+    zh: {
+      series: '我无法相信的蓝色事物',
+      title: '',
+      description: '暂时停止销售。',
+      cover: {
+        title: '我无法相信的\n蓝色事物',
+        note: ''
+      }
+    },
+    ja: {
+      series: '信じられなかった青いものたち',
+      title: '',
+      description: 'しばらく販売を休んでいます。',
+      cover: {
+        title: '信じられなかった\n青いものたち',
         note: ''
       }
     }

@@ -36,7 +36,7 @@ window.STORE_ITEMS = [
     id: 'jang-1',
     series: '장, 장, 장.',
     title: '제1권호',
-    description: '미리보기 6장 · 2초마다 자동으로 넘어가요.',
+    description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
     price: 6000,
     originalPrice: 8000,
     bundle: true,
@@ -52,24 +52,24 @@ window.STORE_ITEMS = [
     en: {
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 01',
-      description: '6 preview pages · advances automatically every 2 seconds.'
+      description: 'Full interior pages are not shown here due to copyright.'
     },
     zh: {
       series: '藏, 场, 状.',
       title: '第1期',
-      description: '6张预览 · 每2秒自动切换。'
+      description: '因版权原因，暂不公开内页实拍。'
     },
     ja: {
       series: '蔵, 場, 状.',
       title: '第1号',
-      description: 'プレビュー6枚 · 2秒ごとに自動で切り替わります。'
+      description: '著作権の関係上、実物ページはまだ公開していません。'
     }
   },
   {
     id: 'jang-2',
     series: '장, 장, 장.',
     title: '제2권호',
-    description: '미리보기 6장 · 2초마다 자동으로 넘어가요.',
+    description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
     price: 6000,
     originalPrice: 8000,
     bundle: true,
@@ -85,24 +85,24 @@ window.STORE_ITEMS = [
     en: {
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 02',
-      description: '6 preview pages · advances automatically every 2 seconds.'
+      description: 'Full interior pages are not shown here due to copyright.'
     },
     zh: {
       series: '藏, 场, 状.',
       title: '第2期',
-      description: '6张预览 · 每2秒自动切换。'
+      description: '因版权原因，暂不公开内页实拍。'
     },
     ja: {
       series: '蔵, 場, 状.',
       title: '第2号',
-      description: 'プレビュー6枚 · 2秒ごとに自動で切り替わります。'
+      description: '著作権の関係上、実物ページはまだ公開していません。'
     }
   },
   {
     id: 'jang-3',
     series: '장, 장, 장.',
     title: '제3권호',
-    description: '미리보기 6장 · 2초마다 자동으로 넘어가요.',
+    description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
     price: 6000,
     originalPrice: 8000,
     bundle: true,
@@ -118,17 +118,17 @@ window.STORE_ITEMS = [
     en: {
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 03',
-      description: '6 preview pages · advances automatically every 2 seconds.'
+      description: 'Full interior pages are not shown here due to copyright.'
     },
     zh: {
       series: '藏, 场, 状.',
       title: '第3期',
-      description: '6张预览 · 每2秒自动切换。'
+      description: '因版权原因，暂不公开内页实拍。'
     },
     ja: {
       series: '蔵, 場, 状.',
       title: '第3号',
-      description: 'プレビュー6枚 · 2秒ごとに自動で切り替わります。'
+      description: '著作権の関係上、実物ページはまだ公開していません。'
     }
   },
   {

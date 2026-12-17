@@ -322,7 +322,7 @@
 
       'langNotice.aria': '언어 안내',
       'langNotice.text': '브라우저 언어에 맞춰 한국어로 보여 드려요.',
-      'langNotice.keep': '한국어로 보기'
+      'langNotice.keep': '한국어로 보기',
 
       /* 통화 선택 · 해외 결제 안내 */
       'a11y.currency': '통화 선택',
@@ -642,7 +642,7 @@
 
       'langNotice.aria': 'Language notice',
       'langNotice.text': 'We switched this page to English based on your browser language.',
-      'langNotice.keep': 'Keep English'
+      'langNotice.keep': 'Keep English',
 
       /* Currency · international payment */
       'a11y.currency': 'Currency',
@@ -962,7 +962,7 @@
 
       'langNotice.aria': '语言提示',
       'langNotice.text': '已根据浏览器语言切换为中文。',
-      'langNotice.keep': '继续使用中文'
+      'langNotice.keep': '继续使用中文',
 
       /* 货币选择 · 海外支付 */
       'a11y.currency': '选择货币',
@@ -1282,7 +1282,7 @@
 
       'langNotice.aria': '言語のお知らせ',
       'langNotice.text': 'ブラウザの言語に合わせて日本語に切り替えました。',
-      'langNotice.keep': '日本語のまま見る'
+      'langNotice.keep': '日本語のまま見る',
 
       /* 通貨の選択 · 海外のお支払い */
       'a11y.currency': '通貨の選択',

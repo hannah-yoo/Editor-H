@@ -9,8 +9,8 @@
 
   var CONFIG = window.STORE_CONFIG || {};
   var BANK = CONFIG.BANK || { name: '우리은행', account: '1002-758-265291', holder: '유해나' };
-  var CONTACT = CONFIG.CONTACT || { email: 'hannah.yoo.hy@gmail.com' };
-  var CONTACT_EMAIL = CONTACT.email || 'hannah.yoo.hy@gmail.com';
+  var CONTACT = CONFIG.CONTACT || { email: 'editor.h.books@gmail.com' };
+  var CONTACT_EMAIL = CONTACT.email || 'editor.h.books@gmail.com';
   var APPS_SCRIPT_URL = (CONFIG.APPS_SCRIPT_URL || '').trim();
 
   var I18N = window.EditorHI18n || {

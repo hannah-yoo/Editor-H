@@ -23,6 +23,6 @@ window.STORE_CONFIG = {
   CONTACT: {
     instagram: '@hannah.yoo.hy',
     instagramUrl: 'https://instagram.com/hannah.yoo.hy',
-    email: 'hannah.yoo.hy@gmail.com'
+    email: 'editor.h.books@gmail.com'
   }
 };

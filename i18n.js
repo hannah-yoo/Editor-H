@@ -884,7 +884,7 @@
       'card.comingSoonNote': '目前无法订购。',
       'card.ariaPrev': '上一张预览',
       'card.ariaNext': '下一张预览',
-      'card.ariaDot': '第 {i} 张预览',
+      'card.ariaDot': '第{i}张预览',
       'card.ariaMinus': '{name} 减少数量',
       'card.ariaPlus': '{name} 增加数量',
       'card.group': '{name} 预览',

@@ -411,7 +411,9 @@
       }
       label.classList.toggle('is-selected', current === id && !blocked);
       if (current === id && blocked) {
-        message = '담은 권수가 ' + qty + '권이 되어 ' + ship.label + '을(를) 쓸 수 없습니다. 다른 배송 방식을 골라 주세요.';
+        if (qty > ship.maxQty) {
+          message = '담은 권수가 ' + qty + '권이 되어 ' + ship.label + '을(를) 쓸 수 없습니다. 다른 배송 방식을 골라 주세요.';
+        }
         if (input) input.checked = false;
         label.classList.remove('is-selected');
       }
@@ -582,7 +584,7 @@
 
     var dropoff;
     if (shipId === 'cu') {
-      dropoff = 'CU ' + els.cuStore.value.trim();
+      dropoff = 'CU ' + els.cuStore.value.trim().replace(/^CU\s*/i, '');
     } else {
       dropoff = '[' + els.postcode.value.trim() + '] ' + els.address.value.trim() +
         (els.address2.value.trim() ? ' ' + els.address2.value.trim() : '');
@@ -637,9 +639,10 @@
     function done(status) {
       btn.disabled = false;
       btn.innerHTML = originalLabel;
+      /* innerHTML을 되살리면 버튼 안 금액 요소가 새로 생기므로 참조를 다시 잡습니다 */
+      els.submitTotal = document.getElementById('submit-total');
       showConfirm(payload, status);
     }
-
     if (!APPS_SCRIPT_URL) {
       /* config.js에 Apps Script 주소가 아직 없을 때 — 화면 확인용 */
       setTimeout(function () { done('demo'); }, 400);
@@ -704,6 +707,9 @@
     els.main.hidden = true;
     els.footer.hidden = true;
     els.confirm.hidden = false;
+    if (els.lookupResults) {
+      els.lookupResults.innerHTML = '<p class="lookup-empty">조회 결과가 여기에 표시됩니다.</p>';
+    }
     updateCartBar();
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 

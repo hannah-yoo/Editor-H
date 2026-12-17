@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 관리자용 페이지: 검색엔진·링크 미리보기에 남기지 않습니다 -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F3EFE6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com">
+<title>발송 라벨 — 에디터 H</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --paper-2: #EFE9DE;
+    --paper-3: #E3DACB;
+    --kraft-50: #F4F0E8;
+    --kraft-3: #C9BCA7;
+    --kraft-ink: #8C7A65;
+    --ink: #201E1B;
+    --ink-soft: #3C372F;
+    --muted: #5A544C;
+    --line: #E3DACB;
+    --line-strong: #C9BCA7;
+    --accent: #A8321F;
+    --white: #FAF8F4;
+    --radius: 14px;
+    --font: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body, input, button, textarea, select { font-family: var(--font); }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- 버튼 · 입력 ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 44px; padding: 0 18px;
+    border: 1px solid var(--ink); border-radius: 8px;
+    background: transparent; color: var(--ink);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .12s ease;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn:active { transform: translateY(1px); }
+  .btn-ink { background: var(--ink); color: var(--paper); }
+  .btn-ink:hover { background: #332F28; color: var(--paper); }
+  .btn-line { border-color: var(--line-strong); }
+  .btn-sm { min-height: 38px; padding: 0 14px; font-size: 13px; border-radius: 7px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn:disabled:hover { background: transparent; color: var(--ink); }
+  .btn-ink:disabled:hover { background: var(--ink); color: var(--paper); }
+
+  .field { display: grid; gap: 5px; min-width: 0; }
+  .field > span {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted);
+  }
+  .field input {
+    width: 100%; min-height: 44px; padding: 10px 12px;
+    font-size: 15px; color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line-strong); border-radius: 8px;
+    -webkit-appearance: none; appearance: none;
+  }
+  .field input::placeholder { color: var(--kraft-3); }
+  .field input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  textarea {
+    width: 100%; padding: 12px; font-size: 13px; line-height: 1.7; color: var(--ink);
+    background: var(--white); border: 1px solid var(--line-strong); border-radius: 10px;
+    resize: vertical; min-height: 128px;
+  }
+  textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .check {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--ink-soft); cursor: pointer; user-select: none;
+  }
+  .check input { width: 16px; height: 16px; accent-color: #201E1B; }
+
+  /* ---------- 잠금 화면 ---------- */
+  .lock {
+    min-height: 100dvh;
+    display: grid; place-items: center;
+    padding: 24px;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #FBF9F4 0%, var(--paper) 46%, #EFE9DE 100%);
+  }
+  .lock-card {
+    width: min(420px, 100%);
+    padding: clamp(26px, 5vw, 38px) clamp(22px, 5vw, 34px);
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(32, 30, 27, .10), 0 2px 0 rgba(255,255,255,.6) inset;
+  }
+  .lock-brand {
+    font-size: 11px; font-weight: 800; letter-spacing: .22em; color: var(--kraft-ink);
+    text-transform: uppercase;
+  }
+  .lock-brand span { color: var(--ink); }
+  .lock-title { margin-top: 10px; font-size: clamp(24px, 6vw, 30px); font-weight: 900; }
+  .lock-desc { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+  .lock-form { display: flex; gap: 8px; margin-top: 22px; }
+  .lock-input {
+    flex: 1 1 auto; min-width: 0; min-height: 50px; padding: 12px 14px;
+    font-size: 16px; letter-spacing: .08em; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line-strong); border-radius: 10px;
+  }
+  .lock-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .lock-form .btn { min-height: 50px; border-radius: 10px; padding: 0 22px; }
+  .lock-error {
+    margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--accent);
+  }
+  .lock-help { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .lock-help summary {
+    font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; list-style: none;
+  }
+  .lock-help summary::-webkit-details-marker { display: none; }
+  .lock-help summary::before { content: '＋ '; color: var(--kraft-ink); }
+  .lock-help[open] summary::before { content: '－ '; }
+  .lock-help p { margin-top: 10px; font-size: 12px; line-height: 1.65; color: var(--muted); }
+  .lock-help .btn { margin-top: 12px; }
+  .lock-foot { margin-top: 18px; font-size: 11px; color: var(--kraft-ink); }
+
+  /* ---------- 관리자 화면 ---------- */
+  .app-head {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(247, 245, 240, .92);
+    backdrop-filter: saturate(150%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .app-head-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 12px clamp(16px, 3vw, 32px);
+  }
+  .app-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .2em; color: var(--kraft-ink); }
+  .app-brand h1 { font-size: clamp(18px, 3.4vw, 22px); font-weight: 900; }
+  .app-head-actions { display: flex; align-items: center; gap: 10px; }
+  .app-count {
+    font-size: 12px; font-weight: 800; letter-spacing: .02em; color: var(--muted);
+    padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--white);
+  }
+
+  .app-main {
+    max-width: 1180px; margin: 0 auto;
+    padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 32px) 80px;
+    display: grid; gap: 18px;
+  }
+  .panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(16px, 3vw, 24px);
+  }
+  .panel-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 10px 16px; margin-bottom: 14px;
+  }
+  .panel-head h2 { font-size: clamp(16px, 3vw, 19px); display: flex; align-items: baseline; gap: 8px; }
+  .panel-num { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--kraft-ink); }
+  .label-spec {
+    font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--kraft-ink);
+    padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+  }
+  .panel-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .hint { font-size: 12px; line-height: 1.65; color: var(--muted); }
+  .hint + * { margin-top: 8px; }
+
+  .grid-3 { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-3 .field-wide { grid-column: 1 / -1; }
+  @media (max-width: 760px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } }
+
+  .panel-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+    margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-strong);
+  }
+  .field-inline { grid-auto-flow: column; align-items: center; gap: 6px; }
+  .field-inline input { width: 72px; min-height: 36px; padding: 6px 8px; font-size: 13px; }
+
+  .subpanel { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+  .subpanel summary {
+    font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; list-style: none;
+  }
+  .subpanel summary::-webkit-details-marker { display: none; }
+  .subpanel summary::before { content: '＋ '; color: var(--kraft-ink); }
+  .subpanel[open] summary::before { content: '－ '; }
+  .subpanel > * + * { margin-top: 10px; }
+  .pass-change { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .pass-change .field { flex: 1 1 160px; }
+
+  .import-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  @media (max-width: 860px) { .import-grid { grid-template-columns: minmax(0, 1fr); } }
+  .import-block { display: grid; gap: 9px; align-content: start; }
+  .import-block h3 { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .file-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 38px; padding: 0 14px; border-radius: 7px;
+    border: 1px dashed var(--line-strong); background: var(--paper);
+    font-size: 13px; font-weight: 700; color: var(--ink-soft); cursor: pointer;
+  }
+  .file-btn:hover { border-color: var(--ink); }
+  .msg { font-size: 12.5px; line-height: 1.6; padding: 9px 11px; border-radius: 8px; background: var(--kraft-50); color: var(--ink-soft); border: 1px solid var(--line); }
+  .msg.is-error { color: var(--accent); border-color: #E7CEC8; background: #FBF1EF; }
+  .manual { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line-strong); display: grid; gap: 10px; }
+  .manual h3 { font-size: 13.5px; font-weight: 800; }
+  .code {
+    margin: 0; padding: 12px; max-height: 320px; overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; line-height: 1.6; color: var(--ink-soft);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+    white-space: pre;
+  }
+
+  .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .search {
+    min-height: 38px; padding: 6px 12px; font-size: 13px; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line-strong); border-radius: 8px; min-width: 160px;
+  }
+  .search:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .order-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; }
+  .order-table th, .order-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .order-table thead th {
+    position: sticky; top: 0; background: var(--paper);
+    font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--muted); white-space: nowrap;
+  }
+  .order-table tbody tr:last-child td { border-bottom: 0; }
+  .order-table tbody tr.is-off { opacity: .45; }
+  .order-table .col-check { width: 36px; }
+  .order-table .cell-name { font-weight: 700; white-space: nowrap; }
+  .order-table .cell-addr { max-width: 300px; color: var(--ink-soft); }
+  .order-table .cell-addr span { display: block; font-size: 11.5px; color: var(--kraft-ink); }
+  .order-table .cell-no { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); font-size: 12px; }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .02em;
+    background: var(--paper-2); color: var(--ink-soft); white-space: nowrap;
+  }
+  .tag-cu { background: #EAF0E4; color: #41522F; }
+  .tag-registered { background: #EDE7F3; color: #4B3A61; }
+  .tag-parcel { background: #E6EDF3; color: #2F4456; }
+  .icon-btn {
+    border: 0; background: none; padding: 4px; cursor: pointer; color: var(--kraft-ink);
+    font-size: 15px; line-height: 1; border-radius: 6px;
+  }
+  .icon-btn:hover { background: var(--paper-2); color: var(--accent); }
+  .empty { margin-top: 12px; font-size: 13px; color: var(--kraft-ink); }
+
+  .label-grid {
+    display: grid; gap: 16px; margin-top: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .label-card {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+    padding: 10px; display: grid; gap: 8px;
+  }
+  .label-frame {
+    background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  }
+  .label-frame svg { display: block; width: 100%; height: auto; }
+  .label-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .label-meta b { font-size: 12.5px; font-weight: 800; }
+  .label-meta small { font-size: 11px; color: var(--kraft-ink); }
+
+  .app-foot {
+    max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px) 40px;
+    font-size: 11.5px; color: var(--kraft-ink);
+  }
+
+  /* ---------- 인쇄 ---------- */
+  #print-root { display: none; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; }
+    body > * { display: none !important; }
+    #print-root { display: block !important; }
+    #print-root svg { display: block; width: 210mm; height: 297mm; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== 잠금 화면 ===================== -->
+<section class="lock" id="lock">
+  <div class="lock-card">
+    <p class="lock-brand"><span>장, 장, 장.</span> · EDITOR H</p>
+    <h1 class="lock-title">발송 라벨</h1>
+    <p class="lock-desc">관리자용 페이지입니다. 비밀번호를 넣어 주세요.</p>
+
+    <form class="lock-form" id="lock-form" autocomplete="off">
+      <label class="sr-only" for="lock-pass">비밀번호</label>
+      <input class="lock-input" id="lock-pass" type="password" placeholder="비밀번호" autocomplete="current-password" enterkeyhint="go" spellcheck="false">
+      <button class="btn btn-ink" type="submit">열기</button>
+    </form>
+    <p class="lock-error" id="lock-error" role="alert" hidden></p>
+
+    <details class="lock-help">
+      <summary>비밀번호를 잊었을 때</summary>
+      <p>비밀번호는 이 브라우저에만 저장됩니다. 아래를 누르면 저장된 비밀번호를 지우고 처음 비밀번호로 돌아갑니다. 주문·주소 같은 자료는 브라우저에 저장하지 않으니 함께 지워지지 않습니다.</p>
+      <button class="btn btn-line btn-sm" type="button" id="lock-reset">저장된 비밀번호 지우기</button>
+    </details>
+
+    <p class="lock-foot">이 페이지는 검색에 나오지 않으며, 사이트 어디에서도 링크하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ===================== 관리자 화면 ===================== -->
+<div class="app" id="app" hidden>
+  <header class="app-head">
+    <div class="app-head-inner">
+      <div class="app-brand">
+        <p class="app-eyebrow">EDITOR H · FULFILLMENT</p>
+        <h1>발송 라벨</h1>
+      </div>
+      <div class="app-head-actions">
+        <span class="app-count" id="app-count">라벨 0장</span>
+        <button class="btn btn-line btn-sm" type="button" id="lock-now">잠금</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- 01 보내는 사람 -->
+    <section class="panel">
+      <header class="panel-head">
+        <div>
+          <h2><span class="panel-num">01</span> 보내는 사람</h2>
+          <p class="panel-note">라벨 왼쪽에 작게 들어갑니다. 이 브라우저에만 저장되고 어디로도 보내지 않아요.</p>
+        </div>
+      </header>
+
+      <div class="grid-3">
+        <label class="field"><span>이름</span><input id="sender-name" placeholder="예: 에디터 H" autocomplete="off"></label>
+        <label class="field"><span>연락처</span><input id="sender-phone" inputmode="tel" placeholder="010-0000-0000" autocomplete="off"></label>
+        <label class="field"><span>우편번호</span><input id="sender-postcode" inputmode="numeric" maxlength="5" placeholder="00000" autocomplete="off"></label>
+        <label class="field field-wide"><span>주소</span><input id="sender-address" placeholder="도로명 주소" autocomplete="off"></label>
+        <label class="field"><span>상세주소</span><input id="sender-detail" placeholder="동·호수 (선택)" autocomplete="off"></label>
+      </div>
+
+      <div class="panel-actions">
+        <label class="check"><input type="checkbox" id="opt-phone" checked> 받는 사람 연락처 표시</label>
+        <label class="check"><input type="checkbox" id="opt-tag" checked> 주문·상품 꼬리표 표시</label>
+        <label class="check"><input type="checkbox" id="opt-guide" checked> 재단선 표시</label>
+        <label class="field field-inline"><span>인쇄 여백 X</span><input id="opt-offset-x" type="number" step="0.5" min="-5" max="10" value="0"></label>
+        <label class="field field-inline"><span>인쇄 여백 Y</span><input id="opt-offset-y" type="number" step="0.5" min="-5" max="10" value="0"></label>
+      </div>
+
+      <details class="subpanel">
+        <summary>비밀번호 바꾸기</summary>
+        <div class="pass-change">
+          <label class="field"><span>지금 비밀번호</span><input id="pass-now" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+          <label class="field"><span>새 비밀번호 (8자 이상)</span><input id="pass-new" type="password" autocomplete="new-password" placeholder="••••••••"></label>
+          <label class="field"><span>새 비밀번호 확인</span><input id="pass-new2" type="password" autocomplete="new-password" placeholder="••••••••"></label>
+          <button class="btn btn-ink btn-sm" type="button" id="pass-save">바꾸기</button>
+        </div>
+        <p class="msg" id="pass-msg" hidden></p>
+        <p class="hint">바꾼 비밀번호는 이 브라우저에만 저장됩니다. 다른 기기에서는 처음 비밀번호로 열립니다.</p>
+      </details>
+    </section>
+
+    <!-- 02 주문 가져오기 -->
+    <section class="panel">
+      <header class="panel-head">
+        <div>
+          <h2><span class="panel-num">02</span> 주문 가져오기</h2>
+          <p class="panel-note">구글 시트에서 붙여넣거나 CSV로 올리고, Apps Script에서 바로 가져올 수도 있어요.</p>
+        </div>
+      </header>
+
+      <div class="import-grid">
+        <div class="import-block">
+          <h3>시트에서 붙여넣기</h3>
+          <p class="hint">‘판매내역’ 탭에서 주문 줄을 그대로 복사해 붙여넣으세요. 머리글 줄이 있으면 열을 알아서 맞춥니다. (주문번호 · 입금일시 · 이름 · 이메일 · 연락처 · 배송방식 · 배송지 · 주문상품 · 총권수 · 입금확인 · 배송상태)</p>
+          <textarea id="paste-area" spellcheck="false" placeholder="주문번호&#9;입금일시&#9;이름&#9;이메일&#9;연락처&#9;배송방식&#9;배송지/CU지점&#9;주문상품&#9;총권수&#9;입금확인&#9;배송상태"></textarea>
+          <div class="row-actions">
+            <button class="btn btn-ink btn-sm" type="button" id="btn-parse">표로 만들기</button>
+            <label class="file-btn">CSV 파일<input type="file" id="file-csv" accept=".csv,text/csv,text/plain" hidden></label>
+            <button class="btn btn-line btn-sm" type="button" id="btn-merge">기존 목록에 더하기</button>
+          </div>
+          <p class="msg" id="parse-msg" hidden></p>
+        </div>
+
+        <div class="import-block">
+          <h3>Apps Script에서 가져오기</h3>
+          <p class="hint">관리자 코드를 넣고 <b>ADMIN_KEY</b>를 스크립트 속성에 저장한 뒤 웹 앱을 새 버전으로 배포하면 쓸 수 있어요. 키는 주소창에 남기지 않고 본문으로만 보냅니다.</p>
+          <label class="field"><span>웹 앱 주소</span><input id="sync-url" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></label>
+          <label class="field"><span>ADMIN_KEY (이 탭에서만 기억)</span><input id="sync-key" type="password" placeholder="16자 이상" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" id="sync-all"> 발송완료 주문도 포함</label>
+          <div class="row-actions">
+            <button class="btn btn-ink btn-sm" type="button" id="btn-sync">가져오기</button>
+          </div>
+          <p class="msg" id="sync-msg" hidden></p>
+          <details class="subpanel">
+            <summary>Code.gs 관리자 코드 (복사해서 붙여넣기)</summary>
+            <p class="hint">이미 저장소의 <b>apps-script/Code.gs</b> 에 들어 있습니다. 예전에 붙여넣은 코드를 쓰고 있다면 아래를 그대로 넣고 다시 배포하세요.</p>
+            <pre class="code" id="code-snippet"></pre>
+            <button class="btn btn-line btn-sm" type="button" id="btn-copy-code">코드 복사</button>
+          </details>
+        </div>
+      </div>
+
+      <div class="manual">
+        <h3>한 건만 직접 추가</h3>
+        <div class="grid-3">
+          <label class="field"><span>받는 사람</span><input id="m-name" placeholder="홍길동" autocomplete="off"></label>
+          <label class="field"><span>연락처</span><input id="m-phone" inputmode="tel" placeholder="010-0000-0000" autocomplete="off"></label>
+          <label class="field"><span>주문번호</span><input id="m-order" placeholder="EH-20261218-0001" autocomplete="off"></label>
+          <label class="field"><span>우편번호</span><input id="m-postcode" inputmode="numeric" maxlength="5" placeholder="00000" autocomplete="off"></label>
+          <label class="field"><span>배송 방식</span>
+            <input id="m-method" list="method-list" placeholder="준등기" autocomplete="off">
+            <datalist id="method-list">
+              <option value="준등기"></option>
+              <option value="일반우편"></option>
+              <option value="일반택배"></option>
+              <option value="CU끼리택배"></option>
+            </datalist>
+          </label>
+          <label class="field"><span>권수</span><input id="m-qty" type="number" min="1" value="1" autocomplete="off"></label>
+          <label class="field field-wide"><span>주소</span><input id="m-address" placeholder="도로명 주소 · 동·호수" autocomplete="off"></label>
+          <label class="field field-wide"><span>상품</span><input id="m-items" placeholder="장, 장, 장. 제1권호 ×1" autocomplete="off"></label>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-line btn-sm" type="button" id="btn-manual-add">라벨 추가</button>
+          <p class="msg" id="manual-msg" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 주문 목록 -->
+    <section class="panel">
+      <header class="panel-head">
+        <div>
+          <h2><span class="panel-num">03</span> 주문 목록</h2>
+          <p class="panel-note">체크한 주문만 라벨로 만들어집니다.</p>
+        </div>
+        <div class="list-tools">
+          <label class="check"><input type="checkbox" id="filter-paid" checked> 입금 확인만</label>
+          <label class="check"><input type="checkbox" id="filter-unshipped" checked> 발송완료 제외</label>
+          <input class="search" id="filter-search" type="search" placeholder="이름 · 주문번호 검색" autocomplete="off">
+          <button class="btn btn-line btn-sm" type="button" id="btn-select-all">보이는 것 전체 선택</button>
+          <button class="btn btn-line btn-sm" type="button" id="btn-clear">목록 비우기</button>
+        </div>
+      </header>
+
+      <div class="table-wrap">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th class="col-check"><span class="sr-only">선택</span></th>
+              <th>주문번호</th>
+              <th>받는 사람</th>
+              <th>배송</th>
+              <th>주소</th>
+              <th>상품</th>
+              <th>상태</th>
+              <th><span class="sr-only">지우기</span></th>
+            </tr>
+          </thead>
+          <tbody id="order-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="list-empty">아직 주문이 없어요. 위에서 붙여넣거나 Apps Script로 가져와 주세요.</p>
+    </section>
+
+    <!-- 04 라벨 -->
+    <section class="panel">
+      <header class="panel-head">
+        <div>
+          <h2><span class="panel-num">04</span> 라벨 미리보기 <span class="label-spec">105 × 42.43 mm</span></h2>
+          <p class="panel-note">A4 14장(2×7) 시트로 묶어 인쇄하거나 SVG로 내려받을 수 있어요.</p>
+        </div>
+        <div class="list-tools">
+          <button class="btn btn-ink btn-sm" type="button" id="btn-download-all">SVG 모두 내려받기</button>
+          <button class="btn btn-line btn-sm" type="button" id="btn-download-sheet">A4 14장 시트 SVG</button>
+          <button class="btn btn-line btn-sm" type="button" id="btn-print">인쇄 (A4)</button>
+        </div>
+      </header>
+
+      <p class="hint">인쇄할 때는 용지에 ‘실제 크기’로, 여백은 ‘없음’으로 맞춰 주세요. 라벨지가 조금 밀리면 위 <b>인쇄 여백 X·Y</b>로 옮길 수 있어요.</p>
+
+      <div class="label-grid" id="label-grid"></div>
+      <p class="empty" id="labels-empty">선택한 주문이 없어요.</p>
+    </section>
+
+  </main>
+
+  <footer class="app-foot">에디터 H 발송 라벨 · 주문·주소는 이 브라우저 안에서만 다뤄지고 서버에 쌓이지 않습니다.</footer>
+</div>
+
+<div id="print-root" aria-hidden="true"></div>
+
+<script src="config.js"></script>
+<script src="labels.js"></script>
+</body>
+</html>

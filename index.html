@@ -6,6 +6,10 @@
 <title>장, 장, 장. — 독립 매거진</title>
 <meta name="description" content="독립 매거진 장, 장, 장. 제1–4권호를 스토어 오픈 기념 25% 할인가로 보내드려요. 3권마다 2,000원, 5권마다 3,000원 여러 권 할인도 있어요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.">
 <meta name="theme-color" content="#F7F5F0">
+<!-- 개인정보 보호: 다른 사이트로 주소·연락처가 담긴 페이지 주소(Referer)가 넘어가지 않게 합니다 -->
+<meta name="referrer" content="no-referrer">
+<!-- 허용한 곳(이 사이트·구글 폰트·주소 검색·Apps Script)만 불러오게 합니다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'self' https://t1.daumcdn.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://postcode.map.kakao.com https://postcode.map.daum.net https://*.kakao.com https://*.daum.net https://t1.daumcdn.net">
 <meta property="og:title" content="장, 장, 장.">
 <meta property="og:description" content="장, 장, 장. 제1–4권호 — 스토어 오픈 기념 25% 할인">
 <meta property="og:type" content="website">
@@ -272,16 +276,26 @@
               <div class="field-grid">
                 <div class="field field-postcode">
                   <label for="postcode"><span data-i18n="form.postcode">우편번호</span> <span class="req" data-i18n="form.required">필수</span></label>
-                  <input id="postcode" name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000" data-i18n-ph="form.postcodePh">
+                  <div class="postcode-control">
+                    <input id="postcode" name="postcode" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="00000" data-i18n-ph="form.postcodePh" readonly>
+                    <button type="button" class="btn-find-address" id="find-address" hidden>
+                      <svg class="icon-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.4s6.6-5.4 6.6-10.4a6.6 6.6 0 1 0-13.2 0c0 5 6.6 10.4 6.6 10.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                      <span data-i18n="form.addressSearch">주소 검색</span>
+                    </button>
+                  </div>
                 </div>
                 <div class="field field-address">
                   <label for="address"><span data-i18n="form.address">주소</span> <span class="req" data-i18n="form.required">필수</span></label>
-                  <input id="address" name="address" type="text" autocomplete="street-address" placeholder="도로명 주소" data-i18n-ph="form.addressPh">
+                  <input id="address" name="address" type="text" autocomplete="street-address" placeholder="도로명 주소" data-i18n-ph="form.addressPh" readonly>
                 </div>
                 <div class="field field-address2">
-                  <label for="address2" data-i18n="form.address2">상세주소</label>
+                  <label for="address2"><span data-i18n="form.address2">상세주소</span> <span class="opt" data-i18n="form.optional">선택</span></label>
                   <input id="address2" name="address2" type="text" autocomplete="address-line2" placeholder="동·호수 (있을 경우)" data-i18n-ph="form.address2Ph">
                 </div>
+              </div>
+              <div class="address-hint-row">
+                <p class="field-hint" id="address-hint" data-i18n="form.addressHint">주소 검색으로 우편번호와 주소를 채우고, 동·호수는 직접 적어 주세요.</p>
+                <button type="button" class="link-btn" id="address-manual" data-i18n="form.addressManual">직접 입력</button>
               </div>
               <p class="error" id="err-address" hidden></p>
             </div>
@@ -657,6 +671,29 @@
 <script src="data/items.js"></script>
 <script src="app.js"></script>
 
+<!-- 주소 검색 — 다음/카카오 우편번호 서비스를 에디터 H 톤의 모달 안에 넣어 보여 줍니다 -->
+<dialog class="postcode-modal" id="postcode-modal" aria-labelledby="postcode-modal-title">
+  <div class="postcode-modal-inner">
+    <header class="postcode-modal-head">
+      <div class="postcode-modal-heading">
+        <p class="postcode-modal-eyebrow">ADDRESS</p>
+        <h2 class="postcode-modal-title" id="postcode-modal-title" data-i18n="form.addressSearchTitle">주소 검색</h2>
+        <p class="postcode-modal-desc" data-i18n="form.addressSearchDesc">도로명·지번 주소를 찾아 우편번호와 기본주소를 채워 드려요.</p>
+      </div>
+      <button type="button" class="postcode-modal-close" data-postcode-close aria-label="주소 검색 창 닫기" data-i18n-aria="form.addressSearchClose">
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+    <div class="postcode-modal-body">
+      <div class="postcode-layer" id="postcode-layer"></div>
+      <p class="postcode-modal-note" id="postcode-modal-note" hidden></p>
+    </div>
+    <footer class="postcode-modal-foot">
+      <p data-i18n="form.addressSearchFoot">주소를 고르면 창이 닫히고 상세주소 칸으로 넘어가요.</p>
+    </footer>
+  </div>
+</dialog>
+
 <!-- 언어를 EN · 中文으로 바꿀 때 통화·결제 수단을 함께 바꿀지 묻는 팝업 (i18n.js) -->
 <dialog class="pay-prompt" data-pay-prompt aria-labelledby="pay-prompt-title" aria-describedby="pay-prompt-lede">
   <div class="pay-prompt-inner">
@@ -695,11 +732,16 @@
       </div>
       <div class="field">
         <label for="inq-order"><span data-i18n="inquiry.orderNo">관련 주문번호</span> <span class="opt" data-i18n="form.optional">선택</span></label>
-        <input id="inq-order" name="inq-order" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EH-20261217-1234">
+        <input id="inq-order" name="inq-order" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예) EH-00000000-0000 (선택 입력)" data-i18n-ph="inquiry.orderNoPh">
       </div>
       <div class="field">
         <label for="inq-message"><span data-i18n="inquiry.message">문의 내용</span> <span class="req" data-i18n="form.required">필수</span></label>
         <textarea id="inq-message" name="inq-message" rows="4" placeholder="궁금한 점을 적어 주세요." data-i18n-ph="inquiry.messagePh"></textarea>
+      </div>
+      <!-- 스팸 방지용 빈칸 — 사람에게는 보이지 않고, 자동 입력 프로그램만 채웁니다 -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="inq-hp">이 칸은 비워 두세요</label>
+        <input id="inq-hp" name="hp-note" type="text" tabindex="-1" autocomplete="off" autocapitalize="none" spellcheck="false">
       </div>
       <label class="check check-notify">
         <input type="checkbox" id="inq-notify" name="inq-notify">

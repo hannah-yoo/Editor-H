@@ -311,7 +311,8 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   /* ---------------------------------------------------------------------
@@ -586,6 +587,139 @@
     updateIntlState(id === 'intl');
   }
 
+  /* ---------------------------------------------------------------------
+     4-1. 주소 검색 — 다음/카카오 우편번호 서비스
+     무료·API 키 없음. 한국어 화면에서만 켜고, 다른 언어는 지금처럼
+     우편번호와 주소를 직접 적습니다. (개인정보는 브라우저 안에서만 씁니다)
+     --------------------------------------------------------------------- */
+  var POSTCODE_SRC = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+  var postcodeLoading = null;
+  var addressManual = false;
+
+  function addressSearchAvailable() { return I18N.lang() === 'ko'; }
+
+  function loadPostcodeScript() {
+    if (window.daum && window.daum.Postcode) return Promise.resolve();
+    if (postcodeLoading) return postcodeLoading;
+    postcodeLoading = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = POSTCODE_SRC;
+      script.async = true;
+      script.onload = function () {
+        if (window.daum && window.daum.Postcode) resolve();
+        else reject(new Error('postcode_unavailable'));
+      };
+      script.onerror = function () { reject(new Error('postcode_load_failed')); };
+      document.head.appendChild(script);
+    }).catch(function (err) {
+      postcodeLoading = null;
+      throw err;
+    });
+    return postcodeLoading;
+  }
+
+  /* 한국어: 우편번호·주소는 검색으로만 채워지고(잠금), 필요하면 직접 입력으로 풉니다.
+     다른 언어: 처음부터 직접 입력. */
+  function syncAddressMode() {
+    var ko = addressSearchAvailable();
+    var locked = ko && !addressManual;
+    if (els.findAddress) els.findAddress.hidden = !ko;
+    if (els.postcode) {
+      els.postcode.readOnly = locked;
+      if (ko) els.postcode.setAttribute('maxlength', '5');
+      else els.postcode.removeAttribute('maxlength');
+      els.postcode.setAttribute('inputmode', ko ? 'numeric' : 'text');
+    }
+    if (els.address) els.address.readOnly = locked;
+    if (els.addressManual) els.addressManual.hidden = !ko || addressManual;
+  }
+
+  function setPostcodeNote(message, isError) {
+    var note = els.postcodeModalNote;
+    if (!note) return;
+    note.textContent = message || '';
+    note.hidden = !message;
+    note.classList.toggle('is-error', !!isError);
+  }
+
+  function openAddressSearch() {
+    if (!els.postcodeModal) return;
+    if (els.postcodeLayer) els.postcodeLayer.innerHTML = '';
+    setPostcodeNote(t('form.addressLoading'), false);
+    if (typeof els.postcodeModal.showModal === 'function') {
+      if (!els.postcodeModal.open) els.postcodeModal.showModal();
+    } else {
+      els.postcodeModal.setAttribute('open', '');
+    }
+
+    loadPostcodeScript().then(function () {
+      embedPostcode();
+    }).catch(function () {
+      setPostcodeNote(t('form.addressLoadError'), true);
+      /* 검색을 못 불러오면 직접 입력으로 넘어갈 수 있게 풀어 둡니다 */
+      addressManual = true;
+      syncAddressMode();
+    });
+  }
+
+  function embedPostcode() {
+    if (!window.daum || !window.daum.Postcode || !els.postcodeLayer) return;
+    els.postcodeLayer.innerHTML = '';
+    var widget = new window.daum.Postcode({
+      /* 에디터 H 팔레트 — 소프트 화이트 · 연브라운 · 소프트 블랙 */
+      theme: {
+        bgColor: '#FAF8F4',
+        searchBgColor: '#F4F0E8',
+        contentBgColor: '#FAF8F4',
+        pageBgColor: '#EFE9DE',
+        textColor: '#201E1B',
+        queryTextColor: '#3C372F',
+        postcodeTextColor: '#A8321F',
+        emphTextColor: '#8C7A65',
+        outlineColor: '#C9BCA7'
+      },
+      width: '100%',
+      height: '100%',
+      oncomplete: function (data) { applyAddressData(data); }
+    });
+    widget.embed(els.postcodeLayer);
+    setPostcodeNote('', false);
+  }
+
+  function applyAddressData(data) {
+    if (!data || !els.postcode || !els.address) return;
+    var zone = String(data.zonecode || data.postcode || '').replace(/[^0-9]/g, '').slice(0, 5);
+    var road = data.userSelectedType === 'J' ? data.jibunAddress : data.roadAddress;
+    var base = String(road || data.roadAddress || data.jibunAddress || data.address || '').trim();
+    var building = String(data.buildingName || '').trim();
+    if (building && base.indexOf(building) === -1) base += ' (' + building + ')';
+
+    els.postcode.value = zone;
+    els.address.value = base;
+    if (els.address2) els.address2.value = '';
+    clearPostcodeError();
+    closeAddressSearch();
+    if (els.address2) { try { els.address2.focus(); } catch (e) { /* 무시 */ } }
+  }
+
+  function closeAddressSearch() {
+    if (!els.postcodeModal) return;
+    if (els.postcodeModal.open && typeof els.postcodeModal.close === 'function') {
+      els.postcodeModal.close();
+    } else {
+      els.postcodeModal.removeAttribute('open');
+    }
+    if (els.postcodeLayer) els.postcodeLayer.innerHTML = '';
+  }
+
+  function clearPostcodeError() {
+    if (els.postcode) {
+      var wrap = els.postcode.closest('.field');
+      if (wrap) wrap.classList.remove('has-error');
+    }
+    setError('Address', '');
+  }
+
   /* 해외우편: 국내 주소·무통장입금 주문서를 감추고 이메일 안내 상자를 보여 줍니다 */
   function updateIntlState(on) {
     if (els.intlGuide) els.intlGuide.hidden = !on;
@@ -725,6 +859,10 @@
     setError('Shipping', '');
     setError('Address', '');
     setError('Cu', '');
+    if (els.postcode) {
+      var pcWrap0 = els.postcode.closest('.field');
+      if (pcWrap0) pcWrap0.classList.remove('has-error');
+    }
     setError('Form', '');
     if (els.errPostAgree) { els.errPostAgree.textContent = ''; els.errPostAgree.hidden = true; }
     if (els.errDepositor) { els.errDepositor.textContent = ''; els.errDepositor.hidden = true; }
@@ -768,8 +906,19 @@
     if (SHIP_POSTAL_IDS.indexOf(shipId) !== -1) {
       var postcode = els.postcode.value.trim();
       var address = els.address.value.trim();
-      if (!postcode) { setError('Address', t('errors.postcode')); ok = false; firstBad = firstBad || els.postcode; }
-      else if (!address) { setError('Address', t('errors.address')); ok = false; firstBad = firstBad || els.address; }
+      if (!postcode) {
+        setError('Address', t('errors.postcode'));
+        ok = false; firstBad = firstBad || els.postcode;
+      } else if (addressSearchAvailable() && !/^\d{5}$/.test(postcode)) {
+        /* 한국 주소는 5자리 우편번호입니다 */
+        setError('Address', t('errors.postcodeFormat'));
+        var pcWrap = els.postcode.closest('.field');
+        if (pcWrap) pcWrap.classList.add('has-error');
+        ok = false; firstBad = firstBad || els.postcode;
+      } else if (!address) {
+        setError('Address', t('errors.address'));
+        ok = false; firstBad = firstBad || els.address;
+      }
       setError('Postcode', '');
     }
 
@@ -881,6 +1030,7 @@
     });
 
     var dropoff;
+    var hasPostal = SHIP_POSTAL_IDS.indexOf(shipId) !== -1;
     if (shipId === 'cu') {
       dropoff = 'CU ' + els.cuStore.value.trim().replace(/^CU\s*/i, '');
     } else {
@@ -911,6 +1061,10 @@
       shippingFee: ship.fee,
       total: gross - discount + ship.fee,
       dropoff: dropoff,
+      /* 우편번호·주소를 나눠서도 보냅니다 (시트의 배송지 열은 지금처럼 dropoff 한 칸을 씁니다) */
+      postcode: hasPostal ? els.postcode.value.trim() : '',
+      address: hasPostal ? els.address.value.trim() : '',
+      address2: hasPostal ? els.address2.value.trim() : '',
       memo: els.memo.value.trim()
     };
   }
@@ -931,11 +1085,11 @@
     var controller = null;
     var timer = null;
 
-    function finish(status) {
+    function finish(status, json) {
       if (finished) return;
       finished = true;
       if (timer) clearTimeout(timer);
-      done(status);
+      done(status, json || null);
     }
 
     try { controller = new AbortController(); } catch (e) { controller = null; }
@@ -950,6 +1104,7 @@
       method: 'POST',
       mode: 'cors',
       redirect: 'follow',
+      referrerPolicy: 'no-referrer',
       signal: controller ? controller.signal : undefined,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
@@ -958,7 +1113,7 @@
       .then(function (text) {
         var json = null;
         try { json = JSON.parse(text); } catch (e) { json = null; }
-        finish(json && json.ok === false ? 'error' : 'ok');
+        finish(json && json.ok === false ? 'error' : 'ok', json);
       })
       .catch(function () { finish('error'); });
   }
@@ -1292,29 +1447,101 @@
       return;
     }
 
-    var params = ['name=' + encodeURIComponent(els.lookupName.value.trim())];
-    if (els.lookupOrder.value.trim()) params.push('code=' + encodeURIComponent(els.lookupOrder.value.trim()));
-    if (els.lookupPhone.value.trim()) params.push('phone=' + encodeURIComponent(els.lookupPhone.value.trim()));
-    if (els.lookupEmail.value.trim()) params.push('email=' + encodeURIComponent(els.lookupEmail.value.trim()));
-    if (q.date) params.push('date=' + encodeURIComponent(q.date));
+    lookupFromServer(q, finish);
+  }
 
-    var url = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf('?') === -1 ? '?' : '&') + params.join('&');
+  /* ---------------------------------------------------------------------
+     조회 요청 — 이름·연락처가 주소창(URL)에 남지 않도록 POST 로 보냅니다.
+     서버가 예전 Code.gs 이면(?cap=1 확인) POST 를 삼가고, 꼭 필요한
+     확인 항목 한 개만 GET 으로 보내는 예전 방식으로 물러납니다.
+     --------------------------------------------------------------------- */
+  var lookupApiMode = null;
 
-    fetch(url, { method: 'GET', mode: 'cors', redirect: 'follow' })
+  function detectLookupApi() {
+    if (lookupApiMode) return Promise.resolve(lookupApiMode);
+    var url = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf('?') === -1 ? '?' : '&') + 'cap=1';
+    return fetch(url, {
+      method: 'GET', mode: 'cors', redirect: 'follow', referrerPolicy: 'no-referrer'
+    })
       .then(function (res) { return res.text(); })
       .then(function (text) {
         var json = null;
-        try { json = JSON.parse(text); } catch (e) {}
-        if (json && json.ok && (Array.isArray(json.orders) || Array.isArray(json.inquiries))) {
-          finish(json.orders || [], json.inquiries || [], '');
-        } else {
-          finish(lookupLocalOrders(q), lookupLocalInquiries(q), t('lookup.noteFail'));
-        }
+        try { json = JSON.parse(text); } catch (e) { json = null; }
+        lookupApiMode = json && Number(json.api) >= 2 ? 'post' : 'get';
+        return lookupApiMode;
       })
       .catch(function () {
-        finish(lookupLocalOrders(q), lookupLocalInquiries(q), t('lookup.noteFail'));
+        /* 확인에 실패해도 개인정보를 주소창에 남기지 않도록 POST 를 씁니다 */
+        lookupApiMode = 'post';
+        return lookupApiMode;
       });
   }
+
+  function lookupFromServer(q, done) {
+    var finished = false;
+    function once(result) {
+      if (finished) return;
+      finished = true;
+      if (!result) {
+        done(lookupLocalOrders(q), lookupLocalInquiries(q), t('lookup.noteFail'));
+        return;
+      }
+      done(result.orders, result.inquiries, '');
+    }
+    function fail() { once(null); }
+
+    detectLookupApi().then(function (mode) {
+      var request = mode === 'post' ? postLookup(q) : getLookupLegacy(q);
+      return request.then(once).catch(fail);
+    }).catch(fail);
+  }
+
+  /* JSON 본문을 읽어 {orders, inquiries} 로 — 응답이 예전 형식이면 null */
+  function readLookupResponse(text) {
+    var json = null;
+    try { json = JSON.parse(text); } catch (e) { json = null; }
+    if (!json || !json.ok) return null;
+    if (!Array.isArray(json.orders) && !Array.isArray(json.inquiries)) return null;
+    return { orders: json.orders || [], inquiries: json.inquiries || [] };
+  }
+
+  function postLookup(q) {
+    return fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'cors',
+      redirect: 'follow',
+      referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        type: 'lookup',
+        name: q.name,
+        code: q.code,
+        phone: q.phone,
+        email: q.email,
+        date: q.date
+      })
+    })
+      .then(function (res) { return res.text(); })
+      .then(readLookupResponse);
+  }
+
+  /* 예전 Code.gs 와 이야기할 때만 쓰는 길 — 확인 항목 하나만 주소에 싣습니다.
+     (서버가 이름 + 항목 하나를 OR 로 맞추므로 결과는 같습니다.) */
+  function getLookupLegacy(q) {
+    var params = ['name=' + encodeURIComponent(q.name)];
+    if (q.code) params.push('code=' + encodeURIComponent(q.code));
+    else if (q.date) params.push('date=' + encodeURIComponent(q.date));
+    else if (q.email) params.push('email=' + encodeURIComponent(q.email));
+    else if (q.phone) params.push('phone=' + encodeURIComponent(q.phone));
+
+    var url = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf('?') === -1 ? '?' : '&') + params.join('&');
+    return fetch(url, {
+      method: 'GET', mode: 'cors', redirect: 'follow', referrerPolicy: 'no-referrer'
+    })
+      .then(function (res) { return res.text(); })
+      .then(readLookupResponse);
+  }
+
 
   function metaRow(label, value, opts) {
     opts = opts || {};
@@ -1420,6 +1647,64 @@
 
   var lastInquiry = null;
 
+  /* ---------------------------------------------------------------------
+     문의 도배·중복 방지
+     · 숨긴 빈칸(honeypot)이 채워지면 조용히 접수하지 않습니다.
+     · 같은 내용을 3번까지 보내면 그 뒤로는 막습니다.
+     · 연속 전송은 30초 쉬게 합니다. (브라우저에 해시만 저장 — 내용은 저장 안 함)
+     --------------------------------------------------------------------- */
+  var INQ_GUARD_KEY = 'editorh-inquiry-guard-v1';
+  var INQ_COOLDOWN_MS = 30000;
+  var INQ_DUPLICATE_LIMIT = 3;
+  var INQ_HASH_KEEP = 12;
+
+  function hashText(text) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+
+  function inquirySignature(payload) {
+    var body = [payload.name, payload.email, payload.message].join('|')
+      .replace(/\s+/g, ' ').trim().toLowerCase();
+    return hashText(body);
+  }
+
+  function loadInquiryGuard() {
+    try {
+      var raw = window.localStorage.getItem(INQ_GUARD_KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      return data && typeof data === 'object' ? data : { at: 0, hashes: [] };
+    } catch (e) {
+      return { at: 0, hashes: [] };
+    }
+  }
+
+  function saveInquiryGuard(guard) {
+    try { window.localStorage.setItem(INQ_GUARD_KEY, JSON.stringify(guard)); } catch (e) { /* 무시 */ }
+  }
+
+  /* 막아야 하면 이유('cooldown' | 'duplicate')를, 보낼 수 있으면 '' 를 돌려줍니다 */
+  function inquiryBlockReason(payload) {
+    var guard = loadInquiryGuard();
+    if (guard.at && Date.now() - Number(guard.at) < INQ_COOLDOWN_MS) return 'cooldown';
+    var hashes = Array.isArray(guard.hashes) ? guard.hashes : [];
+    var sig = inquirySignature(payload);
+    var same = hashes.filter(function (h) { return h === sig; }).length;
+    if (same >= INQ_DUPLICATE_LIMIT) return 'duplicate';
+    return '';
+  }
+
+  function rememberInquiry(payload) {
+    var guard = loadInquiryGuard();
+    var hashes = (Array.isArray(guard.hashes) ? guard.hashes : []).slice(-(INQ_HASH_KEEP - 1));
+    hashes.push(inquirySignature(payload));
+    saveInquiryGuard({ at: Date.now(), hashes: hashes });
+  }
+
   /* '답변 알림 받기' 를 체크하면 이메일 칸이 필수가 됩니다 — 표시(선택 ↔ 필수)도 함께 바꿉니다. */
   function syncInquiryEmailRequired() {
     var notify = !!(els.inqNotify && els.inqNotify.checked);
@@ -1473,6 +1758,16 @@
       return;
     }
 
+    /* 숨긴 빈칸이 채워졌다면 사람이 쓴 문의가 아닙니다 — 조용히 넘깁니다 */
+    if (els.inqHp && els.inqHp.value.trim()) {
+      els.inquiryForm.hidden = true;
+      els.inquiryDone.hidden = false;
+      els.inquiryDoneNo.textContent = '—';
+      lastInquiry = { status: 'demo', no: '—' };
+      renderInquiryDone();
+      return;
+    }
+
     var payload = {
       type: 'inquiry',
       inquiryNo: inquiryNumber(),
@@ -1486,15 +1781,35 @@
       emailNotify: notify ? 'Y' : 'N'
     };
 
+    /* 도배·중복 방지 */
+    var blocked = inquiryBlockReason(payload);
+    if (blocked === 'cooldown') {
+      setInquiryError(t('inquiry.errCooldown'));
+      return;
+    }
+    if (blocked === 'duplicate') {
+      setInquiryError(t('inquiry.errDuplicate'));
+      return;
+    }
+
     saveLocalInquiry(payload);
 
     var btn = els.inqSubmit;
     btn.disabled = true;
     btn.textContent = t('inquiry.sending');
 
-    function done(status) {
+    function done(status, json) {
       btn.disabled = false;
       btn.textContent = t('inquiry.submit');
+
+      /* 서버가 중복·도배로 막았다면 그 자리에서 안내합니다 */
+      if (status === 'error' && json && json.error) {
+        if (json.error === 'duplicate_inquiry') { setInquiryError(t('inquiry.errDuplicate')); return; }
+        if (json.error === 'too_many_requests') { setInquiryError(t('inquiry.errFlood')); return; }
+      }
+
+      if (status !== 'error') rememberInquiry(payload);
+
       els.inquiryForm.hidden = true;
       els.inquiryDone.hidden = false;
       els.inquiryDoneNo.textContent = payload.inquiryNo;
@@ -1712,6 +2027,12 @@
     els.postcode = document.getElementById('postcode');
     els.address = document.getElementById('address');
     els.address2 = document.getElementById('address2');
+    els.findAddress = document.getElementById('find-address');
+    els.addressManual = document.getElementById('address-manual');
+    els.addressHint = document.getElementById('address-hint');
+    els.postcodeModal = document.getElementById('postcode-modal');
+    els.postcodeLayer = document.getElementById('postcode-layer');
+    els.postcodeModalNote = document.getElementById('postcode-modal-note');
     els.cuStore = document.getElementById('cu-store');
     els.memo = document.getElementById('memo');
     els.agree = document.getElementById('agree');
@@ -1749,6 +2070,7 @@
     els.inqNotify = document.getElementById('inq-notify');
     els.inqOrder = document.getElementById('inq-order');
     els.inqMessage = document.getElementById('inq-message');
+    els.inqHp = document.getElementById('inq-hp');
     els.errInquiry = document.getElementById('err-inquiry');
     els.inqSubmit = document.getElementById('inquiry-submit');
     els.inquiryDone = document.getElementById('inquiry-done');
@@ -1788,8 +2110,37 @@
         var node = document.getElementById(pair[0]);
         if (!node) return;
         var evt = pair[0] === 'agree' ? 'change' : 'input';
-        node.addEventListener(evt, function () { setError(pair[1], ''); });
+        node.addEventListener(evt, function () {
+          if (pair[0] === 'postcode') clearPostcodeError();
+          else setError(pair[1], '');
+        });
       });
+
+    /* 주소 검색 (한국어 화면) */
+    syncAddressMode();
+    if (els.findAddress) els.findAddress.addEventListener('click', openAddressSearch);
+    if (els.addressManual) {
+      els.addressManual.addEventListener('click', function () {
+        addressManual = true;
+        syncAddressMode();
+        if (els.postcode) { try { els.postcode.focus(); } catch (e) { /* 무시 */ } }
+      });
+    }
+    $$('[data-postcode-close]').forEach(function (node) {
+      node.addEventListener('click', closeAddressSearch);
+    });
+    if (els.postcodeModal) {
+      els.postcodeModal.addEventListener('close', function () {
+        if (els.postcodeLayer) els.postcodeLayer.innerHTML = '';
+      });
+      els.postcodeModal.addEventListener('click', function (event) {
+        if (event.target === els.postcodeModal) closeAddressSearch();
+      });
+    }
+    I18N.onChange(function () {
+      syncAddressMode();
+      if (!addressSearchAvailable()) closeAddressSearch();
+    });
 
     ['depositor', 'deposit-date'].forEach(function (id) {
       var node = document.getElementById(id);

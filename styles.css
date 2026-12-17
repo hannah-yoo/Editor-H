@@ -1278,11 +1278,12 @@ body.has-cart-bar { padding-bottom: 78px; }
   background: var(--paper);
   border: 1px solid var(--line-strong);
   border-radius: 2px;
-  padding: clamp(20px, 5vw, 28px);
+  padding: clamp(18px, 4.4vw, 24px);
   display: grid;
-  gap: 14px;
-  max-height: min(88vh, 640px);
+  gap: 12px;
+  max-height: min(92vh, 720px);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .inquiry-close {
   position: absolute;
@@ -1312,8 +1313,8 @@ body.has-cart-bar { padding-bottom: 78px; }
 .inquiry-list { display: grid; gap: 10px; }
 .inquiry-list li {
   display: grid;
-  gap: 4px;
-  padding: 12px 14px;
+  gap: 3px;
+  padding: 10px 12px;
   border: 1px solid var(--line);
   background: var(--white);
   border-radius: 2px;
@@ -1338,8 +1339,8 @@ body.has-cart-bar { padding-bottom: 78px; }
 
 .inquiry-form {
   display: grid;
-  gap: 10px;
-  padding-top: 14px;
+  gap: 9px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 .inquiry-form-title {

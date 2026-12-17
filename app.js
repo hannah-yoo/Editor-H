@@ -83,15 +83,16 @@
   var SHIPPING = {
     post: { id: 'post', fee: 1200, maxQty: 1 },
     registered: { id: 'registered', fee: 2000, maxQty: 3 },
-    parcel: { id: 'parcel', fee: 3500, maxQty: Infinity },
     cu: { id: 'cu', fee: 2000, maxQty: Infinity },
+    parcel: { id: 'parcel', fee: 3500, maxQty: Infinity },
     intl: { id: 'intl', fee: 0, maxQty: Infinity }
   };
-  var SHIP_IDS = ['post', 'registered', 'parcel', 'cu', 'intl'];
+  /* 화면과 같은 순서 — 낮은 요금부터 (CU끼리택배는 일반택배보다 위) */
+  var SHIP_IDS = ['post', 'registered', 'cu', 'parcel', 'intl'];
   /* 우편번호·주소·상세주소를 받는 방식 */
   var SHIP_POSTAL_IDS = ['post', 'registered', 'parcel'];
 
-  /* 묶음 할인 — 3권마다 2,000원 · 5권마다 3,000원, 가장 유리한 조합으로 계산 */
+  /* 여러 권 할인 — 3권마다 2,000원 · 5권마다 3,000원, 가장 유리한 조합으로 계산 */
   var BUNDLE_RULES = [{ qty: 5, off: 3000 }, { qty: 3, off: 2000 }];
 
   function shipName(id) { return t('ship.' + id + '.name'); }
@@ -360,7 +361,7 @@
     return ship.fee;
   }
 
-  /* 묶음 할인 대상 권수 (장, 장, 장.처럼 bundle: true 인 상품만) */
+  /* 여러 권 할인 대상 권수 (장, 장, 장.처럼 bundle: true 인 상품만) */
   function bundleQty() {
     return PRODUCTS.reduce(function (sum, p) {
       return p.bundle ? sum + (cart[p.id] || 0) : sum;
@@ -740,7 +741,7 @@
       items: items,
       itemsText: items.map(function (it) { return it.name + ' ×' + it.qty; }).join(' / '),
       totalQty: totalQty(),
-      subtotal: gross - discount,   /* 시트의 상품금액 = 묶음 할인을 반영한 금액 */
+      subtotal: gross - discount,   /* 시트의 상품금액 = 여러 권 할인을 반영한 금액 */
       grossSubtotal: gross,
       discount: discount,
       shippingId: shipId,

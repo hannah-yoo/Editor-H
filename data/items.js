@@ -13,7 +13,7 @@
      series        시리즈 이름 — 카드 위 작은 글씨
      title         권호/제목 — 카드 큰 제목 (없으면 series가 제목이 됩니다)
      description   카드에 보이는 한 줄 설명
-     price         연말 세일가 (원)
+     price         스토어 오픈 기념 가격 (원)
      originalPrice 정가 (원, 취소선으로 표시)
      images        미리보기 이미지 경로 목록 (2초마다 자동으로 넘어갑니다)
      cover         이미지가 없을 때 보여 줄 글자 표지 (images가 비어 있을 때만 사용)

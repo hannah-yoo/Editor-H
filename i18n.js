@@ -18,9 +18,9 @@
     /* ======================= 한국어 ======================= */
     ko: {
       'meta.title': '장, 장, 장. — 독립 매거진',
-      'meta.description': '독립 매거진 장, 장, 장. 제1–4권호를 연말 기념 25% 할인가로 보내드려요. 3권마다 2,000원, 5권마다 3,000원 여러 권 할인도 있어요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
+      'meta.description': '독립 매거진 장, 장, 장. 제1–4권호를 스토어 오픈 기념 25% 할인가로 보내드려요. 3권마다 2,000원, 5권마다 3,000원 여러 권 할인도 있어요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
       'meta.ogTitle': '장, 장, 장.',
-      'meta.ogDescription': '장, 장, 장. 제1–4권호 — 연말 기념 25% 할인',
+      'meta.ogDescription': '장, 장, 장. 제1–4권호 — 스토어 오픈 기념 25% 할인',
 
       'a11y.skip': '본문으로 바로 가기',
       'a11y.nav': '주요 메뉴',
@@ -31,18 +31,19 @@
 
       'nav.magazine': '매거진',
       'nav.order': '주문서',
-      'nav.lookup': '주문 조회',
-      'nav.guide': '주문 안내',
+      'nav.lookup': '주문•문의 조회',
+      'nav.guide': '안내',
       'nav.inquiry': '문의',
 
-      'hero.eyebrow': 'INDEPENDENT MAGAZINE · 연말 세일',
+      'hero.eyebrow': 'INDEPENDENT MAGAZINE · 스토어 오픈 기념',
       'hero.title': '장, 장, 장.',
       'hero.tagline': '장롱 속 라이프스타일을, 마당으로.',
-      'hero.lede': '유별난 행동에도 저마다의 이야기가 있는 법. 장롱 장(欌), 마당 장(場), 문서 장(狀)을 쓰는 독립 매거진 <strong class="title-heavy">장, 장, 장.</strong> 매 권호마다 장롱처럼 깊숙한 곳에 숨어있는 독특한 라이프스타일을 발굴해 모두가 보는 마당으로 끌어낸 뒤 문서화한다.',
+      'hero.lede': '유별난 행동에도 저마다의 이야기가 있는 법. 장롱 장(欌), 마당 장(場), 문서 장(狀)을 쓰는 독립 매거진 <strong class="title-heavy">장, 장, 장.</strong> 매 권호마다 장롱처럼 깊숙한 곳에 숨어있는 독특한 라이프스타일을 발굴해 모두가 보는 마당으로 끌어낸 뒤 문서화합니다.',
       'hero.cta1': '매거진 보기',
       'hero.cta2': '배송·입금 안내',
       'hero.priceLabel': '세일 가격',
       'hero.price': '<strong class="title-heavy">장, 장, 장.</strong> 제1–4권호 · 권당 6,000원 (정가 8,000원)',
+      'hero.priceNote': '스토어 오픈 기념 25% 할인 · 상시 할인이 아니에요',
       'hero.bankLabel': '입금 계좌',
       'hero.bank': '우리은행 1002-758-265291 (예금주 유해나)',
 
@@ -174,7 +175,7 @@
       'status.unconfirmed': '미확인',
       'status.received': '접수',
 
-      'guide.title': '주문 안내',
+      'guide.title': '안내',
       'guide.shipTitle': '배송 방식과 포장·배송비',
       'guide.payTitle': '입금과 발송',
       'guide.saleTitle': '세일 가격',
@@ -201,7 +202,8 @@
       'guide.saleK': '장, 장, 장.',
       'guide.saleV': '6,000원',
       'guide.saleD': '정가 8,000원 · 권당',
-      'guide.saleBadge': '2026 연말 세일!',
+      'guide.saleBadge': '스토어 오픈 기념 25% 할인',
+      'guide.saleNote': '기간 한정 오픈 기념 특가 · 상시 할인이 아니에요',
       'guide.bundleK': '여러 권 할인',
       'guide.bundleV': '3권 −2,000원 · 5권 −3,000원',
       'guide.bundleD': '가장 유리한 조합으로 자동 계산해요',
@@ -282,11 +284,11 @@
       'errors.depositDate': '입금한 날짜를 선택해 주세요.',
       'errors.agree': '위 계좌로 입금을 완료한 뒤 확인란에 체크해 주세요.',
 
-      'card.badge': '연말 세일',
+      'card.badge': '스토어 오픈 기념',
       'card.preview': '미리보기',
       'card.cover': '표지',
       'card.picked': { one: '{n}권 담았어요', other: '{n}권 담았어요' },
-      'card.off': '연말 기념 {n}% 할인',
+      'card.off': '스토어 오픈 기념 {n}% 할인',
       'card.comingSoon': '2027 Coming Soon',
       'card.comingSoonNote': '지금은 주문할 수 없어요.',
       'card.ariaPrev': '이전 미리보기',
@@ -326,9 +328,9 @@
     /* ======================= English ======================= */
     en: {
       'meta.title': 'Wardrobes, Yards, Records — Independent Magazine',
-      'meta.description': 'Issues 01–04 of the independent magazine Wardrobes, Yards, Records at a year-end 25% off, with ₩2,000 off per 3 issues and ₩3,000 per 5. Bank transfer in Korea, email inquiry for international orders.',
+      'meta.description': 'Issues 01–04 of the independent magazine Wardrobes, Yards, Records at a store launch 25% off, with ₩2,000 off per 3 issues and ₩3,000 per 5. Bank transfer in Korea, email inquiry for international orders.',
       'meta.ogTitle': 'Wardrobes, Yards, Records',
-      'meta.ogDescription': 'Wardrobes, Yards, Records — Issues 01–04, Year-End Special 25% Off',
+      'meta.ogDescription': 'Wardrobes, Yards, Records — Issues 01–04, Store Launch Special 25% Off',
 
       'a11y.skip': 'Skip to content',
       'a11y.nav': 'Main menu',
@@ -339,11 +341,11 @@
 
       'nav.magazine': 'Magazine',
       'nav.order': 'Order',
-      'nav.lookup': 'Order Lookup',
+      'nav.lookup': 'Order & Inquiry',
       'nav.guide': 'Guide',
       'nav.inquiry': 'Contact',
 
-      'hero.eyebrow': 'INDEPENDENT MAGAZINE · YEAR-END SALE',
+      'hero.eyebrow': 'INDEPENDENT MAGAZINE · STORE LAUNCH',
       'hero.title': 'Wardrobes, Yards, Records',
       'hero.tagline': 'Lifestyles kept in the wardrobe, brought out into the yard.',
       'hero.lede': 'Every peculiar habit has a story of its own. Named after its three meanings—wardrobe (欌), yard (場), and record (狀)—the independent magazine <strong class="title-heavy">Wardrobes, Yards, Records</strong> uncovers lifestyles tucked deep inside like a wardrobe, brings them out into a shared yard, and documents them.',
@@ -351,6 +353,7 @@
       'hero.cta2': 'Shipping & payment',
       'hero.priceLabel': 'Sale price',
       'hero.price': '<strong class="title-heavy">Wardrobes, Yards, Records</strong> Issues 01–04 · ₩6,000 each (list ₩8,000)',
+      'hero.priceNote': 'Store Launch Special · 25% Off · Not a permanent price',
       'hero.bankLabel': 'Bank transfer',
       'hero.bank': 'Woori Bank 1002-758-265291 (account holder 유해나)',
 
@@ -482,7 +485,7 @@
       'status.unconfirmed': 'Unconfirmed',
       'status.received': 'Received',
 
-      'guide.title': 'Order Guide',
+      'guide.title': 'Guide',
       'guide.shipTitle': 'Packaging & shipping rates',
       'guide.payTitle': 'Payment & dispatch',
       'guide.saleTitle': 'Sale price',
@@ -509,7 +512,8 @@
       'guide.saleK': 'Wardrobes, Yards, Records',
       'guide.saleV': '₩6,000',
       'guide.saleD': 'List ₩8,000 · per copy',
-      'guide.saleBadge': '2026 Year-End Sale!',
+      'guide.saleBadge': 'Store Launch Special · 25% Off',
+      'guide.saleNote': 'Limited launch special — not a permanent price',
       'guide.bundleK': 'Multi-Copy Discount',
       'guide.bundleV': '3 issues −₩2,000 · 5 issues −₩3,000',
       'guide.bundleD': 'Calculated automatically with the best combination',
@@ -590,11 +594,11 @@
       'errors.depositDate': 'Please choose the date you transferred.',
       'errors.agree': 'Transfer to the account above first, then tick the box.',
 
-      'card.badge': 'Year-End Sale',
+      'card.badge': 'Store Launch',
       'card.preview': 'Preview',
       'card.cover': 'Cover',
       'card.picked': { one: '{n} copy added', other: '{n} copies added' },
-      'card.off': 'Year-End Special {n}% Off',
+      'card.off': 'Store Launch Special {n}% Off',
       'card.comingSoon': '2027 Coming Soon',
       'card.comingSoonNote': 'Not available to order yet.',
       'card.ariaPrev': 'Previous preview',
@@ -633,9 +637,9 @@
     /* ======================= 简体中文 ======================= */
     zh: {
       'meta.title': '藏, 场, 状. — 独立杂志',
-      'meta.description': '独立杂志“藏, 场, 状.”第1–4期以年末纪念25%折扣寄出。每3本减₩2,000、每5本减₩3,000组合优惠。韩国国内使用银行转账，海外请通过邮件咨询下单。',
+      'meta.description': '独立杂志“藏, 场, 状.”第1–4期以商店开幕纪念 75 折寄出。每3本减₩2,000、每5本减₩3,000组合优惠。韩国国内使用银行转账，海外请通过邮件咨询下单。',
       'meta.ogTitle': '藏, 场, 状.',
-      'meta.ogDescription': '藏, 场, 状. — 第1–4期 年末纪念 25% 折扣',
+      'meta.ogDescription': '藏, 场, 状. — 第1–4期 商店开幕纪念 75 折',
 
       'a11y.skip': '跳到正文',
       'a11y.nav': '主菜单',
@@ -646,11 +650,11 @@
 
       'nav.magazine': '杂志',
       'nav.order': '订单',
-      'nav.lookup': '订单查询',
-      'nav.guide': '订购指南',
+      'nav.lookup': '订单与咨询查询',
+      'nav.guide': '指南',
       'nav.inquiry': '咨询',
 
-      'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末特惠',
+      'hero.eyebrow': 'INDEPENDENT MAGAZINE · 商店开幕纪念',
       'hero.title': '藏, 场, 状.',
       'hero.tagline': '把衣橱里的生活方式，带到庭院中来。',
       'hero.lede': '每一种与众不同的习惯都有自己的故事。独立杂志 <strong class="title-heavy">藏, 场, 状.</strong> 的名字取自三个汉字——藏（收进衣橱）、场（众人相聚的庭院）、状（记录下来的文书），韩语读作「장, 장, 장」。每一期都从衣橱般幽深的角落挖掘独特的生活方式，把它们带到众人共享的庭院，并记录成册。',
@@ -658,6 +662,7 @@
       'hero.cta2': '配送·付款指南',
       'hero.priceLabel': '特惠价',
       'hero.price': '<strong class="title-heavy">藏, 场, 状.</strong> 第1–4期 · 每本 ₩6,000（原价 ₩8,000）',
+      'hero.priceNote': '商店开幕纪念 75 折 · 非常设折扣',
       'hero.bankLabel': '汇款账户',
       'hero.bank': '友利银行 1002-758-265291（户名 유해나）',
 
@@ -789,7 +794,7 @@
       'status.unconfirmed': '未确认',
       'status.received': '已受理',
 
-      'guide.title': '订购指南',
+      'guide.title': '指南',
       'guide.shipTitle': '配送方式与包装·运费',
       'guide.payTitle': '汇款与寄出',
       'guide.saleTitle': '特惠价格',
@@ -816,7 +821,8 @@
       'guide.saleK': '藏, 场, 状.',
       'guide.saleV': '₩6,000',
       'guide.saleD': '原价 ₩8,000 · 每本',
-      'guide.saleBadge': '2026 年末特惠!',
+      'guide.saleBadge': '商店开幕纪念 75 折',
+      'guide.saleNote': '限时开幕特惠 · 非常设折扣',
       'guide.bundleK': '多本优惠',
       'guide.bundleV': '3本 −₩2,000 · 5本 −₩3,000',
       'guide.bundleD': '自动按最优惠组合计算',
@@ -897,11 +903,11 @@
       'errors.depositDate': '请选择汇款日期。',
       'errors.agree': '请先向上述账户汇款，然后勾选确认框。',
 
-      'card.badge': '年末特惠',
+      'card.badge': '商店开幕纪念',
       'card.preview': '预览',
       'card.cover': '封面',
       'card.picked': { one: '已加入 {n}本', other: '已加入 {n}本' },
-      'card.off': '年末纪念 {n}% 折扣',
+      'card.off': '商店开幕纪念 立减 {n}%',
       'card.comingSoon': '2027 Coming Soon',
       'card.comingSoonNote': '目前无法订购。',
       'card.ariaPrev': '上一张预览',
@@ -940,9 +946,9 @@
     /* ======================= 日本語 ======================= */
     ja: {
       'meta.title': '蔵, 場, 状. — 独立系マガジン',
-      'meta.description': '独立系マガジン「蔵, 場, 状.」第1–4号を年末記念25%オフでお届けします。3冊ごとに₩2,000、5冊ごとに₩3,000のセット割引。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
+      'meta.description': '独立系マガジン「蔵, 場, 状.」第1–4号をストアオープン記念25%オフでお届けします。3冊ごとに₩2,000、5冊ごとに₩3,000のセット割引。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
       'meta.ogTitle': '蔵, 場, 状.',
-      'meta.ogDescription': '蔵, 場, 状. — 第1–4号 年末記念 25%オフ',
+      'meta.ogDescription': '蔵, 場, 状. — 第1–4号 ストアオープン記念 25%オフ',
 
       'a11y.skip': '本文へスキップ',
       'a11y.nav': 'メインメニュー',
@@ -953,11 +959,11 @@
 
       'nav.magazine': 'マガジン',
       'nav.order': '注文',
-      'nav.lookup': '注文照会',
-      'nav.guide': 'ご注文案内',
+      'nav.lookup': '注文・お問い合わせ',
+      'nav.guide': 'ご案内',
       'nav.inquiry': 'お問い合わせ',
 
-      'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末セール',
+      'hero.eyebrow': 'INDEPENDENT MAGAZINE · ストアオープン記念',
       'hero.title': '蔵, 場, 状.',
       'hero.tagline': '箪笥の中のライフスタイルを、庭へ。',
       'hero.lede': '変わった癖にも、それぞれの物語がある。独立系マガジン <strong class="title-heavy">蔵, 場, 状.</strong> の名は、蔵（箪笥に収める）、場（みんなが集う庭）、状（記録する文書）という三つの漢字から。韓国語では「장, 장, 장（ジャン、ジャン、ジャン）」と読みます。号ごとに、箪笥のように奥深くに隠れた独特なライフスタイルを掘り起こし、みんなの庭へ引き出して記録します。',
@@ -965,6 +971,7 @@
       'hero.cta2': '配送・お支払いのご案内',
       'hero.priceLabel': 'セール価格',
       'hero.price': '<strong class="title-heavy">蔵, 場, 状.</strong> 第1–4号 · 1冊 ₩6,000（定価 ₩8,000）',
+      'hero.priceNote': 'ストアオープン記念 25% OFF · 期間限定のオープン記念価格',
       'hero.bankLabel': '振込先',
       'hero.bank': 'ウリ銀行 1002-758-265291（口座名義 유해나）',
 
@@ -1096,7 +1103,7 @@
       'status.unconfirmed': '未確認',
       'status.received': '受付済み',
 
-      'guide.title': 'ご注文ガイド',
+      'guide.title': 'ご案内',
       'guide.shipTitle': '配送方法と梱包・送料',
       'guide.payTitle': '入金と発送',
       'guide.saleTitle': 'セール価格',
@@ -1123,7 +1130,8 @@
       'guide.saleK': '蔵, 場, 状.',
       'guide.saleV': '₩6,000',
       'guide.saleD': '定価 ₩8,000 · 1冊',
-      'guide.saleBadge': '2026 年末セール!',
+      'guide.saleBadge': 'ストアオープン記念 25% OFF',
+      'guide.saleNote': '期間限定のオープン記念価格 · 通常価格ではありません',
       'guide.bundleK': 'まとめ買い割引',
       'guide.bundleV': '3冊 −₩2,000 · 5冊 −₩3,000',
       'guide.bundleD': '最もお得な組み合わせで自動計算',
@@ -1204,11 +1212,11 @@
       'errors.depositDate': '振込日をお選びください。',
       'errors.agree': '上記口座へお振り込みのうえ、確認欄にチェックしてください。',
 
-      'card.badge': '年末セール',
+      'card.badge': 'ストアオープン記念',
       'card.preview': 'プレビュー',
       'card.cover': '表紙',
       'card.picked': { one: '{n}冊追加', other: '{n}冊追加' },
-      'card.off': '年末記念 {n}%オフ',
+      'card.off': 'ストアオープン記念 {n}%オフ',
       'card.comingSoon': '2027 Coming Soon',
       'card.comingSoonNote': '現在はご注文いただけません。',
       'card.ariaPrev': '前のプレビュー',

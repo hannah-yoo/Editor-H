@@ -7,8 +7,9 @@ HTML · CSS · JavaScript만 쓰는 정적 사이트라서 빌드 없이 고치�
 - 사이트: https://hannah-yoo.github.io/Editor-H/
 - 영문 사이트: https://hannah-yoo.github.io/Editor-H/?lang=en
 - 중국어 사이트: https://hannah-yoo.github.io/Editor-H/?lang=zh
-- 일본어 사이트: https://hannah-yoo.github.io/Editor-H/?lang=ja
-  (헤더 오른쪽 `KR / EN / 中文 / JP` 버튼으로도 바뀝니다. 언어를 바꾸면 주소에 `?lang=`이 붙어 그대로 공유할 수 있습니다.)
+- 일본어 사이트: https://hannah-yoo.github.io/Editor-H/?lang=jp
+  (헤더 오른쪽 `KR / EN / 中文 / JP` 버튼으로도 바뀝니다. 언어를 바꾸면 주소에 `?lang=`이 붙어 그대로 공유할 수 있습니다.
+  일본어는 주소에서 `?lang=jp` 를 씁니다. 예전에 공유된 `?lang=ja` 주소도 그대로 열리고, 열리면서 `jp` 로 정리됩니다.)
   (첫 방문에 브라우저·휴대폰 언어가 English·中文·日本語이면 그 언어로 자동으로 바뀌고, 오른쪽 위에 안내 팝업이 한 번 나옵니다.)
 - 주문 기록: 구글 시트 **인디 잡지 주문 관리**
   (`판매내역` 탭에 주문이 쌓이고, `재고관리` 탭에서 권호별 재고를 관리합니다)
@@ -146,7 +147,7 @@ var SHIPPING = {
 - **支付宝** 을 누르면 송금 QR(`assets/pay/alipay-qr.png`)이 열립니다.
   QR 이미지는 `assets/pay/alipay-qr.png` 파일을 바꾸면 그대로 반영됩니다. (없거나 불러오지 못하면 `QR 이미지 준비 중` 상자가 대신 나옵니다.)
 - 다시 누르면 접히고, 다른 로고를 누르면 그쪽으로 바뀝니다. 문구는 `i18n.js` 의 `pay.*` 에서 네 개 언어로 고칩니다.
-- Venmo 아이디·QR 경로는 `config.js` 의 `PAY` 에서 바꿉니다.
+- Venmo 아이디·QR 경로·支付宝 계정 이름은 `config.js` 의 `PAY`(`VENMO` · `ALIPAY_QR` · `ALIPAY_NAME`)에서 바꿉니다.
 
 ## 표시 통화 (KRW · USD · CNY)
 
@@ -157,9 +158,22 @@ var SHIPPING = {
 - **실제 결제는 언제나 원화(KRW) 기준**입니다. USD·CNY 를 고르면 주문 요약과 입금 확인 칸에 `기준: KRW · 참고용 환산 금액 …` 안내가 함께 나옵니다.
 - 고른 통화는 저장되고, `?currency=usd` · `?currency=cny` 주소로도 열 수 있습니다.
 
+### 통화에 따라 바뀌는 결제 수단
+같은 통화 선택이 **입금 계좌 안내도 함께 바꿉니다.** (히어로 · 주문 요약 옆 패널 · 주문서 04 · 안내 · 주문 완료 화면)
+
+| 통화 | 보이는 결제 수단 |
+| --- | --- |
+| **KRW** | 우리은행 `1002-758-265291` (예금주 유해나) + 계좌 복사 |
+| **USD** | **Venmo** `hannah.yoo.hy@gmail.com` + 복사 버튼 |
+| **CNY** | **支付宝 (Alipay) · Hannah Yoo** + 송금 QR 바로 표시 (스캔해서 송금) |
+
+- 화면에서 `[data-pay-show="KRW|USD|CNY"]` 가 붙은 부분만 그 통화에 맞게 보이고, `[data-pay-key]`·`[data-pay-key-intl]` 이 붙은 라벨은 통화에 따라 문구가 바뀝니다. (`app.js` 의 `applyPayMethod()`)
+- 통화에 따라 달라지는 문구는 `i18n.js` 의 `pay.*` · `form.paySendLabel` · `form.payNoteVenmo` · `form.payNoteAlipay` · `confirm.payMethod` · `confirm.sentLine` · `guide.step2Venmo` · `guide.step2Alipay` 등에 네 개 언어로 있습니다.
+- 결제는 통화와 상관없이 **원화 금액 기준으로 시트에 기록**됩니다. (`총결제금액` 열은 원화)
+
 ## 다국어 (KR / EN / 中文 / JP)
 
-- 헤더 오른쪽 **KR / EN / 中文 / JP** 버튼으로 언어를 바꿉니다. `?lang=en` · `?lang=zh` · `?lang=ja` 주소로 바로 그 언어 페이지를 열 수도 있습니다.
+- 헤더 오른쪽 **KR / EN / 中文 / JP** 버튼으로 언어를 바꿉니다. `?lang=en` · `?lang=zh` · `?lang=jp` 주소로 바로 그 언어 페이지를 열 수도 있습니다. (예전 `?lang=ja` 주소도 열립니다.)
 - 언어를 바꾸면 주소에 `?lang=` 이 붙고, 그 주소를 그대로 공유하면 받는 사람도 같은 언어로 엽니다.
 - **자동 전환** — 저장된 선택도 `?lang=` 주소도 없을 때, 브라우저(휴대폰) 언어가 en·zh·ja 이면 그 언어로 자동 전환하고 오른쪽 위에 작은 팝업(`langNotice.*`)을 띄웁니다. 팝업의 **이 언어 그대로** 또는 **한국어** 버튼을 누르면 그 선택이 `localStorage` 에 저장되어 다음부터는 자동 전환하지 않습니다. 한국어 브라우저나 지원하지 않는 언어는 그대로 한국어로 열립니다.
 - 문구는 모두 `i18n.js` 의 `ko` / `en` / `zh` / `ja` 사전에 있습니다. 문구를 고칠 때는 같은 key 를 네 곳에서 함께 고치세요.
@@ -173,8 +187,8 @@ var SHIPPING = {
 
 ## Apps Script 연결 (3단계)
 
-지금은 `config.js`의 `APPS_SCRIPT_URL`이 비어 있어서 주문서가 **미리보기 모드**로 동작합니다.
-(주문번호와 금액은 보여 주지만 시트에는 기록되지 않습니다.) 아래 3단계를 한 번만 하면 자동 기록됩니다.
+`config.js`의 `APPS_SCRIPT_URL`에 배포한 웹 앱 주소가 들어 있어서, 주문서를 보내면 시트에 바로 기록됩니다.
+(주소가 비어 있으면 **미리보기 모드**로 동작합니다 — 주문번호와 금액만 보여 주고 시트에는 기록하지 않습니다.)
 
 1. **시트에서 Apps Script 열기**
    구글 시트 `인디 잡지 주문 관리` → 메뉴 **확장 프로그램 → Apps Script**.
@@ -188,7 +202,7 @@ var SHIPPING = {
    → **배포** → 권한 승인(본인 계정으로 허용) → 나오는 **웹 앱 URL**을 복사합니다.
 
 3. **사이트에 URL 넣기**
-   `config.js`의 `APPS_SCRIPT_URL: ''` 안에 복사한 주소를 붙여넣고 저장한 뒤
+   `config.js`의 `APPS_SCRIPT_URL` 값에 복사한 주소를 붙여넣고 저장한 뒤
 
    ```bash
    git add config.js

@@ -36,7 +36,7 @@
   function bankLine() { return bankName() + ' ' + BANK.account; }
 
   /* ---------------------------------------------------------------------
-     통화에 따른 결제 수단 — KRW 우리은행 · USD Venmo · CNY 支付宝 QR
+     통화에 따른 결제 수단 — KRW 우리은행 · USD Venmo · RMB 支付宝 QR
      화면의 [data-pay-show] / [data-pay-key] 자리를 현재 통화에 맞춥니다.
      --------------------------------------------------------------------- */
   function currencyCode() { return (I18N.currency && I18N.currency()) || 'KRW'; }
@@ -47,7 +47,7 @@
   function payLine() {
     var cur = currencyCode();
     if (cur === 'USD') return 'Venmo ' + venmoId();
-    if (cur === 'CNY') return t('pay.alipayName') + ' · ' + alipayName();
+    if (cur === 'RMB') return t('pay.alipayName') + ' · ' + alipayName();
     return bankLine() + ' (' + t('bank.holder') + ' ' + bankHolder() + ')';
   }
 
@@ -800,6 +800,52 @@
       ' ' + pad2(date.getHours()) + ':' + pad2(date.getMinutes());
   }
 
+  /* ---------------------------------------------------------------------
+     날짜 표시 — Apps Script(doGet)가 시트의 날짜 칸을 그대로 돌려주면
+     "Thu Dec 17 2026 00:00:00 GMT+0900 (Korean Standard Time)" 나
+     "2026-12-16T15:00:00.000Z" 처럼 옵니다. 화면과 날짜 조회가 쓰는
+     "YYYY-MM-DD HH:MM" (한국 시간) 으로 맞춥니다. (Code.gs 는 그대로 둡니다)
+     --------------------------------------------------------------------- */
+  var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+  var MONTH_INDEX = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+
+  function kstStamp(date) {
+    var d = new Date(date.getTime() + KST_OFFSET_MS);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) +
+      ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+
+  function fmtDateTime(value) {
+    var s = String(value === null || value === undefined ? '' : value).trim();
+    if (!s) return '';
+    /* 이미 "YYYY-MM-DD" / "YYYY-MM-DD HH:MM" 이면 그대로 */
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}$/.test(s)) return s.replace('T', ' ');
+
+    /* 시트가 Date 객체로 돌려준 경우: "Thu Dec 17 2026 00:00:00 GMT+0900 (...)" */
+    var m = s.match(/^(?:[A-Za-z]{3},?\s+)?([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})\s+(\d{2}):(\d{2})(?::(\d{2}))?(?:\s+GMT([+-])(\d{2}):?(\d{2}))?/);
+    if (m && MONTH_INDEX[m[1]] !== undefined) {
+      /* GMT 표기가 없으면 한국 시간으로 적힌 값으로 봅니다 */
+      var offsetMin = m[7] ? (m[7] === '-' ? -1 : 1) * (Number(m[8]) * 60 + Number(m[9] || 0)) : 540;
+      var ms = Date.UTC(Number(m[3]), MONTH_INDEX[m[1]], Number(m[2]), Number(m[4]), Number(m[5]), Number(m[6] || 0)) -
+        offsetMin * 60000;
+      return kstStamp(new Date(ms));
+    }
+
+    /* ISO 문자열 ("2026-12-16T15:00:00.000Z" 등) */
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) return kstStamp(d);
+
+    var head = s.slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(head) ? head : s;
+  }
+
+  /* 날짜만 (YYYY-MM-DD) — 조회의 날짜 조건 비교용 */
+  function fmtDate(value) { return fmtDateTime(value).slice(0, 10); }
+
+  /* 화면에 쓸 값 — 비어 있으면 — */
+  function shownDate(value) { return fmtDateTime(value) || '—'; }
+
   function buildPayload() {
     var shipId = selectedShippingId();
     var ship = SHIPPING[shipId];
@@ -1158,7 +1204,7 @@
       if (q.code) hits.push(String(o.orderNo || '').replace(/\s+/g, '').toLowerCase() === q.code);
       if (q.phone) hits.push(normPhone(o.phone) === q.phone);
       if (q.email) hits.push(String(o.email || '').trim().toLowerCase() === q.email);
-      if (q.date) hits.push(String(o.orderedAt || '').slice(0, 10) === q.date || String(o.depositDate || '') === q.date);
+      if (q.date) hits.push(fmtDate(o.orderedAt) === q.date || fmtDate(o.depositDate) === q.date);
       return hits.length > 0 && hits.indexOf(true) !== -1;
     }).sort(function (a, b) {
       return String(b.orderedAt).localeCompare(String(a.orderedAt));
@@ -1175,7 +1221,7 @@
       }
       if (q.phone) hits.push(contactPhone(o.contact) === q.phone);
       if (q.email) hits.push(contactEmail(o.contact) === q.email);
-      if (q.date) hits.push(String(o.createdAt || '').slice(0, 10) === q.date);
+      if (q.date) hits.push(fmtDate(o.createdAt) === q.date);
       return hits.length > 0 && hits.indexOf(true) !== -1;
     }).sort(function (a, b) {
       return String(b.createdAt).localeCompare(String(a.createdAt));
@@ -1265,8 +1311,8 @@
         '<span class="order-status ' + (shippingDone ? 'is-done' : 'is-wait') + '">' + esc(ship) + '</span>' +
       '</div>' +
       '<dl class="order-meta">' +
-        metaRow(t('meta.orderedAt'), o.orderedAt || '—') +
-        metaRow(t('meta.depositDate'), o.depositDate || '—') +
+        metaRow(t('meta.orderedAt'), shownDate(o.orderedAt)) +
+        metaRow(t('meta.depositDate'), shownDate(o.depositDate)) +
         metaRow(t('meta.copies'), t('meta.copiesValue', { n: o.totalQty || 0 })) +
         metaRow(t('meta.shipping'), o.shippingMethod || '—') +
         metaRow(t('meta.total'), won(o.total || 0), { cls: 'order-amount' }) +
@@ -1279,14 +1325,14 @@
 
   function inquiryItemHtml(o) {
     var answered = !!(o.answer && String(o.answer).trim());
-    var answerDate = o.answeredAt ? String(o.answeredAt) : '';
+    var answerDate = o.answeredAt ? fmtDateTime(o.answeredAt) : '';
     return '<article class="order-item inquiry-item">' +
       '<div class="order-item-head">' +
         '<p class="order-no">' + esc(o.inquiryNo || '') + '</p>' +
         '<span class="order-status ' + (answered ? 'is-done' : 'is-wait') + '">' + esc(answered ? t('lookup.answered') : t('lookup.waiting')) + '</span>' +
       '</div>' +
       '<dl class="order-meta">' +
-        metaRow(t('meta.receivedAt'), o.createdAt || '—') +
+        metaRow(t('meta.receivedAt'), shownDate(o.createdAt)) +
         metaRow(t('meta.relatedOrder'), o.relatedOrderNo || '—') +
       '</dl>' +
       '<p class="inquiry-message">' + esc(o.message || '') + '</p>' +
@@ -1352,6 +1398,19 @@
 
   var lastInquiry = null;
 
+  /* '답변 알림 받기' 를 체크하면 이메일 칸이 필수가 됩니다 — 표시(선택 ↔ 필수)도 함께 바꿉니다. */
+  function syncInquiryEmailRequired() {
+    var notify = !!(els.inqNotify && els.inqNotify.checked);
+    if (els.inqEmail) els.inqEmail.setAttribute('aria-required', notify ? 'true' : 'false');
+    if (els.inqEmailMark) {
+      var key = notify ? 'form.required' : 'form.optional';
+      els.inqEmailMark.setAttribute('data-i18n', key);
+      els.inqEmailMark.textContent = t(key);
+      els.inqEmailMark.classList.toggle('req', notify);
+      els.inqEmailMark.classList.toggle('opt', !notify);
+    }
+  }
+
   function renderInquiryDone() {
     if (!lastInquiry || !els.inquiryDoneHint) return;
     if (lastInquiry.status === 'ok') els.inquiryDoneHint.innerHTML = t('inquiry.doneOk');
@@ -1364,7 +1423,8 @@
     setInquiryError('');
 
     var name = els.inqName.value.trim();
-    var contact = els.inqContact.value.trim();
+    var email = els.inqEmail.value.trim();
+    var notify = !!(els.inqNotify && els.inqNotify.checked);
     var related = els.inqOrder.value.trim();
     var message = els.inqMessage.value.trim();
 
@@ -1373,14 +1433,16 @@
       els.inqName.focus();
       return;
     }
-    if (!contact) {
-      setInquiryError(t('inquiry.errContact'));
-      els.inqContact.focus();
+    /* 이메일은 선택 — 다만 적었다면 형식을 확인하고,
+       알림을 받기로 했다면 꼭 있어야 합니다. */
+    if (email && !contactEmail(email)) {
+      setInquiryError(t('inquiry.errEmail'));
+      els.inqEmail.focus();
       return;
     }
-    if (!contactEmail(contact) && normPhone(contact).length < 9) {
-      setInquiryError(t('inquiry.errContactFormat'));
-      els.inqContact.focus();
+    if (notify && !contactEmail(email)) {
+      setInquiryError(t('inquiry.errEmailRequired'));
+      els.inqEmail.focus();
       return;
     }
     if (message.length < 2) {
@@ -1394,9 +1456,12 @@
       inquiryNo: inquiryNumber(),
       createdAt: stamp(new Date()),
       name: name,
-      contact: contact,
+      email: email,
+      /* 시트의 '연락처' 열은 그대로 쓰므로 이메일을 여기에도 닿습니다 */
+      contact: email,
       relatedOrderNo: related,
-      message: message
+      message: message,
+      emailNotify: notify ? 'Y' : 'N'
     };
 
     saveLocalInquiry(payload);
@@ -1428,6 +1493,7 @@
     els.inquiryForm.reset();
     setInquiryError('');
     lastInquiry = null;
+    syncInquiryEmailRequired();
     els.inquiryForm.hidden = false;
     els.inquiryDone.hidden = true;
   }
@@ -1571,6 +1637,9 @@
     $$('[data-inquiry-open]').forEach(function (btn) { btn.addEventListener('click', open); });
     $$('[data-inquiry-close]').forEach(function (btn) { btn.addEventListener('click', close); });
 
+    if (els.inqNotify) els.inqNotify.addEventListener('change', syncInquiryEmailRequired);
+    syncInquiryEmailRequired();
+
     dialog.addEventListener('click', function (e) {
       if (e.target === dialog) close();
     });
@@ -1650,7 +1719,9 @@
     els.errLookup = document.getElementById('err-lookup');
     els.inquiryForm = document.getElementById('inquiry-form');
     els.inqName = document.getElementById('inq-name');
-    els.inqContact = document.getElementById('inq-contact');
+    els.inqEmail = document.getElementById('inq-email');
+    els.inqEmailMark = document.getElementById('inq-email-mark');
+    els.inqNotify = document.getElementById('inq-notify');
     els.inqOrder = document.getElementById('inq-order');
     els.inqMessage = document.getElementById('inq-message');
     els.errInquiry = document.getElementById('err-inquiry');

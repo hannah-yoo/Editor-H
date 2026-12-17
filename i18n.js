@@ -273,6 +273,10 @@
       'inquiry.copyAddr': '주소 복사',
       'inquiry.formTitle': '사이트에서 문의 남기기',
       'inquiry.name': '이름',
+      'inquiry.email': '이메일',
+      'inquiry.emailPh': 'example@mail.com',
+      'inquiry.emailHint': '답변을 확인하고 알림을 받을 곳이에요. 비워 두면 조회에서만 답변을 볼 수 있어요.',
+      'inquiry.notify': '답변이 등록되면 이메일로 알림 받기',
       'inquiry.contact': '이메일 또는 연락처',
       'inquiry.contactPh': 'example@mail.com / 010-0000-0000',
       'inquiry.contactHint': '답변 확인에 쓰여요. 이메일을 적으면 이메일로도 답변드려요.',
@@ -285,12 +289,14 @@
       'inquiry.doneTitle': '문의를 접수했어요',
       'inquiry.keep': '문의번호를 캡처하거나 복사해 두시면 나중에 더 빠르게 조회할 수 있어요. (잊으셨더라도 이름과 연락처/이메일로 조회하실 수 있어요!)',
       'inquiry.doneOk': '문의를 접수했어요. 답변이 등록되면 <strong>내 주문·문의 조회</strong>에서 확인할 수 있어요.',
-      'inquiry.doneError': '자동 접수가 확인되지 않았어요. 문의번호를 보관하고 editor.h.books@gmail.com으로도 알려 주세요.',
+      'inquiry.doneError': '자동 접수가 확인되지 않았어요. 문의번호를 보관하고, 잠시 뒤 내 주문·문의 조회에서 확인해 주세요.',
       'inquiry.doneDemo': '미리보기 모드예요. 이 브라우저에만 저장되었고, Apps Script를 연결하면 시트(문의내역)로 접수돼요.',
       'inquiry.reset': '새 문의 남기기',
       'inquiry.close': '닫기',
       'inquiry.ariaClose': '문의 창 닫기',
       'inquiry.errName': '이름을 입력해 주세요.',
+      'inquiry.errEmail': '이메일 주소를 정확히 적어 주세요.',
+      'inquiry.errEmailRequired': '이메일 알림을 받으시려면 이메일 주소를 적어 주세요.',
       'inquiry.errContact': '답변받을 이메일이나 연락처를 적어 주세요.',
       'inquiry.errContactFormat': '연락처를 이메일 주소나 휴대폰 번호로 적어 주세요.',
       'inquiry.errMessage': '문의 내용을 적어 주세요.',
@@ -353,6 +359,18 @@
       /* 통화 선택 · 해외 결제 안내 */
       'a11y.currency': '통화 선택',
       'currency.note': '기준: KRW · 참고용 환산 금액 · 실제 해외 결제 시 최종 금액 안내',
+
+      /* 언어를 바꿀 때 통화·결제 수단을 함께 바꿀지 묻는 팝업 */
+      'payPrompt.aria': '통화·결제 수단 전환 안내',
+      'payPrompt.titleUsd': 'USD와 Venmo로 바꿀까요?',
+      'payPrompt.ledeUsd': '지금은 다른 통화로 금액을 보여 드리고 있어요. 표시 통화를 달러($)로, 결제 수단을 Venmo로 함께 바꿀까요?',
+      'payPrompt.switchUsd': 'USD · Venmo로 바꾸기',
+      'payPrompt.titleRmb': 'RMB와 支付宝으로 바꿀까요?',
+      'payPrompt.ledeRmb': '지금은 다른 통화로 금액을 보여 드리고 있어요. 표시 통화를 RMB(¥)로, 결제 수단을 支付宝으로 함께 바꿀까요?',
+      'payPrompt.switchRmb': 'RMB · 支付宝으로 바꾸기',
+      'payPrompt.keep': '그대로 두기',
+      'payPrompt.mute': '이 팝업 다시 보지 않기',
+      'payPrompt.close': '닫기',
       'pay.label': '해외 결제',
       'pay.venmoId': 'Venmo 아이디',
       'pay.venmoNote': 'Venmo로 보내실 때는 금액과 주문자명을 메모에 적어 주세요. 해외 배송은 받으실 주소도 이메일로 함께 알려 주세요.',
@@ -624,6 +642,10 @@
       'inquiry.copyAddr': 'Copy address',
       'inquiry.formTitle': 'Send a message from this site',
       'inquiry.name': 'Name',
+      'inquiry.email': 'Email',
+      'inquiry.emailPh': 'example@mail.com',
+      'inquiry.emailHint': 'Where you can check the answer and get a notification. Leave it empty to read the answer under Orders & inquiries only.',
+      'inquiry.notify': 'Notify me by email when a reply is posted',
       'inquiry.contact': 'Email or phone',
       'inquiry.contactPh': 'example@mail.com / 010-0000-0000',
       'inquiry.contactHint': 'Used to reach you. If you give an email, we answer by email too.',
@@ -636,12 +658,14 @@
       'inquiry.doneTitle': 'Your inquiry has been received',
       'inquiry.keep': 'Capture or copy your inquiry number — it makes checking the answer faster later. (If it slips your mind, you can still find it with your name and contact.)',
       'inquiry.doneOk': 'The inquiry is on file. When an answer is posted you can read it under <strong>Orders & inquiries</strong>.',
-      'inquiry.doneError': 'Automatic receipt was not confirmed. Keep the inquiry number and also let us know at editor.h.books@gmail.com.',
+      'inquiry.doneError': 'Automatic receipt was not confirmed. Keep the inquiry number and check Orders & inquiries in a moment.',
       'inquiry.doneDemo': 'Preview mode. It was saved only in this browser; once Apps Script is connected it is recorded in the sheet.',
       'inquiry.reset': 'Send another',
       'inquiry.close': 'Close',
       'inquiry.ariaClose': 'Close inquiry window',
       'inquiry.errName': 'Please enter your name.',
+      'inquiry.errEmail': 'Please enter a valid email address.',
+      'inquiry.errEmailRequired': 'Please enter your email address to get the notification.',
       'inquiry.errContact': 'Please give an email or phone number for the answer.',
       'inquiry.errContactFormat': 'Please enter an email address or a mobile number.',
       'inquiry.errMessage': 'Please write your message.',
@@ -703,6 +727,18 @@
       /* Currency · international payment */
       'a11y.currency': 'Currency',
       'currency.note': 'Base: KRW · Reference conversion only · Final amount confirmed at payment',
+
+      /* Ask whether to switch currency and payment method together */
+      'payPrompt.aria': 'Currency and payment switch',
+      'payPrompt.titleUsd': 'Switch to USD and pay with Venmo?',
+      'payPrompt.ledeUsd': 'Prices are shown in another currency right now. Switch the display to US dollars ($) and the payment method to Venmo?',
+      'payPrompt.switchUsd': 'Switch to USD · Venmo',
+      'payPrompt.titleRmb': 'Switch to RMB and pay with 支付宝?',
+      'payPrompt.ledeRmb': 'Prices are shown in another currency right now. Switch the display to RMB (¥) and the payment method to 支付宝 (Alipay)?',
+      'payPrompt.switchRmb': 'Switch to RMB · 支付宝',
+      'payPrompt.keep': 'Keep current',
+      'payPrompt.mute': "Don't show this again",
+      'payPrompt.close': 'Close',
       'pay.label': 'International payment',
       'pay.venmoId': 'Venmo ID',
       'pay.venmoNote': 'When you pay with Venmo, note the amount and your name. For international shipping, email us your address as well.',
@@ -974,6 +1010,10 @@
       'inquiry.copyAddr': '复制地址',
       'inquiry.formTitle': '在本站留言咨询',
       'inquiry.name': '姓名',
+      'inquiry.email': '邮箱',
+      'inquiry.emailPh': 'example@mail.com',
+      'inquiry.emailHint': '用于查看回复和接收通知。留空时只能在“我的订单·咨询查询”中查看回复。',
+      'inquiry.notify': '回复发布时通过电子邮件通知我',
       'inquiry.contact': '邮箱或电话',
       'inquiry.contactPh': 'example@mail.com / 010-0000-0000',
       'inquiry.contactHint': '用于联系和回复。填写邮箱时，我们也会通过邮件答复。',
@@ -986,12 +1026,14 @@
       'inquiry.doneTitle': '咨询已受理',
       'inquiry.keep': '截图或复制咨询号保存下来，之后查询答复会更快。（就算忘了，也可以用姓名和联系方式查询。）',
       'inquiry.doneOk': '咨询已受理。答复登记后可在<strong>我的订单·咨询查询</strong>中查看。',
-      'inquiry.doneError': '未能确认自动受理。请保存咨询号，并同时告知 editor.h.books@gmail.com。',
+      'inquiry.doneError': '未能确认自动受理。请保存咨询号，稍后在“我的订单·咨询查询”中查看。',
       'inquiry.doneDemo': '当前为预览模式。内容只保存在本浏览器；连接 Apps Script 后将记录到表格（咨询记录）中。',
       'inquiry.reset': '再写一条咨询',
       'inquiry.close': '关闭',
       'inquiry.ariaClose': '关闭咨询窗口',
       'inquiry.errName': '请输入姓名。',
+      'inquiry.errEmail': '请填写正确的邮箱地址。',
+      'inquiry.errEmailRequired': '如需邮件通知，请填写邮箱地址。',
       'inquiry.errContact': '请填写用于接收答复的邮箱或电话。',
       'inquiry.errContactFormat': '请填写邮箱地址或手机号码。',
       'inquiry.errMessage': '请填写咨询内容。',
@@ -1053,6 +1095,18 @@
       /* 货币选择 · 海外支付 */
       'a11y.currency': '选择货币',
       'currency.note': '基准：KRW · 仅供参考的换算金额 · 实际支付时以最终金额为准',
+
+      /* 切换语言时询问是否一并切换货币与支付方式 */
+      'payPrompt.aria': '货币与支付方式提示',
+      'payPrompt.titleUsd': '是否切换为 USD 并以 Venmo 支付？',
+      'payPrompt.ledeUsd': '目前价格以其他货币显示。是否将显示货币切换为美元（$），并将支付方式切换为 Venmo？',
+      'payPrompt.switchUsd': '切换为 USD · Venmo',
+      'payPrompt.titleRmb': '是否切换为 RMB 并以支付宝支付？',
+      'payPrompt.ledeRmb': '目前价格以其他货币显示。是否将显示货币切换为 RMB（¥），并将支付方式切换为支付宝？',
+      'payPrompt.switchRmb': '切换为 RMB · 支付宝',
+      'payPrompt.keep': '保持当前设置',
+      'payPrompt.mute': '不再提示',
+      'payPrompt.close': '关闭',
       'pay.label': '海外支付',
       'pay.venmoId': 'Venmo 账号',
       'pay.venmoNote': '使用 Venmo 付款时，请在备注中填写金额和下单人姓名。海外配送请一并邮件告知收货地址。',
@@ -1324,6 +1378,10 @@
       'inquiry.copyAddr': 'アドレスをコピー',
       'inquiry.formTitle': 'サイトからお問い合わせ',
       'inquiry.name': 'お名前',
+      'inquiry.email': 'メールアドレス',
+      'inquiry.emailPh': 'example@mail.com',
+      'inquiry.emailHint': '回答の確認とお知らせに使います。空欄の場合は照会画面でのみ回答を確認できます。',
+      'inquiry.notify': '返信が登録されたらメールで通知を受け取る',
       'inquiry.contact': 'メールアドレスまたは電話番号',
       'inquiry.contactPh': 'example@mail.com / 010-0000-0000',
       'inquiry.contactHint': 'ご連絡に使用します。メールアドレスをご記入いただくと、メールでも回答します。',
@@ -1336,12 +1394,14 @@
       'inquiry.doneTitle': 'お問い合わせを受け付けました',
       'inquiry.keep': 'お問い合わせ番号をスクリーンショットするかコピーしておくと、あとでより早く確認できます。（忘れてしまっても、お名前とご連絡先で確認できます。）',
       'inquiry.doneOk': 'お問い合わせを受け付けました。回答が登録されると<strong>注文・お問い合わせ照会</strong>で確認できます。',
-      'inquiry.doneError': '自動受付を確認できませんでした。お問い合わせ番号を保管し、editor.h.books@gmail.com へもお知らせください。',
+      'inquiry.doneError': '自動受付を確認できませんでした。お問い合わせ番号を保管し、しばらくしてから注文・お問い合わせ照会でご確認ください。',
       'inquiry.doneDemo': 'プレビューモードです。このブラウザにのみ保存され、Apps Script を接続するとシート（お問い合わせ履歴）に記録されます。',
       'inquiry.reset': '新しくお問い合わせする',
       'inquiry.close': '閉じる',
       'inquiry.ariaClose': 'お問い合わせ画面を閉じる',
       'inquiry.errName': 'お名前をご入力ください。',
+      'inquiry.errEmail': 'メールアドレスを正しくご記入ください。',
+      'inquiry.errEmailRequired': 'メール通知を受け取るにはメールアドレスをご記入ください。',
       'inquiry.errContact': '回答をお受け取りになるメールアドレスまたは電話番号をご記入ください。',
       'inquiry.errContactFormat': 'メールアドレスまたは携帯電話番号をご記入ください。',
       'inquiry.errMessage': 'お問い合わせ内容をご記入ください。',
@@ -1403,6 +1463,18 @@
       /* 通貨の選択 · 海外のお支払い */
       'a11y.currency': '通貨の選択',
       'currency.note': '基準：KRW · 参考換算額 · 実際のお支払い時の最終金額をご案内します',
+
+      /* 言語を切り替えたときに通貨・お支払い方法をそろえるか尋ねるポップアップ */
+      'payPrompt.aria': '通貨とお支払い方法のご案内',
+      'payPrompt.titleUsd': 'USD と Venmo に切り替えますか？',
+      'payPrompt.ledeUsd': '現在は別の通貨で金額を表示しています。表示通貨を米ドル（$）に、お支払い方法を Venmo に切り替えますか？',
+      'payPrompt.switchUsd': 'USD · Venmo に切り替える',
+      'payPrompt.titleRmb': 'RMB と 支付宝 に切り替えますか？',
+      'payPrompt.ledeRmb': '現在は別の通貨で金額を表示しています。表示通貨を RMB（¥）に、お支払い方法を 支付宝 に切り替えますか？',
+      'payPrompt.switchRmb': 'RMB · 支付宝 に切り替える',
+      'payPrompt.keep': 'そのままにする',
+      'payPrompt.mute': 'このポップアップを今後表示しない',
+      'payPrompt.close': '閉じる',
       'pay.label': '海外のお支払い',
       'pay.venmoId': 'Venmo ID',
       'pay.venmoNote': 'Venmoでお送りいただく際は、金額とご注文者名をメモにご記入ください。海外配送はお届け先の住所もメールでお知らせください。',
@@ -1430,20 +1502,22 @@
   var listeners = [];
   var numberFormats = {};
 
-  /* ---------- 통화 (KRW · USD · CNY) ----------
+  /* ---------- 통화 (KRW · USD · RMB) ----------
      화면에 보이는 금액은 모두 이 파일의 money() 를 거칩니다.
      환율은 config.js 의 CURRENCY_RATES — '1단위 외화 = 몇 원' 입니다. */
-  var CURRENCIES = ['KRW', 'USD', 'CNY'];
+  var CURRENCIES = ['KRW', 'USD', 'RMB'];
   var CURRENCY_KEY = 'editorh-currency-v1';
-  var RATE_FALLBACK = { KRW: 1, USD: 1400, CNY: 200 };
+  var RATE_FALLBACK = { KRW: 1, USD: 1400, RMB: 200 };
   var currency = 'KRW';
   var currencyListeners = [];
 
   function rates() {
     var conf = (window.STORE_CONFIG && window.STORE_CONFIG.CURRENCY_RATES) || {};
     var out = { KRW: 1 };
-    ['USD', 'CNY'].forEach(function (code) {
+    ['USD', 'RMB'].forEach(function (code) {
       var v = Number(conf[code]);
+      /* 예전 설정 이름(CNY)으로 적어 둔 config.js 도 그대로 읽힙니다. */
+      if (!(isFinite(v) && v > 0) && code === 'RMB') v = Number(conf.CNY);
       out[code] = (isFinite(v) && v > 0) ? v : RATE_FALLBACK[code];
     });
     return out;
@@ -1454,7 +1528,8 @@
     var v = String(value).trim().toUpperCase();
     if (v === 'KR' || v === 'WON' || v === 'KRW') return 'KRW';
     if (v === 'US' || v === 'DOLLAR' || v === 'USD') return 'USD';
-    if (v === 'CN' || v === 'RMB' || v === 'YUAN' || v === 'CNY') return 'CNY';
+    /* ?currency=cny 는 예전 주소 호환용 — 조용히 RMB 로 받습니다. */
+    if (v === 'CN' || v === 'RMB' || v === 'YUAN' || v === 'CNY') return 'RMB';
     return null;
   }
 
@@ -1537,7 +1612,7 @@
     });
   }
 
-  /* 금액 표시 — 통화가 KRW 면 기존 그대로, USD·CNY 면 참고 환산 금액을 보여 줍니다. */
+  /* 금액 표시 — 통화가 KRW 면 기존 그대로, USD·RMB 면 참고 환산 금액을 보여 줍니다. */
   function money(n) {
     var value = Number(n) || 0;
     if (currency === 'USD') {
@@ -1546,9 +1621,9 @@
       }
       return '$' + numberFormats.usd.format(value / (rates().USD || RATE_FALLBACK.USD));
     }
-    if (currency === 'CNY') {
-      if (!numberFormats.cny) numberFormats.cny = new Intl.NumberFormat('en-US');
-      return '¥' + numberFormats.cny.format(Math.round(value / (rates().CNY || RATE_FALLBACK.CNY)));
+    if (currency === 'RMB') {
+      if (!numberFormats.rmb) numberFormats.rmb = new Intl.NumberFormat('en-US');
+      return '¥' + numberFormats.rmb.format(Math.round(value / (rates().RMB || RATE_FALLBACK.RMB)));
     }
     var ko = current === 'ko';
     var key = ko ? 'ko' : 'intl';
@@ -1654,6 +1729,18 @@
     } catch (e) { /* 무시 */ }
   }
 
+  /* ?currency=cny 로 들어온 예전 주소를 ?currency=rmb 로 정리합니다. */
+  function canonicalizeCurrencyParam() {
+    try {
+      var url = new URL(window.location.href);
+      var raw = String(url.searchParams.get('currency') || '').toLowerCase();
+      if (raw && raw !== 'rmb' && normalizeCurrency(raw) === 'RMB') {
+        url.searchParams.set('currency', 'rmb');
+        window.history.replaceState(null, '', url.toString());
+      }
+    } catch (e) { /* 무시 */ }
+  }
+
   /* 사용자가 직접 고른 언어만 저장합니다. (자동 감지만으로는 저장하지 않음) */
   function setLang(lang, options) {
     var next = normalize(lang) || 'ko';
@@ -1699,6 +1786,122 @@
 
   function onCurrency(fn) {
     if (typeof fn === 'function') currencyListeners.push(fn);
+  }
+
+  /* ---------- 언어를 바꿀 때 통화·결제 수단 전환 안내 ----------
+     영어로 바꿨는데 통화가 USD 가 아니거나, 중국어로 바꿨는데 통화가 RMB 가
+     아닐 때 한 번 묻습니다. '다시 보지 않기' 를 체크하면 localStorage 에
+     저장하고 그 뒤로는 묻지 않습니다. */
+  var PAY_PROMPT_KEY = 'editorh-pay-prompt-off-v1';
+
+  function payPromptEl() { return document.querySelector('[data-pay-prompt]'); }
+
+  function payPromptMuted() {
+    try { return window.localStorage.getItem(PAY_PROMPT_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function mutePayPrompt() {
+    try { window.localStorage.setItem(PAY_PROMPT_KEY, '1'); } catch (e) { /* 무시 */ }
+  }
+
+  function unmutePayPrompt() {
+    try { window.localStorage.removeItem(PAY_PROMPT_KEY); } catch (e) { /* 무시 */ }
+  }
+
+  /* 그 언어에서 권하는 통화 — 이미 그 통화면 null (묻지 않음) */
+  function payPromptTarget(lang) {
+    if (lang === 'en') return currency === 'USD' ? null : 'USD';
+    if (lang === 'zh') return currency === 'RMB' ? null : 'RMB';
+    return null;
+  }
+
+  function showPayPrompt(target) {
+    var box = payPromptEl();
+    if (!box) return;
+    var usd = target === 'USD';
+
+    /* 새로 고른 언어의 문구로 채웁니다 (setLang → apply 다음에 불리므로 t() 는 그 언어) */
+    var title = box.querySelector('[data-pay-prompt-title]');
+    if (title) {
+      var tk = usd ? 'payPrompt.titleUsd' : 'payPrompt.titleRmb';
+      title.setAttribute('data-i18n', tk);
+      title.textContent = t(tk);
+    }
+    var lede = box.querySelector('[data-pay-prompt-lede]');
+    if (lede) {
+      var lk = usd ? 'payPrompt.ledeUsd' : 'payPrompt.ledeRmb';
+      lede.setAttribute('data-i18n', lk);
+      lede.textContent = t(lk);
+    }
+    var switchBtn = box.querySelector('[data-pay-prompt-switch]');
+    if (switchBtn) {
+      var sk = usd ? 'payPrompt.switchUsd' : 'payPrompt.switchRmb';
+      switchBtn.setAttribute('data-i18n', sk);
+      switchBtn.setAttribute('data-pay-prompt-target', target);
+      switchBtn.textContent = t(sk);
+    }
+    var mute = box.querySelector('[data-pay-prompt-mute]');
+    if (mute) mute.checked = false;
+
+    if (typeof box.showModal === 'function') {
+      if (!box.open) box.showModal();
+    } else {
+      box.setAttribute('open', '');
+    }
+    if (switchBtn) { try { switchBtn.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+  }
+
+  function hidePayPrompt() {
+    var box = payPromptEl();
+    if (!box) return;
+    if (typeof box.close === 'function') { if (box.open) box.close(); }
+    else box.removeAttribute('open');
+  }
+
+  /* 언어를 바꾼 직후 — 조건에 맞을 때만 묻습니다. */
+  function maybeAskCurrency(lang) {
+    if (payPromptMuted()) return;
+    var target = payPromptTarget(lang);
+    if (!target) return;
+    showPayPrompt(target);
+  }
+
+  function bindPayPrompt() {
+    var box = payPromptEl();
+    if (!box) return;
+
+    var mute = box.querySelector('[data-pay-prompt-mute]');
+    if (mute) {
+      mute.addEventListener('change', function () {
+        /* 체크하는 순간 저장하고, 다시 풀면 저장을 지웁니다. */
+        if (mute.checked) mutePayPrompt();
+        else unmutePayPrompt();
+      });
+    }
+
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+
+      /* 통화·결제 수단 바꾸기 */
+      var switchBtn = e.target.closest('[data-pay-prompt-switch]');
+      if (switchBtn) {
+        e.preventDefault();
+        var target = normalizeCurrency(switchBtn.getAttribute('data-pay-prompt-target'));
+        hidePayPrompt();
+        if (target) setCurrency(target);
+        return;
+      }
+
+      /* 그대로 두기 · 닫기 버튼 */
+      if (e.target.closest('[data-pay-prompt-keep]') || e.target.closest('[data-pay-prompt-close]')) {
+        e.preventDefault();
+        hidePayPrompt();
+        return;
+      }
+
+      /* 바깥(배경)을 누르면 닫힙니다 */
+      if (e.target === box) hidePayPrompt();
+    });
   }
 
   /* ---------- 자동 언어 전환 안내 팝업 ----------
@@ -1753,7 +1956,7 @@
         return;
       }
 
-      /* 헤더의 KRW / USD / CNY 버튼 */
+      /* 헤더의 KRW / USD / RMB 버튼 */
       var curBtn = e.target.closest('button[data-currency]');
       if (curBtn) {
         e.preventDefault();
@@ -1770,6 +1973,8 @@
       hideLangNotice();
       if (!lang || lang === current) return;
       setLang(lang);
+      /* EN(통화가 USD 가 아닐 때) · 中文(통화가 RMB 가 아닐 때) 이면 묻습니다 */
+      maybeAskCurrency(lang);
     });
   }
 
@@ -1799,8 +2004,10 @@
 
   function boot() {
     canonicalizeLangParam();
+    canonicalizeCurrencyParam();
     apply();
     bindToggle();
+    bindPayPrompt();
     if (autoDetected) showLangNotice();
   }
 

@@ -270,7 +270,7 @@ h1, h2, h3, h4 {
   gap: clamp(4px, 1vw, 12px);
   flex: 0 0 auto;
 }
-/* KRW · USD · CNY — 표시 통화 선택 (실제 결제는 KRW 기준) */
+/* KRW · USD · RMB — 표시 통화 선택 (실제 결제는 KRW 기준) */
 .currency-switch {
   display: inline-flex;
   align-items: center;
@@ -386,6 +386,109 @@ h1, h2, h3, h4 {
     max-width: none;
   }
 }
+
+/* ---------- 언어를 바꿀 때 통화·결제 수단 전환 안내 팝업 ----------
+   EN(USD 가 아닐 때) · 中文(RMB 가 아닐 때) 으로 바꿀 때 한 번 띄웁니다.
+   <dialog> 라서 포커스가 팝업 안에 머물고, Esc 로 닫힙니다. */
+.pay-prompt {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  width: min(400px, calc(100vw - 28px));
+  max-width: 100%;
+  background: transparent;
+  color: var(--ink);
+}
+.pay-prompt:not([open]) { display: none; }
+.pay-prompt::backdrop { background: rgba(20, 19, 15, 0.55); }
+.pay-prompt-inner {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: clamp(20px, 5vw, 26px);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  box-shadow: 0 18px 50px rgba(32, 30, 27, 0.22);
+}
+.pay-prompt-inner .eyebrow { margin: 0; padding-right: 36px; }
+.pay-prompt-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 2px;
+}
+.pay-prompt-close:hover { background: var(--paper-2); color: var(--ink); }
+.pay-prompt h2 {
+  margin: 0;
+  padding-right: 30px;
+  font-size: clamp(18px, 4.6vw, 21px);
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+.pay-prompt-lede {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.pay-prompt-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.pay-prompt-btn {
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.pay-prompt-switch { background: var(--ink); color: var(--paper); }
+.pay-prompt-switch:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
+.pay-prompt-keep { border-color: var(--line-strong); color: var(--ink-soft); }
+.pay-prompt-keep:hover { background: var(--paper-2); border-color: var(--ink-soft); color: var(--ink); }
+.pay-prompt-mute {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 4px 0 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.pay-prompt-mute input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+html[lang="zh-Hans"] .pay-prompt h2 { letter-spacing: 0; }
 
 /* ---------- 히어로 ---------- */
 
@@ -957,7 +1060,7 @@ h1, h2, h3, h4 {
 }
 /* 금액 — 통화가 바뀌어도 한 줄에 붙어 있게 */
 .money { white-space: nowrap; }
-/* 기준 통화(KRW) 안내 — USD·CNY 를 고를 때만 보입니다 */
+/* 기준 통화(KRW) 안내 — USD·RMB 를 고를 때만 보입니다 */
 .currency-note {
   margin-top: 8px;
   font-size: 11.5px;

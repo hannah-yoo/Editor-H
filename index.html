@@ -32,13 +32,13 @@
       <button type="button" class="nav-btn" data-inquiry-open data-i18n="nav.inquiry">문의</button>
     </nav>
     <div class="header-tools">
-      <!-- 표시 통화 — 실제 결제는 원화(KRW) 기준, USD·CNY 는 참고 환산 -->
+      <!-- 표시 통화 — 실제 결제는 원화(KRW) 기준, USD·RMB 는 참고 환산 -->
       <div class="currency-switch" role="group" aria-label="통화 선택" data-i18n-aria="a11y.currency">
         <button type="button" class="cur-btn is-active" data-currency="KRW" aria-pressed="true"><span class="cur-sym" aria-hidden="true">₩</span>KRW</button>
         <span class="cur-sep" aria-hidden="true">·</span>
         <button type="button" class="cur-btn" data-currency="USD" aria-pressed="false"><span class="cur-sym" aria-hidden="true">$</span>USD</button>
         <span class="cur-sep" aria-hidden="true">·</span>
-        <button type="button" class="cur-btn" data-currency="CNY" aria-pressed="false"><span class="cur-sym" aria-hidden="true">¥</span>CNY</button>
+        <button type="button" class="cur-btn" data-currency="RMB" aria-pressed="false"><span class="cur-sym" aria-hidden="true">¥</span>RMB</button>
       </div>
       <div class="lang-switch" role="group" aria-label="언어 선택" data-i18n-aria="a11y.lang">
         <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KR</button>
@@ -94,7 +94,7 @@
             <span class="hero-pay-id" id="hero-venmo" data-pay-venmo>hannah.yoo.hy@gmail.com</span>
             <button type="button" class="copy-btn copy-btn-line" data-copy-target="hero-venmo" data-i18n="ui.copy">복사</button>
           </dd>
-          <dd class="hero-pay-line" data-pay-show="CNY" hidden>
+          <dd class="hero-pay-line" data-pay-show="RMB" hidden>
             <span class="pay-method-chip">
               <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/><text class="mark-glyph" x="14" y="19">支</text></svg>
               <span class="zh" lang="zh-Hans">支付宝</span>
@@ -164,7 +164,7 @@
               </p>
               <p class="bank-hint" data-i18n="bank.venmoHint">보내실 때 주문자명을 메모에 적어 주세요.</p>
             </div>
-            <div class="bank-variant" data-pay-show="CNY" hidden>
+            <div class="bank-variant" data-pay-show="RMB" hidden>
               <p class="bank-name" data-pay-alipay-name>Hannah Yoo</p>
               <figure class="pay-qr pay-qr-panel">
                 <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
@@ -363,8 +363,8 @@
                 <button type="button" class="copy-btn copy-btn-line" data-copy-target="pay-venmo-id" data-i18n="ui.copy">복사</button>
               </div>
 
-              <!-- CNY — 支付宝 QR -->
-              <div class="pay-alipay" data-pay-show="CNY" hidden>
+              <!-- RMB — 支付宝 QR -->
+              <div class="pay-alipay" data-pay-show="RMB" hidden>
                 <div class="pay-bank pay-bank-method">
                   <span class="pay-method-chip pay-method-chip-light">
                     <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/><text class="mark-glyph" x="14" y="19">支</text></svg>
@@ -385,7 +385,7 @@
               <p class="currency-note currency-note-pay" data-currency-note data-i18n="currency.note" hidden>기준: KRW · 참고용 환산 금액 · 실제 해외 결제 시 최종 금액 안내</p>
               <p class="pay-note" data-pay-show="KRW" data-i18n-html="form.payNote"><strong>위 계좌로 먼저 입금</strong>한 뒤 주문서를 보내 주세요.</p>
               <p class="pay-note" data-pay-show="USD" data-i18n-html="form.payNoteVenmo" hidden><strong>위 Venmo 계정으로 먼저 보내</strong> 주신 뒤 주문서를 보내 주세요.</p>
-              <p class="pay-note" data-pay-show="CNY" data-i18n-html="form.payNoteAlipay" hidden><strong>위 支付宝 QR로 먼저 보내</strong> 주신 뒤 주문서를 보내 주세요.</p>
+              <p class="pay-note" data-pay-show="RMB" data-i18n-html="form.payNoteAlipay" hidden><strong>위 支付宝 QR로 먼저 보내</strong> 주신 뒤 주문서를 보내 주세요.</p>
             </div>
 
             <div class="field-grid">
@@ -487,12 +487,12 @@
             <li data-i18n-html="guide.step1">주문서를 보내면 <strong>주문번호</strong>가 발급돼요.</li>
             <li data-pay-show="KRW"><span data-i18n-html="guide.step2"><strong>우리은행 1002-758-265291</strong> (예금주 유해나)로 총 결제금액을 입금해요.</span></li>
             <li data-pay-show="USD" hidden><span data-i18n-html="guide.step2Venmo">Venmo <strong>hannah.yoo.hy@gmail.com</strong>로 총 결제금액을 보내요.</span></li>
-            <li data-pay-show="CNY" hidden><span data-i18n-html="guide.step2Alipay"><strong>支付宝</strong> QR을 스캔해 총 결제금액을 보내요.</span></li>
+            <li data-pay-show="RMB" hidden><span data-i18n-html="guide.step2Alipay"><strong>支付宝</strong> QR을 스캔해 총 결제금액을 보내요.</span></li>
             <li><span data-pay-key="guide.step3" data-pay-key-intl="guide.step3Pay" data-i18n-html="guide.step3">입금이 확인되면 주문 순서대로 포장해 발송해요.</span></li>
           </ol>
           <p class="guide-hint" data-pay-show="KRW" data-i18n="guide.payHint">입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.</p>
           <p class="guide-hint" data-pay-show="USD" data-i18n="bank.venmoHint" hidden>보내실 때 주문자명을 메모에 적어 주세요.</p>
-          <p class="guide-hint" data-pay-show="CNY" data-i18n="bank.alipayHint" hidden>支付宝 앱에서 QR을 스캔해 보내 주세요.</p>
+          <p class="guide-hint" data-pay-show="RMB" data-i18n="bank.alipayHint" hidden>支付宝 앱에서 QR을 스캔해 보내 주세요.</p>
 
           <!-- 해외 결제 — Venmo · 支付宝 (누르면 상세가 열립니다) -->
           <div class="pay-methods" data-pay-methods>
@@ -609,7 +609,7 @@
         <p class="confirm-bank-line"><span class="confirm-method-name">Venmo</span> <span class="confirm-pay-id" id="confirm-venmo" data-pay-venmo>hannah.yoo.hy@gmail.com</span> <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-venmo" data-i18n="ui.copy">복사</button></p>
         <p class="confirm-sub" data-pay-sent-line>보낸 사람 — · 보낸 날 —</p>
       </div>
-      <div class="confirm-block confirm-bank" data-pay-show="CNY" hidden>
+      <div class="confirm-block confirm-bank" data-pay-show="RMB" hidden>
         <p class="confirm-label" data-i18n="confirm.payMethod">결제 수단</p>
         <div class="confirm-pay-grid">
           <div class="confirm-pay-info">
@@ -650,19 +650,30 @@
 <script src="data/items.js"></script>
 <script src="app.js"></script>
 
+<!-- 언어를 EN · 中文으로 바꿀 때 통화·결제 수단을 함께 바꿀지 묻는 팝업 (i18n.js) -->
+<dialog class="pay-prompt" data-pay-prompt aria-labelledby="pay-prompt-title" aria-describedby="pay-prompt-lede">
+  <div class="pay-prompt-inner">
+    <button type="button" class="pay-prompt-close" data-pay-prompt-close aria-label="닫기" data-i18n-aria="payPrompt.close">×</button>
+    <p class="eyebrow">CURRENCY · PAYMENT</p>
+    <h2 id="pay-prompt-title" data-pay-prompt-title data-i18n="payPrompt.titleUsd">USD와 Venmo로 바꿀까요?</h2>
+    <p class="pay-prompt-lede" id="pay-prompt-lede" data-pay-prompt-lede data-i18n="payPrompt.ledeUsd">지금은 다른 통화로 금액을 보여 드리고 있어요. 표시 통화를 달러($)로, 결제 수단을 Venmo로 함께 바꿀까요?</p>
+    <div class="pay-prompt-actions">
+      <button type="button" class="pay-prompt-btn pay-prompt-switch" data-pay-prompt-switch data-pay-prompt-target="USD" data-i18n="payPrompt.switchUsd">USD · Venmo로 바꾸기</button>
+      <button type="button" class="pay-prompt-btn pay-prompt-keep" data-pay-prompt-keep data-i18n="payPrompt.keep">그대로 두기</button>
+    </div>
+    <label class="pay-prompt-mute">
+      <input type="checkbox" data-pay-prompt-mute>
+      <span data-i18n="payPrompt.mute">이 팝업 다시 보지 않기</span>
+    </label>
+  </div>
+</dialog>
+
 <dialog id="inquiry" class="inquiry" aria-labelledby="inquiry-title">
   <div class="inquiry-inner">
     <button type="button" class="inquiry-close" data-inquiry-close aria-label="문의 창 닫기" data-i18n-aria="inquiry.ariaClose">×</button>
     <p class="eyebrow">CONTACT</p>
     <h2 id="inquiry-title" data-i18n="inquiry.title">문의하기</h2>
     <p class="inquiry-lede" data-i18n-html="inquiry.lede">주문·입금·배송에 대한 문의는 아래 <strong>문의 폼</strong>으로 남겨 주세요. 답변은 <strong>내 주문·문의 조회</strong>에서 확인할 수 있어요.</p>
-    <ul class="inquiry-list">
-      <li>
-        <span class="inquiry-k" data-i18n="inquiry.emailLabel">이메일</span>
-        <a class="inquiry-v" href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>
-        <button type="button" class="copy-btn copy-btn-line" data-copy-text="editor.h.books@gmail.com" data-i18n="inquiry.copyAddr">주소 복사</button>
-      </li>
-    </ul>
 
     <form id="inquiry-form" class="inquiry-form" novalidate>
       <p class="inquiry-form-title" data-i18n="inquiry.formTitle">사이트에서 문의 남기기</p>
@@ -671,9 +682,9 @@
         <input id="inq-name" name="inq-name" type="text" autocomplete="name" placeholder="이름" data-i18n-ph="form.namePh">
       </div>
       <div class="field">
-        <label for="inq-contact"><span data-i18n="inquiry.contact">이메일 또는 연락처</span> <span class="req" data-i18n="form.required">필수</span></label>
-        <input id="inq-contact" name="inq-contact" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example@mail.com / 010-0000-0000" data-i18n-ph="inquiry.contactPh">
-        <p class="field-hint" data-i18n="inquiry.contactHint">답변 확인에 쓰여요. 이메일을 적으면 이메일로도 답변드려요.</p>
+        <label for="inq-email"><span data-i18n="inquiry.email">이메일</span> <span class="opt" id="inq-email-mark" data-i18n="form.optional">선택</span></label>
+        <input id="inq-email" name="inq-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="example@mail.com" data-i18n-ph="inquiry.emailPh">
+        <p class="field-hint" data-i18n="inquiry.emailHint">답변을 확인하고 알림을 받을 곳이에요. 비워 두면 조회에서만 답변을 볼 수 있어요.</p>
       </div>
       <div class="field">
         <label for="inq-order"><span data-i18n="inquiry.orderNo">관련 주문번호</span> <span class="opt" data-i18n="form.optional">선택</span></label>
@@ -683,6 +694,10 @@
         <label for="inq-message"><span data-i18n="inquiry.message">문의 내용</span> <span class="req" data-i18n="form.required">필수</span></label>
         <textarea id="inq-message" name="inq-message" rows="4" placeholder="궁금한 점을 적어 주세요." data-i18n-ph="inquiry.messagePh"></textarea>
       </div>
+      <label class="check check-notify">
+        <input type="checkbox" id="inq-notify" name="inq-notify">
+        <span data-i18n="inquiry.notify">답변이 등록되면 이메일로 알림 받기</span>
+      </label>
       <p class="error" id="err-inquiry" hidden role="alert"></p>
       <button type="submit" class="btn btn-ink inquiry-ok" id="inquiry-submit" data-i18n="inquiry.submit">문의 보내기</button>
       <p class="inquiry-form-note" data-i18n-html="inquiry.note">문의번호가 발급되고, 답변이 등록되면 <strong>내 주문·문의 조회</strong>에서 확인할 수 있어요.</p>

@@ -60,7 +60,10 @@ assets/items/새-아이디/
 - 이미지가 없으면 `images: []` 로 두고 `cover: { ... }` 글자 표지를 쓰면 됩니다. (`cover.big: true` 면 제목을 크게)
 - 이미지가 2장 이상이면 카드에서 2초마다 자동으로 넘어갑니다.
 - 여러 권 할인에 넣으려면 `bundle: true`, 발간 전이라 주문을 막으려면 `comingSoon: true` 를 넣습니다.
-  (지금 **장, 장, 장.** 제4권호가 `comingSoon: true` — 카드에 `홈마로 살아남기` 표지와 `2027 Coming Soon` 이 보이고 수량 버튼이 없습니다.)
+  (지금 **장, 장, 장.** 제4권호가 `comingSoon: true` — 카ード에 `홈마로 살아남기` 표지와 `2027 Coming Soon` 이 보이고 수량 버튼이 없습니다.)
+- 카드에 일정 배지를 달려면 `schedule: 'preorder'`(1월 1일 예판 오픈) 또는 `schedule: 'preview'`
+  (1월 1일 미리보기 오픈 · 1월 17일 예약판매)를 넣습니다. 문구는 `i18n.js` 의
+  `card.preorderOpen` · `card.previewOrder` 에서 네 개 언어로 고칩니다.
 - 잠시 감추고 싶은 상품은 항목에 `visible: false` 를 넣으면 사이트에서 보이지 않습니다.
   (지금 《내가 믿지 못한 푸른 것들》이 이 상태입니다. 다시 판매하려면 `visible: false` 를 지우면 됩니다.)
 - 저장하고 `git push` 하면 1~2분 뒤 사이트에 나옵니다.

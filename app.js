@@ -71,6 +71,7 @@
       id: item.id,
       bundle: item.bundle === true,
       comingSoon: item.comingSoon === true,
+      schedule: item.schedule || '',
       price: Number(item.price) || 0,
       originalPrice: Number(item.originalPrice) || Number(item.price) || 0,
       slides: images,
@@ -125,6 +126,17 @@
   function productLabel(p) {
     var title = productTitle(p);
     return title ? productSeries(p) + ' ' + title : productSeries(p);
+  }
+
+  /* 카드 일정 표시 — 예판·미리보기 오픈 안내 */
+  function scheduleTag(p) {
+    if (p.schedule === 'preorder') {
+      return '<p class="card-schedule card-schedule-open">' + esc(t('card.preorderOpen')) + '</p>';
+    }
+    if (p.schedule === 'preview') {
+      return '<p class="card-schedule card-schedule-next">' + esc(t('card.previewOrder')) + '</p>';
+    }
+    return '';
   }
 
   function scrollToEl(node) {
@@ -204,6 +216,7 @@
             (productTitle(p) ? '<p class="card-series">' + esc(productSeries(p)) + '</p>' : '') +
             '<h3 class="card-title">' + esc(productTitle(p) || productSeries(p)) + '</h3>' +
             '<p class="card-desc">' + esc(productDesc(p)) + '</p>' +
+            scheduleTag(p) +
             '<div class="card-price">' +
               '<span class="price-now">' + won(p.price) + '</span>' +
               '<span class="price-was">' + won(p.originalPrice) + '</span>' +

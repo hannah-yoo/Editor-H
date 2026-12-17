@@ -37,12 +37,12 @@
 
       'hero.eyebrow': 'INDEPENDENT MAGAZINE · 연말 세일',
       'hero.title': '장, 장, 장.',
-      'hero.tagline': '장롱 속 라이프스타일을,<br>마당으로.',
+      'hero.tagline': '장롱 속 라이프스타일을, 마당으로.',
       'hero.lede': '유별난 행동에도 저마다의 이야기가 있는 법. 장롱 장(欌), 마당 장(場), 문서 장(狀)을 쓰는 독립 매거진 <strong class="title-heavy">장, 장, 장.</strong> 매 권호마다 장롱처럼 깊숙한 곳에 숨어있는 독특한 라이프스타일을 발굴해 모두가 보는 마당으로 끌어낸 뒤 문서화한다.',
       'hero.cta1': '매거진 보기',
       'hero.cta2': '배송·입금 안내',
       'hero.priceLabel': '세일 가격',
-      'hero.price': '<strong class="title-heavy">장, 장, 장.</strong> 제1~3권호 · 권당 6,000원 (정가 8,000원)',
+      'hero.price': '<strong class="title-heavy">장, 장, 장.</strong> 제1–3권호 · 권당 6,000원 (정가 8,000원)',
       'hero.bankLabel': '입금 계좌',
       'hero.bank': '우리은행 1002-758-265291 (예금주 유해나)',
 
@@ -292,6 +292,9 @@
       'card.group': '{name} 미리보기',
       'card.alt': '{name} 미리보기 {i}',
       'card.coverNote': '표지 준비 중',
+      /* 날짜가 줄바꿈으로 갈라지지 않게 날짜 안쪽은 줄바꿈 없는 공백(NBSP)을 씁니다 */
+      'card.preorderOpen': '1월 1일 예판 오픈',
+      'card.previewOrder': '1월 1일 미리보기 오픈 · 1월 17일 예약판매',
 
       'intl.eyebrow': 'INTERNATIONAL SHIPPING',
       'intl.title': '해외우편 (문의 후 진행)',
@@ -336,7 +339,7 @@
 
       'hero.eyebrow': 'INDEPENDENT MAGAZINE · YEAR-END SALE',
       'hero.title': 'Wardrobes, Yards, Records',
-      'hero.tagline': 'Lifestyles kept in the wardrobe,<br>brought out into the yard.',
+      'hero.tagline': 'Lifestyles kept in the wardrobe, brought out into the yard.',
       'hero.lede': 'Every peculiar habit has a story of its own. Named after its three meanings—wardrobe (欌), yard (場), and record (狀)—the independent magazine <strong class="title-heavy">Wardrobes, Yards, Records</strong> uncovers lifestyles tucked deep inside like a wardrobe, brings them out into a shared yard, and documents them.',
       'hero.cta1': 'Browse the issues',
       'hero.cta2': 'Shipping & payment',
@@ -591,6 +594,8 @@
       'card.group': '{name} preview',
       'card.alt': '{name} preview {i}',
       'card.coverNote': 'Cover coming soon',
+      'card.preorderOpen': 'Pre-order Jan 1',
+      'card.previewOrder': 'Preview Jan 1 · Pre-order Jan 17',
 
       'intl.eyebrow': 'INTERNATIONAL SHIPPING',
       'intl.title': 'International Shipping (Email Inquiry)',
@@ -635,12 +640,12 @@
 
       'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末特惠',
       'hero.title': '衣橱、庭院、文书',
-      'hero.tagline': '把衣橱里的生活方式，<br>带到庭院中来。',
+      'hero.tagline': '把衣橱里的生活方式，带到庭院中来。',
       'hero.lede': '每一种与众不同的习惯都有自己的故事。以衣橱（欌）、庭院（場）、文书（狀）三种含义命名的独立杂志 <strong class="title-heavy">衣橱、庭院、文书</strong>，每一期都从衣橱般幽深的角落挖掘独特的生活方式，把它们带到众人共享的庭院，并记录成册。',
       'hero.cta1': '查看杂志',
       'hero.cta2': '配送·付款指南',
       'hero.priceLabel': '特惠价',
-      'hero.price': '<strong class="title-heavy">衣橱、庭院、文书</strong> 第1~3期 · 每本 ₩6,000（原价 ₩8,000）',
+      'hero.price': '<strong class="title-heavy">衣橱、庭院、文书</strong> 第1–3期 · 每本 ₩6,000（原价 ₩8,000）',
       'hero.bankLabel': '汇款账户',
       'hero.bank': '友利银行 1002-758-265291（户名 유해나）',
 
@@ -890,6 +895,8 @@
       'card.group': '{name} 预览',
       'card.alt': '{name} 预览 {i}',
       'card.coverNote': '封面准备中',
+      'card.preorderOpen': '1月1日开启预售',
+      'card.previewOrder': '1月1日开放预览 · 1月17日开启预售',
 
       'intl.eyebrow': 'INTERNATIONAL SHIPPING',
       'intl.title': '海外邮寄（需先咨询）',
@@ -934,12 +941,12 @@
 
       'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末セール',
       'hero.title': '箪笥、庭、文書',
-      'hero.tagline': '箪笥の中のライフスタイルを、<br>庭へ。',
+      'hero.tagline': '箪笥の中のライフスタイルを、庭へ。',
       'hero.lede': '変わった癖にも、それぞれの物語がある。箪笥（欌）、庭（場）、文書（狀）の三つの意味を名に持つ独立系マガジン <strong class="title-heavy">箪笥、庭、文書</strong>。号ごとに、箪笥のように奥深くに隠れた独特なライフスタイルを掘り起こし、みんなの庭へ引き出して記録します。',
       'hero.cta1': 'マガジンを見る',
       'hero.cta2': '配送・お支払いのご案内',
       'hero.priceLabel': 'セール価格',
-      'hero.price': '<strong class="title-heavy">箪笥、庭、文書</strong> 第1～3号 · 1冊 ₩6,000（定価 ₩8,000）',
+      'hero.price': '<strong class="title-heavy">箪笥、庭、文書</strong> 第1–3号 · 1冊 ₩6,000（定価 ₩8,000）',
       'hero.bankLabel': '振込先',
       'hero.bank': 'ウリ銀行 1002-758-265291（口座名義 유해나）',
 
@@ -1189,6 +1196,8 @@
       'card.group': '{name}のプレビュー',
       'card.alt': '{name} プレビュー {i}',
       'card.coverNote': '表紙準備中',
+      'card.preorderOpen': '1月1日予約開始',
+      'card.previewOrder': '1月1日プレビュー公開 · 1月17日予約開始',
 
       'intl.eyebrow': 'INTERNATIONAL SHIPPING',
       'intl.title': '海外郵便（お問い合わせ後に手続き）',

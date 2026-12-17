@@ -201,7 +201,7 @@ function appendInquiry_(data) {
  * 사이트는 이제 POST(type: 'lookup') 로 물어봅니다 — 이름·연락처가 주소창에 남지 않게.
  * 위 GET 주소는 예전 링크와 직접 확인용으로 그대로 둡니다.
  * 조회 응답에는 주소·연락처를 넣지 않습니다. */
-var API_VERSION = 2;
+var API_VERSION = 3;
 
 function doGet(e) {
   try {
@@ -268,6 +268,7 @@ function lookup_(p) {
 
 /* ===== 관리자: 발송 라벨용 주문 목록 =====
  * POST { type: 'admin', key: ADMIN_KEY, only: 'unshipped' | 'all' }
+ * POST { type: 'admin', key: ADMIN_KEY, orderNo: 'EH-20261218-0001' }  ← 한 건만
  * ADMIN_KEY 는 Apps Script 편집 → 프로젝트 설정 → 스크립트 속성에 넣습니다.
  * 키가 맞지 않으면 아무 것도 돌려주지 않습니다. */
 function adminOrders_(data) {
@@ -282,12 +283,25 @@ function adminOrders_(data) {
     return json_({ ok: false, error: 'unauthorized' });
   }
 
-  var only = String((data && data.only) || 'unshipped');
   var sheet = getSheet_(ORDER_SHEET, true);
   if (!sheet || sheet.getLastRow() < 2) {
     return json_({ ok: true, api: API_VERSION, count: 0, orders: [] });
   }
 
+  /* 주문번호를 하나 지정하면 그 주문만 — 입금·발송 상태와 상관없이 돌려줍니다.
+     라벨 페이지에서 주문번호를 직접 넣어 한 건을 만들 때 씁니다. */
+  var wanted = normOrderNo_(data && data.orderNo);
+  if (wanted) {
+    var found = [];
+    var numbers = sheet.getRange(2, O.orderNo + 1, sheet.getLastRow() - 1, 1).getValues();
+    for (var n = 0; n < numbers.length && found.length < 5; n++) {
+      if (normOrderNo_(numbers[n][0]) !== wanted) continue;
+      found.push(adminOrderJson_(sheet.getRange(n + 2, 1, 1, ORDER_HEADERS.length).getValues()[0]));
+    }
+    return json_({ ok: true, api: API_VERSION, count: found.length, orders: found });
+  }
+
+  var only = String((data && data.only) || 'unshipped');
   var firstRow = Math.max(2, sheet.getLastRow() - 499);
   var values = sheet.getRange(firstRow, 1, sheet.getLastRow() - firstRow + 1, ORDER_HEADERS.length).getValues();
   var out = [];
@@ -303,27 +317,37 @@ function adminOrders_(data) {
       if (shipStatus.indexOf('발송완료') !== -1) continue;
     }
 
-    out.push({
-      orderNo: String(r[O.orderNo] || ''),
-      orderedAt: String(r[O.orderedAt] || ''),
-      depositDate: formatDateCell_(r[O.depositDate]),
-      name: String(r[O.name] || ''),
-      phone: String(r[O.phone] || ''),
-      email: String(r[O.email] || ''),
-      itemsText: String(r[O.items] || ''),
-      totalQty: Number(r[O.qty] || 0),
-      total: Number(r[O.total] || 0),
-      shippingMethod: String(r[O.shippingMethod] || ''),
-      dropoff: String(r[O.dropoff] || ''),
-      memo: String(r[O.memo] || ''),
-      depositStatus: deposit,
-      shippingStatus: shipStatus,
-      tracking: String(r[O.tracking] || '')
-    });
+    out.push(adminOrderJson_(r));
   }
 
   out.sort(function (a, b) { return String(a.orderedAt).localeCompare(String(b.orderedAt)); });
   return json_({ ok: true, api: API_VERSION, count: out.length, orders: out });
+}
+
+/* 관리자 응답 한 줄 — 라벨을 그리는 데 필요한 값만 담습니다 */
+function adminOrderJson_(r) {
+  return {
+    orderNo: String(r[O.orderNo] || ''),
+    orderedAt: String(r[O.orderedAt] || ''),
+    depositDate: formatDateCell_(r[O.depositDate]),
+    name: String(r[O.name] || ''),
+    phone: String(r[O.phone] || ''),
+    email: String(r[O.email] || ''),
+    itemsText: String(r[O.items] || ''),
+    totalQty: Number(r[O.qty] || 0),
+    total: Number(r[O.total] || 0),
+    shippingMethod: String(r[O.shippingMethod] || ''),
+    dropoff: String(r[O.dropoff] || ''),
+    memo: String(r[O.memo] || ''),
+    depositStatus: String(r[O.depositStatus] || ''),
+    shippingStatus: String(r[O.shippingStatus] || ''),
+    tracking: String(r[O.tracking] || '')
+  };
+}
+
+/* 주문번호 비교 — 공백·대소문자 차이를 없앱니다 */
+function normOrderNo_(value) {
+  return String(value === undefined || value === null ? '' : value).replace(/\s+/g, '').toLowerCase();
 }
 
 function findOrders_(name, code, email, phone, date) {

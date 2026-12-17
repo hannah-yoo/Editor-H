@@ -28,10 +28,18 @@
   var COLS = 2;
   var PER_SHEET = ROWS * COLS;
 
+  /* 인쇄 잉크 — 연한 커피색 라벨지에서도 대비가 서도록 짙게 씁니다.
+     라벨 바탕은 칠하지 않아(투명) 종이색이 그대로 비칩니다. */
+  var INK = '#111111';        /* 이름·주소 같은 본문 */
+  var INK_SOFT = '#2D2924';   /* 작은 안내 글자 */
+  var ZIP_INK = '#181816';    /* 우편번호 상자 테두리·글자 */
+  var RULE = '#6E675C';       /* 칸을 나누는 선 */
+  var CUT = '#8C8477';        /* 재단선 */
+
   var state = {
     orders: [],
     sender: { name: '', phone: '', postcode: '', address: '', detail: '' },
-    prefs: { showPhone: true, showTag: true, guide: true, offsetX: 0, offsetY: 0 },
+    prefs: { showPhone: true, showTag: true, guide: true, coffee: false, offsetX: 0, offsetY: 0 },
     hasDepositCol: false,
     hasStatusCol: false,
     lockTimer: null
@@ -278,7 +286,7 @@
     try {
       var prefs = JSON.parse(store(PREFS_KEY) || '{}');
       if (prefs && typeof prefs === 'object') {
-        ['showPhone', 'showTag', 'guide'].forEach(function (key) {
+        ['showPhone', 'showTag', 'guide', 'coffee'].forEach(function (key) {
           if (typeof prefs[key] === 'boolean') state.prefs[key] = prefs[key];
         });
         ['offsetX', 'offsetY'].forEach(function (key) {
@@ -299,6 +307,8 @@
     setCheck('#opt-phone', state.prefs.showPhone);
     setCheck('#opt-tag', state.prefs.showTag);
     setCheck('#opt-guide', state.prefs.guide);
+    setCheck('#opt-coffee', state.prefs.coffee);
+    document.body.classList.toggle('coffee-preview', !!state.prefs.coffee);
     var ox = $('#opt-offset-x');
     var oy = $('#opt-offset-y');
     if (ox) ox.value = state.prefs.offsetX;
@@ -333,6 +343,10 @@
     bindCheck('#opt-phone', function (on) { state.prefs.showPhone = on; });
     bindCheck('#opt-tag', function (on) { state.prefs.showTag = on; });
     bindCheck('#opt-guide', function (on) { state.prefs.guide = on; });
+    bindCheck('#opt-coffee', function (on) {
+      state.prefs.coffee = on;
+      document.body.classList.toggle('coffee-preview', on);
+    });
 
     [['#opt-offset-x', 'offsetX'], ['#opt-offset-y', 'offsetY']].forEach(function (pair) {
       var input = $(pair[0]);
@@ -762,18 +776,27 @@
     return document.importNode(node, true);
   }
 
+  function renderSenderPreview() {
+    var frame = $('#sender-preview');
+    if (!frame) return;
+    frame.textContent = '';
+    frame.appendChild(svgNode(senderLabelSvg(state.sender)));
+  }
+
   var renderTimer = null;
   function scheduleRender() {
     if (renderTimer) clearTimeout(renderTimer);
     renderTimer = setTimeout(function () {
       renderLabels();
       renderTable();
+      renderSenderPreview();
     }, 120);
   }
 
   function renderAll() {
     renderTable();
     renderLabels();
+    renderSenderPreview();
   }
 
   /* ---------------------------------------------------------------------
@@ -876,7 +899,7 @@
 
     if (prefs.guide) {
       out.push('<rect x="0.15" y="0.15" width="' + n(W - 0.3) + '" height="' + n(H - 0.3) +
-        '" rx="1.6" fill="none" stroke="#DCD5C8" stroke-width="0.16" stroke-dasharray="1.4 1.4"/>');
+        '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.16" stroke-dasharray="1.4 1.4"/>');
     }
 
     /* ---------- 보내는 사람 ---------- */
@@ -886,38 +909,38 @@
     var senderAddress = [String(sender.address || '').trim(), String(sender.detail || '').trim()]
       .filter(Boolean).join(' ');
 
-    out.push(txt('보내는 사람', 4, 6.5, 1.75, { fill: '#9A938A', weight: 700, spacing: 0.22 }));
+    out.push(txt('보내는 사람', 4, 6.5, 1.75, { fill: INK_SOFT, weight: 700, spacing: 0.22 }));
     out.push(txt(senderName || '보내는 사람', 4, 11.3,
       fitSize(senderName || '보내는 사람', 32.5, [3, 2.7, 2.4, 2.1], 0), { weight: 800 }));
 
     var senderLines = wrap(senderAddress, 33.4, 2.05, 0).slice(0, 3);
     var sy = 15.2;
     senderLines.forEach(function (line) {
-      out.push(txt(line, 4, sy, 2.05, { fill: '#3C372F' }));
+      out.push(txt(line, 4, sy, 2.05, { fill: INK_SOFT }));
       sy += 2.6;
     });
-    if (senderPhone) { out.push(txt(senderPhone, 4, sy + 1.3, 2, { fill: '#3C372F' })); sy += 3.8; }
-    if (senderPost) out.push(txt('우 ' + senderPost, 4, sy + 1.1, 1.85, { fill: '#6B665F' }));
+    if (senderPhone) { out.push(txt(senderPhone, 4, sy + 1.3, 2, { fill: INK_SOFT })); sy += 3.8; }
+    if (senderPost) out.push(txt('우 ' + senderPost, 4, sy + 1.1, 1.85, { fill: INK_SOFT }));
 
     out.push(txt('장, 장, 장.', 4, 36.9, 2.3, { weight: 900 }));
-    out.push(txt('EDITOR H · 발송 라벨', 4, 39.7, 1.3, { fill: '#9A938A', spacing: 0.1 }));
+    out.push(txt('EDITOR H · 발송 라벨', 4, 39.7, 1.3, { fill: INK_SOFT, spacing: 0.1 }));
 
-    out.push('<line x1="42.2" y1="3.6" x2="42.2" y2="39.2" stroke="#E8E2D7" stroke-width="0.22"/>');
+    out.push('<line x1="42.2" y1="3.6" x2="42.2" y2="39.2" stroke="' + RULE + '" stroke-width="0.22"/>');
 
     /* ---------- 받는 사람 ---------- */
     var method = String(order.method || '').trim() || '우편';
     var badgeWidth = Math.min(measure(method, 1.95, 0.12) + 5.2, 30);
     var badgeX = 101.2 - badgeWidth;
-    out.push('<rect x="' + n(badgeX) + '" y="2.6" width="' + n(badgeWidth) + '" height="4.6" rx="2.3" fill="#201E1B"/>');
+    out.push('<rect x="' + n(badgeX) + '" y="2.6" width="' + n(badgeWidth) + '" height="4.6" rx="2.3" fill="' + INK + '"/>');
     out.push(txt(method, badgeX + badgeWidth / 2, 5.9, 1.95,
-      { fill: '#F7F5F0', weight: 700, anchor: 'middle', spacing: 0.04 }));
+      { fill: '#FFFFFF', weight: 700, anchor: 'middle', spacing: 0.04 }));
 
-    out.push(txt('받는 사람', 45, 6.5, 1.75, { fill: '#9A938A', weight: 700, spacing: 0.22 }));
+    out.push(txt('받는 사람', 45, 6.5, 1.75, { fill: INK_SOFT, weight: 700, spacing: 0.22 }));
 
     var name = String(order.name || '').trim() || '받는 분';
     var nameSize = fitSize(name, 40, [5.4, 4.9, 4.4, 3.9, 3.4], 0);
     out.push(txt(name, 45, 14, nameSize, { weight: 800 }));
-    out.push(txt('귀하', 45 + measure(name, nameSize, 0) + 1.3, 13.9, 2.9, { weight: 500, fill: '#4A443C' }));
+    out.push(txt('귀하', 45 + measure(name, nameSize, 0) + 1.3, 13.9, 2.9, { weight: 500, fill: INK_SOFT }));
 
     var addressText = String(order.address || '').trim();
     if (order.detail) addressText += (addressText ? ' ' : '') + order.detail;
@@ -939,12 +962,12 @@
     }
     var ay = 18.6;
     lines.forEach(function (line) {
-      out.push(txt(line, 45, ay, size, { fill: '#201E1B' }));
+      out.push(txt(line, 45, ay, size, { fill: INK }));
       ay += lineHeight;
     });
 
     if (prefs.showPhone && order.phone) {
-      out.push(txt('☎ ' + order.phone, 45, 30.4, 2.35, { weight: 500, fill: '#3C372F' }));
+      out.push(txt('☎ ' + order.phone, 45, 30.4, 2.35, { weight: 500, fill: INK_SOFT }));
     }
 
     if (prefs.showTag) {
@@ -957,25 +980,25 @@
       tags.forEach(function (entry) {
         wrap(entry, 22.2, 1.8, 0).slice(0, 2).forEach(function (line) {
           if (ty > 39.6) return;
-          out.push(txt(line, 45, ty, 1.8, { fill: '#8A847C' }));
+          out.push(txt(line, 45, ty, 1.8, { fill: INK_SOFT }));
           ty += 2;
         });
       });
     }
 
     /* ---------- 우편번호 ---------- */
-    out.push('<rect x="67.8" y="27.4" width="33.4" height="11.6" rx="1.2" fill="#FBF9F5" stroke="#201E1B" stroke-width="0.3"/>');
-    out.push(txt('우편번호', 69.6, 30.9, 1.65, { fill: '#8C7A65', weight: 700, spacing: 0.16 }));
+    out.push('<rect x="67.8" y="27.4" width="33.4" height="11.6" rx="1.2" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.35"/>');
+    out.push(txt('우편번호', 69.6, 30.9, 1.65, { fill: ZIP_INK, weight: 700, spacing: 0.16 }));
     var zip = String(order.postcode || '').replace(/\D/g, '').slice(0, 5);
     if (zip) {
       out.push(txt(zip, 84.5, 37.7, 6.2, { weight: 800, anchor: 'middle', spacing: 1 }));
     } else if (String(order.method || '').indexOf('CU') !== -1) {
       out.push(txt('CU', 84.5, 37.4, 5.2, { weight: 800, anchor: 'middle', spacing: 1.2 }));
     } else {
-      out.push(txt('—', 84.5, 37.7, 5.4, { weight: 700, anchor: 'middle', fill: '#C9BCA7' }));
+      out.push(txt('—', 84.5, 37.7, 5.4, { weight: 700, anchor: 'middle', fill: INK_SOFT }));
     }
 
-    return '<g fill="#201E1B">' + out.join('') + '</g>';
+    return '<g fill="' + INK + '">' + out.join('') + '</g>';
   }
 
   function labelSvg(order) {
@@ -983,6 +1006,65 @@
       '<svg xmlns="http://www.w3.org/2000/svg" width="105mm" height="42.43mm" viewBox="0 0 105 42.43" ' +
       'role="img" aria-label="' + escXml(labelAria(order)) + '">' +
       SVG_STYLE + labelBody(order, state.sender, state.prefs) + '</svg>';
+  }
+
+  /* ---------------------------------------------------------------------
+     7-1. 보내는 사람만 있는 라벨 (반송지용, 같은 105 × 42.43 mm)
+     --------------------------------------------------------------------- */
+  function senderLabelBody(sender) {
+    var out = [];
+
+    if (state.prefs.guide) {
+      out.push('<rect x="0.15" y="0.15" width="' + n(W - 0.3) + '" height="' + n(H - 0.3) +
+        '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.16" stroke-dasharray="1.4 1.4"/>');
+    }
+
+    var name = String(sender.name || '').trim() || '보내는 사람';
+    var phone = String(sender.phone || '').trim();
+    var post = String(sender.postcode || '').replace(/\D/g, '').slice(0, 5);
+    var address = [String(sender.address || '').trim(), String(sender.detail || '').trim()]
+      .filter(Boolean).join(' ');
+
+    out.push(txt('보내는 사람', 5, 7.2, 2, { fill: INK_SOFT, weight: 700, spacing: 0.26 }));
+    out.push(txt(name, 5, 15.6, fitSize(name, 63, [6.2, 5.6, 5, 4.4, 3.8], 0), { weight: 800 }));
+
+    var addrLines = wrap(address, 63, 2.9, 0);
+    if (addrLines.length > 3) {
+      addrLines = wrap(address, 63, 2.5, 0);
+    }
+    if (addrLines.length > 3) {
+      addrLines = addrLines.slice(0, 3);
+      addrLines[2] = trimTo(addrLines[2] + '…', 63, 2.5);
+    }
+    var ly = 21.6;
+    addrLines.forEach(function (line) {
+      out.push(txt(line, 5, ly, addrLines.length > 2 ? 2.5 : 2.9, { fill: INK }));
+      ly += 3.4;
+    });
+
+    if (phone) out.push(txt('☎ ' + phone, 5, 33.1, 2.4, { weight: 500, fill: INK }));
+
+    out.push(txt('장, 장, 장.', 5, 39.2, 2.1, { weight: 900 }));
+    out.push(txt('EDITOR H · 반송지', 26.5, 39.1, 1.3, { fill: INK_SOFT, spacing: 0.1 }));
+
+    out.push('<rect x="73.5" y="18" width="27" height="11" rx="1.2" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.35"/>');
+    out.push(txt('우편번호', 75.3, 21.5, 1.65, { fill: ZIP_INK, weight: 700, spacing: 0.16 }));
+    if (post) {
+      out.push(txt(post, 87, 27.9, 5.8, { weight: 800, anchor: 'middle', spacing: 1 }));
+    } else {
+      out.push(txt('—', 87, 27.9, 5.2, { weight: 700, anchor: 'middle', fill: INK_SOFT }));
+    }
+
+    return '<g fill="' + INK + '">' + out.join('') + '</g>';
+  }
+
+  function senderLabelSvg(sender) {
+    var who = sender && typeof sender === 'object' ? sender : state.sender;
+    var name = String(who.name || '').trim();
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="105mm" height="42.43mm" viewBox="0 0 105 42.43" ' +
+      'role="img" aria-label="' + escXml('보내는 사람 라벨 — ' + (name || '반송지')) + '">' +
+      SVG_STYLE + senderLabelBody(who) + '</svg>';
   }
 
   function sheetSvg(orders) {
@@ -994,8 +1076,9 @@
     var out = ['<?xml version="1.0" encoding="UTF-8"?>\n',
       '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" ' +
       'role="img" aria-label="에디터 H 발송 라벨 A4 14장">',
-      SVG_STYLE,
-      '<rect x="0" y="0" width="210" height="297" fill="#FFFFFF"/>'];
+      SVG_STYLE
+      /* 용지 바탕은 칠하지 않습니다 — 라벨지 색(연한 커피색)이 그대로 나가도록 */
+    ];
 
     for (var i = 0; i < PER_SHEET; i++) {
       var order = orders[i];
@@ -1065,45 +1148,53 @@
   /* ---------------------------------------------------------------------
      9. Apps Script에서 가져오기 (ADMIN_KEY · POST 본문)
      --------------------------------------------------------------------- */
-  function syncFromSheet() {
+  function normOrderNo(value) {
+    return String(value === undefined || value === null ? '' : value).replace(/[\s\u00a0]+/g, '').toLowerCase();
+  }
+
+  /* 웹 앱 주소와 ADMIN_KEY를 확인하고 키를 이 탭에 기억합니다 */
+  function adminTarget(msgSel) {
     var url = String(($('#sync-url') || {}).value || '').trim();
     var key = String(($('#sync-key') || {}).value || '').trim();
-    var includeAll = !!($('#sync-all') && $('#sync-all').checked);
-    var btn = $('#btn-sync');
-
     if (!url || !/^https:\/\/script\.google\.com\//.test(url)) {
-      setMessage('#sync-msg', 'Apps Script 웹 앱 주소(https://script.google.com/…)를 넣어 주세요.', true);
-      return;
+      setMessage(msgSel, 'Apps Script 웹 앱 주소(https://script.google.com/…)를 넣어 주세요.', true);
+      return null;
     }
-    if (key.length < 16) {
-      setMessage('#sync-msg', 'ADMIN_KEY는 16자 이상으로 정해 주세요.', true);
-      return;
+    if (key.length < 12) {
+      setMessage(msgSel, 'ADMIN_KEY는 12자 이상으로 정해 주세요.', true);
+      return null;
     }
-
     session(ADMIN_KEY_KEY, key);
-    if (btn) btn.disabled = true;
-    setMessage('#sync-msg', '가져오는 중이에요…', false);
+    return { url: url, key: key };
+  }
 
-    /* 1) 서버가 관리자 기능이 있는 버전인지 확인 (개인정보 없음) */
-    fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'cap=1', {
+  /* 서버 버전 확인 — 개인정보 없이 api 번호만 물어봅니다 */
+  function checkServerApi(url, minApi) {
+    return fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'cap=1', {
       method: 'GET', mode: 'cors', redirect: 'follow', referrerPolicy: 'no-referrer'
     })
       .then(function (res) { return res.text(); })
       .then(function (text) {
         var json = null;
         try { json = JSON.parse(text); } catch (e) { json = null; }
-        if (!json || Number(json.api) < 2) {
-          throw new Error('Code.gs 를 먼저 새 버전으로 배포해 주세요. (아래 관리자 코드 참고)');
+        if (!json || Number(json.api) < minApi) {
+          throw new Error(minApi >= 3
+            ? '주문번호로 찾기는 Code.gs 새 버전(api 3)이 필요해요. 아래 관리자 코드를 배포해 주세요.'
+            : 'Code.gs 를 먼저 새 버전으로 배포해 주세요. (아래 관리자 코드 참고)');
         }
-        return fetch(url, {
-          method: 'POST',
-          mode: 'cors',
-          redirect: 'follow',
-          referrerPolicy: 'no-referrer',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ type: 'admin', key: key, only: includeAll ? 'all' : 'unshipped' })
-        });
-      })
+        return json;
+      });
+  }
+
+  function postAdmin(url, payload) {
+    return fetch(url, {
+      method: 'POST',
+      mode: 'cors',
+      redirect: 'follow',
+      referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
       .then(function (res) { return res.text(); })
       .then(function (text) {
         var json = null;
@@ -1112,35 +1203,138 @@
           if (json && json.error === 'unauthorized') throw new Error('ADMIN_KEY가 맞지 않아요.');
           throw new Error('가져오지 못했어요. 주소와 배포 상태를 확인해 주세요.');
         }
-        var list = (json.orders || []).map(function (item) {
-          var address = parseAddress(item.dropoff);
-          var method = normalizeMethod(item.shippingMethod);
-          return {
-            id: 'sync-' + Math.random().toString(36).slice(2, 9),
-            orderNo: String(item.orderNo || ''),
-            orderedAt: String(item.orderedAt || ''),
-            name: String(item.name || ''),
-            phone: String(item.phone || ''),
-            email: String(item.email || ''),
-            method: method,
-            dropoff: String(item.dropoff || ''),
-            postcode: address.postcode,
-            address: method === 'CU끼리택배' ? (address.cu || address.address) : address.address,
-            detail: '',
-            items: String(item.itemsText || ''),
-            qty: Number(item.totalQty) || 1,
-            deposit: String(item.depositStatus || ''),
-            status: String(item.shippingStatus || ''),
-            memo: String(item.memo || ''),
-            selected: true
-          };
-        });
+        return json;
+      });
+  }
+
+  /* 시트에서 온 한 줄을 화면에서 쓰는 모양으로 */
+  function mapServerOrder(item) {
+    var address = parseAddress(item.dropoff);
+    var method = normalizeMethod(item.shippingMethod);
+    return {
+      id: 'sync-' + Math.random().toString(36).slice(2, 9),
+      orderNo: String(item.orderNo || ''),
+      orderedAt: String(item.orderedAt || ''),
+      name: String(item.name || ''),
+      phone: String(item.phone || ''),
+      email: String(item.email || ''),
+      method: method,
+      dropoff: String(item.dropoff || ''),
+      postcode: address.postcode,
+      address: method === 'CU끼리택배' ? (address.cu || address.address) : address.address,
+      detail: '',
+      items: String(item.itemsText || ''),
+      qty: Number(item.totalQty) || 1,
+      deposit: String(item.depositStatus || ''),
+      status: String(item.shippingStatus || ''),
+      memo: String(item.memo || ''),
+      selected: true
+    };
+  }
+
+  function refreshStatusCols() {
+    state.hasDepositCol = state.orders.some(function (o) { return !!o.deposit; });
+    state.hasStatusCol = state.orders.some(function (o) { return !!o.status; });
+  }
+
+  function findLoadedOrder(orderNo) {
+    var target = normOrderNo(orderNo);
+    if (!target) return null;
+    for (var i = 0; i < state.orders.length; i++) {
+      if (normOrderNo(state.orders[i].orderNo) === target) return state.orders[i];
+    }
+    return null;
+  }
+
+  function hiddenNote(order) {
+    return visibleOrders().indexOf(order) === -1
+      ? ' (‘입금 확인만’·‘발송완료 제외’에 걸러져 표에 안 보여요. 위 체크를 풀면 보입니다.)'
+      : '';
+  }
+
+  function syncFromSheet() {
+    var includeAll = !!($('#sync-all') && $('#sync-all').checked);
+    var btn = $('#btn-sync');
+    var target = adminTarget('#sync-msg');
+    if (!target) return;
+
+    if (btn) btn.disabled = true;
+    setMessage('#sync-msg', '가져오는 중이에요…', false);
+
+    checkServerApi(target.url, 2)
+      .then(function () {
+        return postAdmin(target.url, { type: 'admin', key: target.key, only: includeAll ? 'all' : 'unshipped' });
+      })
+      .then(function (json) {
+        var list = (json.orders || []).map(mapServerOrder);
         addOrders(list, false);
         setMessage('#sync-msg', list.length + '건을 가져왔어요.' +
           (list.length === 0 ? ' (입금확인·미발송 주문이 없습니다)' : ''), false);
       })
       .catch(function (err) {
         setMessage('#sync-msg', (err && err.message) || '가져오지 못했어요.', true);
+      })
+      .then(function () {
+        if (btn) btn.disabled = false;
+      });
+  }
+
+  /* 주문번호를 직접 넣어 한 건만 가져오기 (입금·발송 상태와 상관없이) */
+  function lookupOrderNo() {
+    var input = $('#order-no');
+    var raw = String((input || {}).value || '').trim();
+    var btn = $('#btn-order-add');
+
+    if (!raw) {
+      setMessage('#order-msg', '주문번호를 넣어 주세요. 예: EH-20261218-0001', true);
+      return;
+    }
+
+    /* 이미 불러온 목록에 있으면 서버에 묻지 않고 그 줄을 체크합니다 */
+    var loaded = findLoadedOrder(raw);
+    if (loaded) {
+      loaded.selected = true;
+      renderAll();
+      setMessage('#order-msg', '이미 목록에 있는 주문이라 그 줄을 체크했어요.' + hiddenNote(loaded), false);
+      if (input) input.value = '';
+      return;
+    }
+
+    var target = adminTarget('#order-msg');
+    if (!target) return;
+    if (btn) btn.disabled = true;
+    setMessage('#order-msg', '주문번호 ' + raw + ' 를 찾는 중이에요…', false);
+
+    checkServerApi(target.url, 3)
+      .then(function () {
+        return postAdmin(target.url, { type: 'admin', key: target.key, orderNo: raw });
+      })
+      .then(function (json) {
+        var wanted = normOrderNo(raw);
+        /* 서버가 주문번호를 무시하고 목록을 돌려줘도 다른 주문을 라벨로 만들지 않도록 걸러냅니다 */
+        var list = (json.orders || []).map(mapServerOrder).filter(function (order) {
+          return normOrderNo(order.orderNo) === wanted;
+        });
+        if (!list.length) {
+          setMessage('#order-msg', '주문번호 ' + raw + ' 인 주문을 찾지 못했어요. 번호를 다시 확인해 주세요.', true);
+          return;
+        }
+
+        var order = list[0];
+        var existing = findLoadedOrder(order.orderNo);
+        if (existing) {
+          existing.selected = true;
+        } else {
+          state.orders.push(order);
+          refreshStatusCols();
+        }
+        renderAll();
+        setMessage('#order-msg', (order.name || '이름 없음') + ' · ' + order.orderNo + ' 라벨을 목록에 더했어요.' +
+          hiddenNote(existing || order), false);
+        if (input) input.value = '';
+      })
+      .catch(function (err) {
+        setMessage('#order-msg', (err && err.message) || '가져오지 못했어요.', true);
       })
       .then(function () {
         if (btn) btn.disabled = false;
@@ -1246,6 +1440,29 @@
     var syncBtn = $('#btn-sync');
     if (syncBtn) syncBtn.addEventListener('click', syncFromSheet);
 
+    var orderBtn = $('#btn-order-add');
+    if (orderBtn) orderBtn.addEventListener('click', lookupOrderNo);
+
+    var orderInput = $('#order-no');
+    if (orderInput) {
+      orderInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') { event.preventDefault(); lookupOrderNo(); }
+      });
+    }
+
+    var senderBtn = $('#btn-sender-svg');
+    if (senderBtn) {
+      senderBtn.addEventListener('click', function () {
+        var who = state.sender;
+        if (!String(who.name || '').trim() && !String(who.address || '').trim()) {
+          setMessage('#sender-msg', '이름이나 주소를 먼저 넣어 주세요. 라벨에 담을 내용이 있어야 해요.', true);
+          return;
+        }
+        download('label-sender.svg', senderLabelSvg(who));
+        setMessage('#sender-msg', 'label-sender.svg 를 내려받았어요. 105 × 42.43 mm · 바탕 투명 · Noto Sans KR', false);
+      });
+    }
+
     var manual = $('#btn-manual-add');
     if (manual) manual.addEventListener('click', addManual);
 
@@ -1287,87 +1504,114 @@
   /* ---------------------------------------------------------------------
      11. Code.gs 관리자 코드 (복사용)
      --------------------------------------------------------------------- */
-  var CODE_SNIPPET = [
-    '/* ===== 에디터 H 발송 라벨 · 관리자 코드 =====',
-    '   1) Apps Script 편집기에서 파일을 하나 더 만들고(예: Admin.gs) 아래를 붙여넣습니다.',
-    '   2) 프로젝트 설정 → 스크립트 속성에 ADMIN_KEY 를 추가합니다.',
-    '      값은 16자 이상의 긴 문자열(영문+숫자)로 정하세요. labels.html 의 같은 칸에 넣습니다.',
-    '   3) Code.gs 의 doPost 안에 아래 한 줄을 넣습니다.',
-    '        if (data.type === \'admin\') return adminOrders_(data);',
-    '      doGet 맨 앞에는 아래 한 줄을 넣습니다.',
-    '        if (String((e && e.parameter && e.parameter.cap) || \'\') === \'1\') {',
-    '          return json_({ ok: true, api: 2, message: \'ok\' });',
-    '        }',
-    '   4) 배포 → 새 배포(또는 기존 배포 관리 → 새 버전)로 웹 앱을 다시 배포합니다.',
-    '',
-    '   ※ 저장소의 apps-script/Code.gs 에는 이미 들어 있습니다. 이미 붙여넣은 코드가',
-    '      있다면 중복해서 넣지 마세요. */',
-    'var API_VERSION = 2;',
-    '',
-    'function adminOrders_(data) {',
-    '  var key = String((data && data.key) || \'\');',
-    '  var saved = \'\';',
-    '  try {',
-    '    saved = PropertiesService.getScriptProperties().getProperty(\'ADMIN_KEY\') || \'\';',
-    '  } catch (e) { saved = \'\'; }',
-    '  if (!saved || key.length < 16 || !sameSecret_(key, saved)) {',
-    '    return json_({ ok: false, error: \'unauthorized\' });',
-    '  }',
-    '',
-    '  var only = String((data && data.only) || \'unshipped\');',
-    '  var sheet = getSheet_(ORDER_SHEET, true);',
-    '  if (!sheet || sheet.getLastRow() < 2) {',
-    '    return json_({ ok: true, api: API_VERSION, count: 0, orders: [] });',
-    '  }',
-    '',
-    '  var firstRow = Math.max(2, sheet.getLastRow() - 499);',
-    '  var values = sheet.getRange(firstRow, 1, sheet.getLastRow() - firstRow + 1, ORDER_HEADERS.length).getValues();',
-    '  var out = [];',
-    '  for (var i = 0; i < values.length; i++) {',
-    '    var r = values[i];',
-    '    var deposit = String(r[O.depositStatus] || \'\');',
-    '    var shipStatus = String(r[O.shippingStatus] || \'\');',
-    '    var paid = deposit.indexOf(\'확인\') !== -1 && deposit.indexOf(\'요청\') === -1;',
-    '    if (only !== \'all\') {',
-    '      if (!paid) continue;',
-    '      if (shipStatus.indexOf(\'발송완료\') !== -1) continue;',
-    '    }',
-    '    out.push({',
-    '      orderNo: String(r[O.orderNo] || \'\'),',
-    '      orderedAt: String(r[O.orderedAt] || \'\'),',
-    '      depositDate: formatDateCell_(r[O.depositDate]),',
-    '      name: String(r[O.name] || \'\'),',
-    '      phone: String(r[O.phone] || \'\'),',
-    '      email: String(r[O.email] || \'\'),',
-    '      itemsText: String(r[O.items] || \'\'),',
-    '      totalQty: Number(r[O.qty] || 0),',
-    '      total: Number(r[O.total] || 0),',
-    '      shippingMethod: String(r[O.shippingMethod] || \'\'),',
-    '      dropoff: String(r[O.dropoff] || \'\'),',
-    '      memo: String(r[O.memo] || \'\'),',
-    '      depositStatus: deposit,',
-    '      shippingStatus: shipStatus,',
-    '      tracking: String(r[O.tracking] || \'\')',
-    '    });',
-    '  }',
-    '  out.sort(function (a, b) { return String(a.orderedAt).localeCompare(String(b.orderedAt)); });',
-    '  return json_({ ok: true, api: API_VERSION, count: out.length, orders: out });',
-    '}',
-    '',
-    'function digestHex_(value) {',
-    '  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(value), Utilities.Charset.UTF_8);',
-    '  var hex = \'\';',
-    '  for (var i = 0; i < bytes.length; i++) {',
-    '    var b = bytes[i] & 0xff;',
-    '    hex += (b < 16 ? \'0\' : \'\') + b.toString(16);',
-    '  }',
-    '  return hex;',
-    '}',
-    '',
-    'function sameSecret_(given, saved) {',
-    '  return digestHex_(given) === digestHex_(saved);',
-    '}'
-  ].join('\n');
+  /* 화면에 보여 주는 관리자 코드 — apps-script/Code.gs 의 관리자 부분과 같은 내용 */
+  var CODE_SNIPPET = `/* ===== 에디터 H 발송 라벨 · 관리자 코드 (api 3) =====
+   1) Apps Script 편집기에서 파일을 하나 더 만들고(예: Admin.gs) 아래를 붙여넣습니다.
+   2) 프로젝트 설정 → 스크립트 속성에 ADMIN_KEY 를 추가합니다.
+      값은 12자 이상의 긴 문자열(영문+숫자)로 정하세요. labels.html 의 같은 칸에 넣습니다.
+   3) Code.gs 의 var API_VERSION = 2; 를 3 으로 바꿉니다.
+      (cap 응답이 3이어야 주문번호로 찾기가 열립니다)
+   4) Code.gs 의 doPost 안에 아래 한 줄을 넣습니다.
+        if (data.type === 'admin') return adminOrders_(data);
+      doGet 맨 앞에는 아래를 넣습니다.
+        if (String((e && e.parameter && e.parameter.cap) || '') === '1') {
+          return json_({ ok: true, api: 3, message: 'ok' });
+        }
+   5) 배포 → 새 배포(또는 기존 배포 관리 → 새 버전)로 웹 앱을 다시 배포합니다.
+
+   ※ 저장소의 apps-script/Code.gs 에는 이미 들어 있습니다. 이미 붙여넣은 코드가
+      있다면 중복해서 넣지 말고 이 코드로 바꿔 주세요. */
+var ADMIN_API = 3;
+
+function adminOrders_(data) {
+  var key = String((data && data.key) || '').trim();
+  var saved = '';
+  try {
+    saved = String(PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || '').trim();
+  } catch (e) {
+    saved = '';
+  }
+  if (!saved || key.length < 12 || !sameSecret_(key, saved)) {
+    return json_({ ok: false, error: 'unauthorized' });
+  }
+
+  var sheet = getSheet_(ORDER_SHEET, true);
+  if (!sheet || sheet.getLastRow() < 2) {
+    return json_({ ok: true, api: ADMIN_API, count: 0, orders: [] });
+  }
+
+  /* 주문번호를 하나 지정하면 그 주문만 — 입금·발송 상태와 상관없이 돌려줍니다 */
+  var wanted = normOrderNo_(data && data.orderNo);
+  if (wanted) {
+    var found = [];
+    var numbers = sheet.getRange(2, O.orderNo + 1, sheet.getLastRow() - 1, 1).getValues();
+    for (var n = 0; n < numbers.length && found.length < 5; n++) {
+      if (normOrderNo_(numbers[n][0]) !== wanted) continue;
+      found.push(adminOrderJson_(sheet.getRange(n + 2, 1, 1, ORDER_HEADERS.length).getValues()[0]));
+    }
+    return json_({ ok: true, api: ADMIN_API, count: found.length, orders: found });
+  }
+
+  var only = String((data && data.only) || 'unshipped');
+  var firstRow = Math.max(2, sheet.getLastRow() - 499);
+  var values = sheet.getRange(firstRow, 1, sheet.getLastRow() - firstRow + 1, ORDER_HEADERS.length).getValues();
+  var out = [];
+
+  for (var i = 0; i < values.length; i++) {
+    var r = values[i];
+    var deposit = String(r[O.depositStatus] || '');
+    var shipStatus = String(r[O.shippingStatus] || '');
+    var paid = deposit.indexOf('확인') !== -1 && deposit.indexOf('요청') === -1;
+
+    if (only !== 'all') {
+      if (!paid) continue;
+      if (shipStatus.indexOf('발송완료') !== -1) continue;
+    }
+    out.push(adminOrderJson_(r));
+  }
+
+  out.sort(function (a, b) { return String(a.orderedAt).localeCompare(String(b.orderedAt)); });
+  return json_({ ok: true, api: ADMIN_API, count: out.length, orders: out });
+}
+
+function adminOrderJson_(r) {
+  return {
+    orderNo: String(r[O.orderNo] || ''),
+    orderedAt: String(r[O.orderedAt] || ''),
+    depositDate: formatDateCell_(r[O.depositDate]),
+    name: String(r[O.name] || ''),
+    phone: String(r[O.phone] || ''),
+    email: String(r[O.email] || ''),
+    itemsText: String(r[O.items] || ''),
+    totalQty: Number(r[O.qty] || 0),
+    total: Number(r[O.total] || 0),
+    shippingMethod: String(r[O.shippingMethod] || ''),
+    dropoff: String(r[O.dropoff] || ''),
+    memo: String(r[O.memo] || ''),
+    depositStatus: String(r[O.depositStatus] || ''),
+    shippingStatus: String(r[O.shippingStatus] || ''),
+    tracking: String(r[O.tracking] || '')
+  };
+}
+
+/* 주문번호 비교 — 공백·대소문자 차이를 없앱니다 */
+function normOrderNo_(value) {
+  return String(value === undefined || value === null ? '' : value).replace(/\s+/g, '').toLowerCase();
+}
+
+function digestHex_(value) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(value), Utilities.Charset.UTF_8);
+  var hex = '';
+  for (var i = 0; i < bytes.length; i++) {
+    var b = bytes[i] & 0xff;
+    hex += (b < 16 ? '0' : '') + b.toString(16);
+  }
+  return hex;
+}
+
+function sameSecret_(given, saved) {
+  return digestHex_(given) === digestHex_(saved);
+}`;
 
   function initSnippet() {
     var pre = $('#code-snippet');
@@ -1433,10 +1677,12 @@
   window.EHLabel = {
     sha256Hex: sha256Hex,
     labelSvg: function (order) { return labelSvg(order || {}); },
+    senderLabelSvg: function (sender) { return senderLabelSvg(sender || null); },
     sheetSvg: sheetSvg,
     parseDelimited: parseDelimited,
     buildOrders: buildOrders,
-    version: 1
+    normOrderNo: normOrderNo,
+    version: 2
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

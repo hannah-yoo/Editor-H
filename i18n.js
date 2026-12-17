@@ -626,17 +626,17 @@
 
     /* ======================= 简体中文 ======================= */
     zh: {
-      'meta.title': '衣橱、庭院、文书 — 独立杂志',
-      'meta.description': '独立杂志“衣橱、庭院、文书”第1–4期以年末纪念25%折扣寄出。每3本减₩2,000、每5本减₩3,000组合优惠。韩国国内使用银行转账，海外请通过邮件咨询下单。',
-      'meta.ogTitle': '衣橱、庭院、文书',
-      'meta.ogDescription': '衣橱、庭院、文书 — 第1–4期 年末纪念 25% 折扣',
+      'meta.title': '藏, 场, 状. — 独立杂志',
+      'meta.description': '独立杂志“藏, 场, 状.”第1–4期以年末纪念25%折扣寄出。每3本减₩2,000、每5本减₩3,000组合优惠。韩国国内使用银行转账，海外请通过邮件咨询下单。',
+      'meta.ogTitle': '藏, 场, 状.',
+      'meta.ogDescription': '藏, 场, 状. — 第1–4期 年末纪念 25% 折扣',
 
       'a11y.skip': '跳到正文',
       'a11y.nav': '主菜单',
       'a11y.lang': '语言选择',
-      'a11y.brand': '衣橱、庭院、文书，返回首页',
+      'a11y.brand': '藏, 场, 状. 返回首页',
 
-      'brand.name': '衣橱、庭院、文书',
+      'brand.name': '藏, 场, 状.',
 
       'nav.magazine': '杂志',
       'nav.order': '订单',
@@ -645,13 +645,13 @@
       'nav.inquiry': '咨询',
 
       'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末特惠',
-      'hero.title': '衣橱、庭院、文书',
+      'hero.title': '藏, 场, 状.',
       'hero.tagline': '把衣橱里的生活方式，带到庭院中来。',
-      'hero.lede': '每一种与众不同的习惯都有自己的故事。以衣橱（欌）、庭院（場）、文书（狀）三种含义命名的独立杂志 <strong class="title-heavy">衣橱、庭院、文书</strong>，每一期都从衣橱般幽深的角落挖掘独特的生活方式，把它们带到众人共享的庭院，并记录成册。',
+      'hero.lede': '每一种与众不同的习惯都有自己的故事。独立杂志 <strong class="title-heavy">藏, 场, 状.</strong> 的名字取自三个汉字——藏（收进衣橱）、场（众人相聚的庭院）、状（记录下来的文书），韩语读作「장, 장, 장」。每一期都从衣橱般幽深的角落挖掘独特的生活方式，把它们带到众人共享的庭院，并记录成册。',
       'hero.cta1': '查看杂志',
       'hero.cta2': '配送·付款指南',
       'hero.priceLabel': '特惠价',
-      'hero.price': '<strong class="title-heavy">衣橱、庭院、文书</strong> 第1–4期 · 每本 ₩6,000（原价 ₩8,000）',
+      'hero.price': '<strong class="title-heavy">藏, 场, 状.</strong> 第1–4期 · 每本 ₩6,000（原价 ₩8,000）',
       'hero.bankLabel': '汇款账户',
       'hero.bank': '友利银行 1002-758-265291（户名 유해나）',
 
@@ -806,7 +806,7 @@
       'guide.step2': '向<strong>友利银行 1002-758-265291</strong>（户名 유해나）汇出应付总额。',
       'guide.step3': '确认到款后，将按订单顺序包装寄出。',
       'guide.payHint': '如汇款人姓名与订户不同，请填写订单中的汇款人姓名一栏。',
-      'guide.saleK': '衣橱、庭院、文书',
+      'guide.saleK': '藏, 场, 状.',
       'guide.saleV': '₩6,000',
       'guide.saleD': '原价 ₩8,000 · 每本',
       'guide.saleBadge': '2026 年末特惠!',
@@ -814,7 +814,7 @@
       'guide.bundleV': '3本 −₩2,000 · 5本 −₩3,000',
       'guide.bundleD': '自动按最优惠组合计算',
 
-      'footer.title': '衣橱、庭院、文书',
+      'footer.title': '藏, 场, 状.',
       'footer.sub': 'Editor H 商店 · EDITOR H STORE',
       'footer.contact': '联系',
       'footer.inquire': '联系我们',
@@ -919,8 +919,8 @@
       'intl.sendEmail': '用邮件应用打开',
       'intl.note': '如果邮件应用没有打开，请直接发送至 editor.h.books@gmail.com。',
       'intl.blocked': '海外邮寄不使用本站订单表，而是通过邮件进行。请查看下方说明。',
-      'intl.mailSubject': '海外邮寄咨询 — 衣橱、庭院、文书（{items}）',
-      'intl.mailBody': '您好，\n我想通过海外邮寄购买 衣橱、庭院、文书 杂志。\n\n[已选杂志]\n{lines}\n{qty} · 商品金额 {subtotal}\n\n[配送信息]\n收件人姓名：\n配送国家/地区：\n地址（英文）：\n联系电话：\n邮箱：\n\n[支付]\n希望使用的支付方式（Venmo · 支付宝）：\n\n请告知含运费的总金额和支付方式。\n谢谢。',
+      'intl.mailSubject': '海外邮寄咨询 — 藏, 场, 状.（{items}）',
+      'intl.mailBody': '您好，\n我想通过海外邮寄购买 藏, 场, 状. 杂志。\n\n[已选杂志]\n{lines}\n{qty} · 商品金额 {subtotal}\n\n[配送信息]\n收件人姓名：\n配送国家/地区：\n地址（英文）：\n联系电话：\n邮箱：\n\n[支付]\n希望使用的支付方式（Venmo · 支付宝）：\n\n请告知含运费的总金额和支付方式。\n谢谢。',
       'intl.itemLine': '· {name} ×{qty}',
 
       'langNotice.aria': '语言提示',
@@ -930,17 +930,17 @@
 
     /* ======================= 日本語 ======================= */
     ja: {
-      'meta.title': '箪笥、庭、文書 — 独立系マガジン',
-      'meta.description': '独立系マガジン「箪笥、庭、文書」第1–4号を年末記念25%オフでお届けします。3冊ごとに₩2,000、5冊ごとに₩3,000のセット割引。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
-      'meta.ogTitle': '箪笥、庭、文書',
-      'meta.ogDescription': '箪笥、庭、文書 — 第1–4号 年末記念 25%オフ',
+      'meta.title': '蔵, 場, 状. — 独立系マガジン',
+      'meta.description': '独立系マガジン「蔵, 場, 状.」第1–4号を年末記念25%オフでお届けします。3冊ごとに₩2,000、5冊ごとに₩3,000のセット割引。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
+      'meta.ogTitle': '蔵, 場, 状.',
+      'meta.ogDescription': '蔵, 場, 状. — 第1–4号 年末記念 25%オフ',
 
       'a11y.skip': '本文へスキップ',
       'a11y.nav': 'メインメニュー',
       'a11y.lang': '言語選択',
-      'a11y.brand': '箪笥、庭、文書、ホームへ',
+      'a11y.brand': '蔵, 場, 状. ホームへ',
 
-      'brand.name': '箪笥、庭、文書',
+      'brand.name': '蔵, 場, 状.',
 
       'nav.magazine': 'マガジン',
       'nav.order': '注文',
@@ -949,13 +949,13 @@
       'nav.inquiry': 'お問い合わせ',
 
       'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末セール',
-      'hero.title': '箪笥、庭、文書',
+      'hero.title': '蔵, 場, 状.',
       'hero.tagline': '箪笥の中のライフスタイルを、庭へ。',
-      'hero.lede': '変わった癖にも、それぞれの物語がある。箪笥（欌）、庭（場）、文書（狀）の三つの意味を名に持つ独立系マガジン <strong class="title-heavy">箪笥、庭、文書</strong>。号ごとに、箪笥のように奥深くに隠れた独特なライフスタイルを掘り起こし、みんなの庭へ引き出して記録します。',
+      'hero.lede': '変わった癖にも、それぞれの物語がある。独立系マガジン <strong class="title-heavy">蔵, 場, 状.</strong> の名は、蔵（箪笥に収める）、場（みんなが集う庭）、状（記録する文書）という三つの漢字から。韓国語では「장, 장, 장（ジャン、ジャン、ジャン）」と読みます。号ごとに、箪笥のように奥深くに隠れた独特なライフスタイルを掘り起こし、みんなの庭へ引き出して記録します。',
       'hero.cta1': 'マガジンを見る',
       'hero.cta2': '配送・お支払いのご案内',
       'hero.priceLabel': 'セール価格',
-      'hero.price': '<strong class="title-heavy">箪笥、庭、文書</strong> 第1–4号 · 1冊 ₩6,000（定価 ₩8,000）',
+      'hero.price': '<strong class="title-heavy">蔵, 場, 状.</strong> 第1–4号 · 1冊 ₩6,000（定価 ₩8,000）',
       'hero.bankLabel': '振込先',
       'hero.bank': 'ウリ銀行 1002-758-265291（口座名義 유해나）',
 
@@ -1110,7 +1110,7 @@
       'guide.step2': '<strong>ウリ銀行 1002-758-265291</strong>（口座名義 유해나）へ合計金額をお振り込みください。',
       'guide.step3': '入金確認後、ご注文順に梱包して発送します。',
       'guide.payHint': '振込人名義が注文者と異なる場合は、注文フォームの振込人名義欄にご記入ください。',
-      'guide.saleK': '箪笥、庭、文書',
+      'guide.saleK': '蔵, 場, 状.',
       'guide.saleV': '₩6,000',
       'guide.saleD': '定価 ₩8,000 · 1冊',
       'guide.saleBadge': '2026 年末セール!',
@@ -1118,7 +1118,7 @@
       'guide.bundleV': '3冊 −₩2,000 · 5冊 −₩3,000',
       'guide.bundleD': '最もお得な組み合わせで自動計算',
 
-      'footer.title': '箪笥、庭、文書',
+      'footer.title': '蔵, 場, 状.',
       'footer.sub': 'Editor H ストア · EDITOR H STORE',
       'footer.contact': 'お問い合わせ',
       'footer.inquire': 'お問い合わせ',
@@ -1223,8 +1223,8 @@
       'intl.sendEmail': 'メールアプリで開く',
       'intl.note': 'メールアプリが開かない場合は editor.h.books@gmail.com へ直接お送りください。',
       'intl.blocked': '海外郵便はサイトの注文フォームではなくメールで承ります。下のご案内をご確認ください。',
-      'intl.mailSubject': '海外郵便のお問い合わせ — 箪笥、庭、文書（{items}）',
-      'intl.mailBody': 'こんにちは。\n海外郵便で 箪笥、庭、文書 のマガジンを受け取りたいです。\n\n[入れたマガジン]\n{lines}\n{qty} · 商品金額 {subtotal}\n\n[配送情報]\nお名前：\n配送国・地域：\n住所（英語）：\n電話番号：\nメールアドレス：\n\n[お支払い]\nご希望のお支払い方法（Venmo · 支付宝）：\n\n送料込みの合計金額とお支払い方法をご案内ください。\nよろしくお願いいたします。',
+      'intl.mailSubject': '海外郵便のお問い合わせ — 蔵, 場, 状.（{items}）',
+      'intl.mailBody': 'こんにちは。\n海外郵便で 蔵, 場, 状. のマガジンを受け取りたいです。\n\n[入れたマガジン]\n{lines}\n{qty} · 商品金額 {subtotal}\n\n[配送情報]\nお名前：\n配送国・地域：\n住所（英語）：\n電話番号：\nメールアドレス：\n\n[お支払い]\nご希望のお支払い方法（Venmo · 支付宝）：\n\n送料込みの合計金額とお支払い方法をご案内ください。\nよろしくお願いいたします。',
       'intl.itemLine': '· {name} ×{qty}',
 
       'langNotice.aria': '言語のお知らせ',

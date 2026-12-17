@@ -54,12 +54,12 @@ window.STORE_ITEMS = [
       description: '5 preview pages · advances automatically every 2 seconds.'
     },
     zh: {
-      series: '衣橱、庭院、文书',
+      series: '藏, 场, 状.',
       title: '第1期',
       description: '5张预览 · 每2秒自动切换。'
     },
     ja: {
-      series: '箪笥、庭、文書',
+      series: '蔵, 場, 状.',
       title: '第1号',
       description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
     }
@@ -86,12 +86,12 @@ window.STORE_ITEMS = [
       description: '5 preview pages · advances automatically every 2 seconds.'
     },
     zh: {
-      series: '衣橱、庭院、文书',
+      series: '藏, 场, 状.',
       title: '第2期',
       description: '5张预览 · 每2秒自动切换。'
     },
     ja: {
-      series: '箪笥、庭、文書',
+      series: '蔵, 場, 状.',
       title: '第2号',
       description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
     }
@@ -118,12 +118,12 @@ window.STORE_ITEMS = [
       description: '5 preview pages · advances automatically every 2 seconds.'
     },
     zh: {
-      series: '衣橱、庭院、文书',
+      series: '藏, 场, 状.',
       title: '第3期',
       description: '5张预览 · 每2秒自动切换。'
     },
     ja: {
-      series: '箪笥、庭、文書',
+      series: '蔵, 場, 状.',
       title: '第3号',
       description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
     }
@@ -160,7 +160,7 @@ window.STORE_ITEMS = [
       }
     },
     zh: {
-      series: '衣橱、庭院、文书',
+      series: '藏, 场, 状.',
       title: '第4期',
       description: '预定2027年出版。',
       cover: {
@@ -171,7 +171,7 @@ window.STORE_ITEMS = [
       }
     },
     ja: {
-      series: '箪笥、庭、文書',
+      series: '蔵, 場, 状.',
       title: '第4号',
       description: '2027年発刊予定。',
       cover: {

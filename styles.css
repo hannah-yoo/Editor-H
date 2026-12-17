@@ -1069,15 +1069,102 @@ h1, h2, h3, h4 {
 .intl-actions .btn { flex: 1 1 190px; }
 .intl-mail[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
 .intl-note { font-size: 12px; color: var(--muted); line-height: 1.6; }
+/* 해외 결제 — Venmo · 支付宝 로고 스트립 */
 .intl-pay {
   margin-top: 4px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: rgba(20, 19, 15, 0.03);
+  display: grid;
+  gap: 10px;
+  color: var(--ink);
+}
+.intl-pay-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.intl-pay-brands {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px clamp(14px, 3vw, 22px);
+}
+.pay-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+.pay-brand-div {
+  width: 1px;
+  height: 20px;
+  background: var(--line-strong);
+  flex: 0 0 auto;
+}
+.pay-mark {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex: 0 0 auto;
+  color: var(--ink);
+}
+.pay-mark .mark-frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.pay-mark .mark-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pay-mark .mark-glyph {
+  fill: currentColor;
+  text-anchor: middle;
+  font-family: 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.pay-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pay-brand-name.zh {
+  font-family: 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans', sans-serif;
+  font-feature-settings: normal;
+  letter-spacing: 0.02em;
+}
+.pay-brand-alias {
+  display: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  line-height: 1;
+  white-space: nowrap;
+}
+html[data-lang-mode="en"] .pay-brand-alias { display: inline; }
+.intl-pay-note {
   font-size: 12.5px;
   line-height: 1.65;
-  color: var(--ink);
+  color: var(--ink-soft);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.zh {
+  font-family: 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans', sans-serif;
+  font-feature-settings: normal;
 }
 
 .address-block {

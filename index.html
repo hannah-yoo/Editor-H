@@ -230,7 +230,28 @@
             <p class="eyebrow" data-i18n="intl.eyebrow">INTERNATIONAL SHIPPING</p>
             <h3 class="intl-title" data-i18n="intl.title">해외우편 (문의 후 진행)</h3>
             <p class="intl-lede" data-i18n="intl.lede">해외 배송은 이메일로 문의해 주세요. 담은 권호와 수량을 함께 보내 주시면 해외 포장·배송비와 결제 방법을 안내드립니다. 이 경우 국내 계좌이체 주문서는 쓰지 않습니다.</p>
-            <p class="intl-pay" data-i18n="intl.pay">해외 결제: Venmo · Alipay(즈푸바오) 결제 가능 — 메일로 배송지와 원하시는 결제 수단을 알려주시면 배송비 포함 금액을 안내해 드립니다.</p>
+            <div class="intl-pay">
+              <p class="intl-pay-label" data-i18n="intl.payLabel">해외 결제</p>
+              <div class="intl-pay-brands">
+                <span class="pay-brand">
+                  <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                    <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
+                    <path class="mark-stroke" d="M9.4 9.6 14 19.1 18.6 9.6"/>
+                  </svg>
+                  <span class="pay-brand-name">Venmo</span>
+                </span>
+                <span class="pay-brand-div" aria-hidden="true"></span>
+                <span class="pay-brand">
+                  <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                    <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
+                    <text class="mark-glyph" x="14" y="19">支</text>
+                  </svg>
+                  <span class="pay-brand-name zh" lang="zh-Hans">支付宝</span>
+                  <span class="pay-brand-alias" data-i18n="intl.alipayAlias">Alipay</span>
+                </span>
+              </div>
+              <p class="intl-pay-note" data-i18n="intl.pay">Venmo · 支付宝 결제 가능 — 메일로 배송지와 원하시는 결제 수단을 알려주시면 배송비 포함 금액을 안내해 드립니다.</p>
+            </div>
             <div class="intl-cart">
               <p class="intl-cart-label" data-i18n="intl.cartLabel">담은 매거진</p>
               <ul class="intl-cart-list" id="intl-cart-list"></ul>

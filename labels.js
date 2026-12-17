@@ -1001,20 +1001,23 @@
     return '<g fill="' + INK + '">' + out.join('') + '</g>';
   }
 
-  function labelSvg(order) {
+  function labelSvg(order, sender, prefs) {
+    var who = sender && typeof sender === 'object' ? sender : state.sender;
+    var opts = prefs && typeof prefs === 'object' ? prefs : state.prefs;
     return '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<svg xmlns="http://www.w3.org/2000/svg" width="105mm" height="42.43mm" viewBox="0 0 105 42.43" ' +
       'role="img" aria-label="' + escXml(labelAria(order)) + '">' +
-      SVG_STYLE + labelBody(order, state.sender, state.prefs) + '</svg>';
+      SVG_STYLE + labelBody(order, who, opts) + '</svg>';
   }
 
   /* ---------------------------------------------------------------------
      7-1. 보내는 사람만 있는 라벨 (반송지용, 같은 105 × 42.43 mm)
      --------------------------------------------------------------------- */
-  function senderLabelBody(sender) {
+  function senderLabelBody(sender, prefs) {
     var out = [];
+    var opts = prefs || state.prefs;
 
-    if (state.prefs.guide) {
+    if (opts.guide) {
       out.push('<rect x="0.15" y="0.15" width="' + n(W - 0.3) + '" height="' + n(H - 0.3) +
         '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.16" stroke-dasharray="1.4 1.4"/>');
     }
@@ -1058,20 +1061,23 @@
     return '<g fill="' + INK + '">' + out.join('') + '</g>';
   }
 
-  function senderLabelSvg(sender) {
+  function senderLabelSvg(sender, prefs) {
     var who = sender && typeof sender === 'object' ? sender : state.sender;
+    var opts = prefs && typeof prefs === 'object' ? prefs : state.prefs;
     var name = String(who.name || '').trim();
     return '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<svg xmlns="http://www.w3.org/2000/svg" width="105mm" height="42.43mm" viewBox="0 0 105 42.43" ' +
       'role="img" aria-label="' + escXml('보내는 사람 라벨 — ' + (name || '반송지')) + '">' +
-      SVG_STYLE + senderLabelBody(who) + '</svg>';
+      SVG_STYLE + senderLabelBody(who, opts) + '</svg>';
   }
 
-  function sheetSvg(orders) {
+  function sheetSvg(orders, sender, prefs) {
+    var who = sender && typeof sender === 'object' ? sender : state.sender;
+    var opts = prefs && typeof prefs === 'object' ? prefs : state.prefs;
     var pitchX = W;
     var pitchY = 297 / ROWS;
-    var offsetX = Number(state.prefs.offsetX) || 0;
-    var offsetY = Number(state.prefs.offsetY) || 0;
+    var offsetX = Number(opts.offsetX) || 0;
+    var offsetY = Number(opts.offsetY) || 0;
 
     var out = ['<?xml version="1.0" encoding="UTF-8"?>\n',
       '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" ' +
@@ -1085,7 +1091,7 @@
       if (!order) continue;
       var x = (i % COLS) * pitchX + offsetX;
       var y = Math.floor(i / COLS) * pitchY + offsetY;
-      out.push('<g transform="translate(' + n(x) + ' ' + n(y) + ')">' + labelBody(order, state.sender, state.prefs) + '</g>');
+      out.push('<g transform="translate(' + n(x) + ' ' + n(y) + ')">' + labelBody(order, who, opts) + '</g>');
     }
     out.push('</svg>');
     return out.join('');
@@ -1674,11 +1680,13 @@ function sameSecret_(given, saved) {
   }
 
   /* 자동 점검용 — 화면에서 쓰는 것과 같은 계산을 밖에서 확인할 수 있게 (개인정보 없음) */
+  function labelSvgForTest(order, sender, prefs) { return labelSvg(order || {}, sender || null, prefs || null); }
+
   window.EHLabel = {
     sha256Hex: sha256Hex,
-    labelSvg: function (order) { return labelSvg(order || {}); },
-    senderLabelSvg: function (sender) { return senderLabelSvg(sender || null); },
-    sheetSvg: sheetSvg,
+    labelSvg: labelSvgForTest,
+    senderLabelSvg: function (sender, prefs) { return senderLabelSvg(sender || null, prefs || null); },
+    sheetSvg: function (orders, sender, prefs) { return sheetSvg(orders || [], sender || null, prefs || null); },
     parseDelimited: parseDelimited,
     buildOrders: buildOrders,
     normOrderNo: normOrderNo,

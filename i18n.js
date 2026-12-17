@@ -93,8 +93,8 @@
       'ship.intl.fee': '문의 후 진행',
       'ship.intl.desc': '권수 제한 없음 · 포장·배송비는 이메일로 안내',
       'ship.need': '매거진을 1권 이상 담으면 고를 수 있습니다',
-      'ship.max': '{name} — {max}권까지만 고를 수 있습니다 (지금 {qty}권)',
-      'ship.off': '담은 권수가 {qty}권이 되어 {name}을(를) 쓸 수 없습니다. 다른 배송 방식을 골라 주세요.',
+      'ship.max': '{name} — {maxText}까지만 고를 수 있습니다 (지금 {qtyText})',
+      'ship.off': '담은 권수가 {qtyText}이 되어 {name}을(를) 쓸 수 없습니다. 다른 배송 방식을 골라 주세요.',
 
       'form.postcode': '우편번호',
       'form.postcodePh': '00000',
@@ -292,7 +292,7 @@
       'intl.note': '메일 앱이 열리지 않으면 hannah.yoo.hy@gmail.com 으로 직접 보내 주세요.',
       'intl.blocked': '해외우편은 사이트 주문서 대신 이메일로 진행합니다. 아래 안내를 확인해 주세요.',
       'intl.mailSubject': '해외우편 문의 — 《장, 장, 장.》 ({items})',
-      'intl.mailBody': '안녕하세요,\n해외우편으로 《장, 장, 장.》을 받고 싶습니다.\n\n[담은 매거진]\n{lines}\n총 {qty} · 상품금액 {subtotal}\n\n[배송 정보]\n받는 분 성함:\n배송 국가:\n주소 (영문):\n연락처:\n이메일:\n\n해외 포장·배송비와 결제 방법을 안내해 주세요.\n감사합니다.',
+      'intl.mailBody': '안녕하세요,\n해외우편으로 《장, 장, 장.》을 받고 싶습니다.\n\n[담은 매거진]\n{lines}\n{qty} · 상품금액 {subtotal}\n\n[배송 정보]\n받는 분 성함:\n배송 국가:\n주소 (영문):\n연락처:\n이메일:\n\n해외 포장·배송비와 결제 방법을 안내해 주세요.\n감사합니다.',
       'intl.itemLine': '· {name} ×{qty}',
     },
 
@@ -377,8 +377,8 @@
       'ship.intl.fee': 'Email inquiry',
       'ship.intl.desc': 'No limit · packaging & shipping quoted by email',
       'ship.need': 'Add at least one copy to choose a method',
-      'ship.max': '{name} — up to {max} copies only (you have {qty})',
-      'ship.off': 'With {qty} copies, {name} is no longer available. Please choose another method.',
+      'ship.max': '{name} — up to {maxText} only (you have {qtyText})',
+      'ship.off': 'With {qtyText}, {name} is no longer available. Please choose another method.',
 
       'form.postcode': 'Postcode',
       'form.postcodePh': '00000',
@@ -469,7 +469,7 @@
       'guide.step2': 'Transfer the total to <strong>Woori Bank 1002-758-265291</strong> (account holder Yoo Haena).',
       'guide.step3': 'Once the deposit is confirmed, orders are packed and shipped in order.',
       'guide.payHint': 'If the depositor name differs from the orderer, add it in the depositor field.',
-      'guide.saleK': '《Jang, Jang, Jang.》',
+      'guide.saleK': '《Wardrobes, Yards, Records》',
       'guide.saleV': '₩6,000',
       'guide.saleD': 'List ₩8,000 · per copy',
       'guide.saleHint': 'Mixing issues still applies the per-copy price.',
@@ -576,7 +576,7 @@
       'intl.note': 'If your mail app does not open, write to hannah.yoo.hy@gmail.com directly.',
       'intl.blocked': 'International orders are handled by email instead of this form. See the guide below.',
       'intl.mailSubject': 'International shipping inquiry — Wardrobes, Yards, Records ({items})',
-      'intl.mailBody': 'Hello,\nI would like to order Jang, Jang, Jang. with international shipping.\n\n[Issues]\n{lines}\nTotal {qty} · {subtotal}\n\n[Delivery details]\nName:\nCountry:\nAddress (in English):\nPhone:\nEmail:\n\nPlease let me know the international packaging and shipping rate and the payment options.\nThank you.',
+      'intl.mailBody': 'Hello,\nI would like to order Jang, Jang, Jang. with international shipping.\n\n[Issues]\n{lines}\n{qty} · {subtotal}\n\n[Delivery details]\nName:\nCountry:\nAddress (in English):\nPhone:\nEmail:\n\nPlease let me know the international packaging and shipping rate and the payment options.\nThank you.',
       'intl.itemLine': '· {name} ×{qty}',
     }
   };

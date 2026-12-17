@@ -24,6 +24,7 @@
   function t(key, vars) { return I18N.t(key, vars); }
   function isEn() { return I18N.lang() === 'en'; }
   function won(n) { return I18N.money(n); }
+  function copyCount(n) { return t('meta.copiesValue', { n: n }); }
   function bankName() { return isEn() ? (BANK.nameEn || BANK.name) : BANK.name; }
   function bankHolder() { return isEn() ? (BANK.holderEn || BANK.holder) : BANK.holder; }
   function bankLine() { return bankName() + ' ' + BANK.account; }
@@ -426,7 +427,10 @@
         if (qty < 1) {
           desc.textContent = t('ship.need');
         } else if (qty > ship.maxQty) {
-          desc.textContent = t('ship.max', { name: shipName(id), max: ship.maxQty, qty: qty });
+          desc.textContent = t('ship.max', {
+            name: shipName(id), max: ship.maxQty, qty: qty,
+            maxText: copyCount(ship.maxQty), qtyText: copyCount(qty)
+          });
         } else {
           desc.textContent = shipDesc(id);
         }
@@ -434,7 +438,7 @@
       label.classList.toggle('is-selected', current === id && !blocked);
       if (current === id && blocked) {
         if (qty > ship.maxQty) {
-          message = t('ship.off', { qty: qty, name: shipName(id) });
+          message = t('ship.off', { qty: qty, name: shipName(id), qtyText: copyCount(qty) });
         }
         if (input) input.checked = false;
         label.classList.remove('is-selected');
@@ -494,7 +498,7 @@
       return t('intl.itemLine', { name: productLabel(p), qty: cart[p.id] });
     }).join('\n');
     var subject = t('intl.mailSubject', {
-      items: items.map(function (p) { return productLabel(p) + ' ×' + cart[p.id]; }).join(', ')
+      items: items.map(function (p) { return productTitle(p) + ' ×' + cart[p.id]; }).join(', ')
     });
     var body = t('intl.mailBody', {
       lines: lines,

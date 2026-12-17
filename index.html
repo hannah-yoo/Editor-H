@@ -125,7 +125,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="order-title" class="section-title" data-i18n="order.title">주문서</h2>
-        <p class="section-note" data-i18n-html="order.note">금액과 계좌를 확인해 <strong>먼저 입금</strong>한 뒤 주문서를 보내 주세요. 주문번호가 발급되고, 입금이 확인되면 발송해요.</p>
+        <p class="section-note" data-pay-key="order.note" data-pay-key-intl="order.notePay" data-i18n-html="order.note">금액과 계좌를 확인해 <strong>먼저 입금</strong>한 뒤 주문서를 보내 주세요. 주문번호가 발급되고, 입금이 확인되면 발송해요.</p>
       </div>
 
       <div class="order-layout">
@@ -488,9 +488,11 @@
             <li data-pay-show="KRW"><span data-i18n-html="guide.step2"><strong>우리은행 1002-758-265291</strong> (예금주 유해나)로 총 결제금액을 입금해요.</span></li>
             <li data-pay-show="USD" hidden><span data-i18n-html="guide.step2Venmo">Venmo <strong>hannah.yoo.hy@gmail.com</strong>로 총 결제금액을 보내요.</span></li>
             <li data-pay-show="CNY" hidden><span data-i18n-html="guide.step2Alipay"><strong>支付宝</strong> QR을 스캔해 총 결제금액을 보내요.</span></li>
-            <li data-i18n-html="guide.step3">입금이 확인되면 주문 순서대로 포장해 발송해요.</li>
+            <li><span data-pay-key="guide.step3" data-pay-key-intl="guide.step3Pay" data-i18n-html="guide.step3">입금이 확인되면 주문 순서대로 포장해 발송해요.</span></li>
           </ol>
-          <p class="guide-hint" data-i18n="guide.payHint">입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.</p>
+          <p class="guide-hint" data-pay-show="KRW" data-i18n="guide.payHint">입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.</p>
+          <p class="guide-hint" data-pay-show="USD" data-i18n="bank.venmoHint" hidden>보내실 때 주문자명을 메모에 적어 주세요.</p>
+          <p class="guide-hint" data-pay-show="CNY" data-i18n="bank.alipayHint" hidden>支付宝 앱에서 QR을 스캔해 보내 주세요.</p>
 
           <!-- 해외 결제 — Venmo · 支付宝 (누르면 상세가 열립니다) -->
           <div class="pay-methods" data-pay-methods>

@@ -23,8 +23,8 @@
   --accent: #A8321F;       /* 벽돌색 포인트 (스토어 오픈 기념 배지) */
   --sale: #EFE9DE;
   --white: #FAF8F4;        /* 카드 표면 — 소프트 화이트 */
-  --max: 1440px;
-  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1180px;
+  --gutter: clamp(18px, 4vw, 40px);
   --header-h: 64px;
   --font: 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans',
           'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
@@ -411,7 +411,7 @@ h1, h2, h3, h4 {
   color: var(--ink-soft);
 }
 .hero-lede {
-  max-width: 42em;
+  max-width: none;
   font-size: clamp(15px, 1.5vw, 17px);
   color: var(--ink-soft);
   line-height: 1.72;
@@ -501,8 +501,8 @@ h1, h2, h3, h4 {
 @media (min-width: 600px) {
   .product-grid { gap: clamp(16px, 2.4vw, 30px); }
 }
-@media (min-width: 1024px) {
-  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 1040px) {
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .card {

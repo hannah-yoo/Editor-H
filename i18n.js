@@ -55,6 +55,7 @@
 
       'order.title': '주문서',
       'order.note': '금액과 계좌를 확인해 <strong>먼저 입금</strong>한 뒤 주문서를 보내 주세요. 주문번호가 발급되고, 입금이 확인되면 발송해요.',
+      'order.notePay': '금액과 결제 수단을 확인해 <strong>먼저 결제</strong>한 뒤 주문서를 보내 주세요. 주문번호가 발급되고, 결제가 확인되면 발송해요.',
 
       'summary.title': '주문 요약',
       'summary.empty': '아직 담은 매거진이 없어요.',
@@ -216,6 +217,7 @@
       'guide.step2Venmo': 'Venmo <strong>hannah.yoo.hy@gmail.com</strong>로 총 결제금액을 보내요.',
       'guide.step2Alipay': '<strong>支付宝</strong> QR을 스캔해 총 결제금액을 보내요.',
       'guide.step3': '입금이 확인되면 주문 순서대로 포장해 발송해요.',
+      'guide.step3Pay': '결제가 확인되면 주문 순서대로 포장해 발송해요.',
       'guide.payHint': '입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.',
       'guide.saleK': '장, 장, 장.',
       'guide.saleV': '<span class="money" data-krw="6000">6,000원</span>',
@@ -401,6 +403,7 @@
 
       'order.title': 'Order Form',
       'order.note': 'Check the amount and the account, <strong>transfer the payment first</strong>, then send the order form. You will get an order number, and we ship once the deposit is confirmed.',
+      'order.notePay': 'Check the amount and the payment method, <strong>send the payment first</strong>, then send the order form. You will get an order number, and we ship once the payment is confirmed.',
 
       'summary.title': 'Order Summary',
       'summary.empty': 'No magazines added yet.',
@@ -562,6 +565,7 @@
       'guide.step2Venmo': 'Send the total to Venmo <strong>hannah.yoo.hy@gmail.com</strong>.',
       'guide.step2Alipay': 'Scan the <strong>支付宝</strong> QR below and send the total.',
       'guide.step3': 'Once the deposit is confirmed, orders are packed and shipped in order.',
+      'guide.step3Pay': 'Once the payment is confirmed, orders are packed and shipped in order.',
       'guide.payHint': 'If the depositor name differs from the orderer, add it in the depositor field.',
       'guide.saleK': 'Wardrobes, Yards, Records',
       'guide.saleV': '<span class="money" data-krw="6000">₩6,000</span>',
@@ -746,6 +750,7 @@
 
       'order.title': '订单',
       'order.note': '请核对金额和账户后<strong>先完成汇款</strong>，再提交订单。系统会发放订单号，确认到款后将安排寄出。',
+      'order.notePay': '请核对金额和支付方式后<strong>先完成付款</strong>，再提交订单。系统会发放订单号，确认付款后将安排寄出。',
 
       'summary.title': '订单汇总',
       'summary.empty': '还没有加入杂志。',
@@ -907,6 +912,7 @@
       'guide.step2Venmo': '通过 Venmo <strong>hannah.yoo.hy@gmail.com</strong> 支付应付总额。',
       'guide.step2Alipay': '扫描下方<strong>支付宝</strong>二维码支付应付总额。',
       'guide.step3': '确认到款后，将按订单顺序包装寄出。',
+      'guide.step3Pay': '确认付款后，将按订单顺序包装寄出。',
       'guide.payHint': '如汇款人姓名与订户不同，请填写订单中的汇款人姓名一栏。',
       'guide.saleK': '藏, 场, 状.',
       'guide.saleV': '<span class="money" data-krw="6000">₩6,000</span>',
@@ -1091,6 +1097,7 @@
 
       'order.title': '注文フォーム',
       'order.note': '金額と口座をご確認のうえ<strong>先にご入金</strong>いただき、注文フォームを送信してください。注文番号が発行され、入金確認後に発送します。',
+      'order.notePay': '金額とお支払い方法をご確認のうえ<strong>先にお支払い</strong>いただき、注文フォームを送信してください。注文番号が発行され、お支払い確認後に発送します。',
 
       'summary.title': '注文内容',
       'summary.empty': 'まだマガジンが入っていません。',
@@ -1252,6 +1259,7 @@
       'guide.step2Venmo': 'Venmo <strong>hannah.yoo.hy@gmail.com</strong> へ合計金額をお送りください。',
       'guide.step2Alipay': '下の<strong>支付宝</strong> QR を読み取って合計金額をお送りください。',
       'guide.step3': '入金確認後、ご注文順に梱包して発送します。',
+      'guide.step3Pay': 'お支払い確認後、ご注文順に梱包して発送します。',
       'guide.payHint': '振込人名義が注文者と異なる場合は、注文フォームの振込人名義欄にご記入ください。',
       'guide.saleK': '蔵, 場, 状.',
       'guide.saleV': '<span class="money" data-krw="6000">₩6,000</span>',

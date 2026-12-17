@@ -1471,8 +1471,9 @@
         return lookupApiMode;
       })
       .catch(function () {
-        /* 확인에 실패해도 개인정보를 주소창에 남기지 않도록 POST 를 씁니다 */
-        lookupApiMode = 'post';
+        /* 확인도 실패하면 아무 것도 보내지 않습니다 — 예전 서버에 조회 본문이
+           주문으로 기록되는 일을 막고, 주소창에도 개인정보를 남기지 않습니다. */
+        lookupApiMode = 'off';
         return lookupApiMode;
       });
   }
@@ -1491,6 +1492,10 @@
     function fail() { once(null); }
 
     detectLookupApi().then(function (mode) {
+      if (mode !== 'post' && mode !== 'get') {
+        done(lookupLocalOrders(q), lookupLocalInquiries(q), t('lookup.noteFail'));
+        return;
+      }
       var request = mode === 'post' ? postLookup(q) : getLookupLegacy(q);
       return request.then(once).catch(fail);
     }).catch(fail);

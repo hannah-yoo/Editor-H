@@ -464,12 +464,70 @@
 
   function grandTotal() { return payableItems() + shippingFee(); }
 
+  function cartDistinctSchedules() {
+    var seen = {};
+    var list = [];
+    Object.keys(cart).forEach(function (id) {
+      if ((cart[id] || 0) <= 0) return;
+      var p = productById(id);
+      if (p && p.schedule && !seen[p.schedule]) {
+        seen[p.schedule] = true;
+        list.push(p.schedule);
+      }
+    });
+    return list;
+  }
+
+  function latestScheduleDateLabel(schedules) {
+    var order = { jan1: 1, jan17: 2 };
+    var latest = schedules[0] || '';
+    schedules.forEach(function (s) {
+      if ((order[s] || 0) >= (order[latest] || 0)) latest = s;
+    });
+    if (latest === 'jan17') return t('shipMix.dateJan17');
+    if (latest === 'jan1') return t('shipMix.dateJan1');
+    return latest;
+  }
+
+  function openShipMixModal(schedules) {
+    var dlg = els.shipMixModal;
+    if (!dlg) return;
+    if (els.shipMixLede) {
+      els.shipMixLede.textContent = t('shipMix.lede', { date: latestScheduleDateLabel(schedules) });
+    }
+    try {
+      if (typeof dlg.showModal === 'function') {
+        if (!dlg.open) dlg.showModal();
+      } else {
+        dlg.setAttribute('open', '');
+      }
+    } catch (e) {
+      dlg.setAttribute('open', '');
+    }
+  }
+
+  function closeShipMixModal() {
+    var dlg = els.shipMixModal;
+    if (!dlg) return;
+    try {
+      if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+      else dlg.removeAttribute('open');
+    } catch (e) {
+      dlg.removeAttribute('open');
+    }
+  }
+
   function setQty(id, qty) {
     var picked = productById(id);
     if (!picked || picked.comingSoon) return;  /* 발간 예정 권호는 담기지 않습니다 */
+    var hadMixed = cartDistinctSchedules().length > 1;
     var next = Math.max(0, Math.min(99, qty));
     if (next === 0) delete cart[id]; else cart[id] = next;
     updateAll();
+    var nowSchedules = cartDistinctSchedules();
+    if (!hadMixed && nowSchedules.length > 1) {
+      openShipMixModal(nowSchedules);
+    }
   }
 
   function updateAll() {
@@ -2038,6 +2096,8 @@
     els.postcodeModal = document.getElementById('postcode-modal');
     els.postcodeLayer = document.getElementById('postcode-layer');
     els.postcodeModalNote = document.getElementById('postcode-modal-note');
+    els.shipMixModal = document.getElementById('ship-mix-modal');
+    els.shipMixLede = document.getElementById('ship-mix-lede');
     els.cuStore = document.getElementById('cu-store');
     els.memo = document.getElementById('memo');
     els.agree = document.getElementById('agree');
@@ -2140,6 +2200,14 @@
       });
       els.postcodeModal.addEventListener('click', function (event) {
         if (event.target === els.postcodeModal) closeAddressSearch();
+      });
+    }
+    $$('[data-ship-mix-close]').forEach(function (node) {
+      node.addEventListener('click', closeShipMixModal);
+    });
+    if (els.shipMixModal) {
+      els.shipMixModal.addEventListener('click', function (event) {
+        if (event.target === els.shipMixModal) closeShipMixModal();
       });
     }
     I18N.onChange(function () {

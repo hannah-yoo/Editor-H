@@ -692,6 +692,19 @@
   </div>
 </dialog>
 
+<!-- 예판 발송일이 다른 권호를 함께 담았을 때 가장 늦은 예판일 기준 일괄 발송 안내 -->
+<dialog class="pay-prompt" id="ship-mix-modal" aria-labelledby="ship-mix-title" aria-describedby="ship-mix-lede">
+  <div class="pay-prompt-inner">
+    <button type="button" class="pay-prompt-close" data-ship-mix-close aria-label="닫기" data-i18n-aria="shipMix.close">×</button>
+    <p class="eyebrow">PRE-ORDER · SHIPPING</p>
+    <h2 id="ship-mix-title" data-i18n="shipMix.title">가장 늦은 예판일에 맞춰 함께 발송돼요</h2>
+    <p class="pay-prompt-lede" id="ship-mix-lede" data-i18n="shipMix.lede">발송 예정일이 다른 권호를 함께 담으셨어요. 한 번에 묶어 가장 늦은 예판 발송일({date})에 맞춰 일괄 발송됩니다.</p>
+    <div class="pay-prompt-actions">
+      <button type="button" class="pay-prompt-btn pay-prompt-switch" data-ship-mix-close data-i18n="shipMix.ok">확인</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="inquiry" class="inquiry" aria-labelledby="inquiry-title">
   <div class="inquiry-inner">
     <button type="button" class="inquiry-close" data-inquiry-close aria-label="문의 창 닫기" data-i18n-aria="inquiry.ariaClose">×</button>

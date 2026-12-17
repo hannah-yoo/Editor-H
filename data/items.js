@@ -17,6 +17,8 @@
      originalPrice 정가 (원, 취소선으로 표시)
      images        미리보기 이미지 경로 목록 (2초마다 자동으로 넘어갑니다)
      cover         이미지가 없을 때 보여 줄 글자 표지 (images가 비어 있을 때만 사용)
+     en            영문 페이지(?lang=en)에서 쓸 값. 비워 두면 위 한글 값이 그대로 쓰입니다.
+                   en: { series, title, description, cover: { title, sub, note } }
    ========================================================================== */
 
 window.STORE_ITEMS = [
@@ -33,7 +35,12 @@ window.STORE_ITEMS = [
       'assets/items/jang-1/03.webp',
       'assets/items/jang-1/04.webp',
       'assets/items/jang-1/05.webp'
-    ]
+    ],
+    en: {
+      series: '《Jang, Jang, Jang.》',
+      title: 'Issue 01',
+      description: '5 preview pages · advances automatically every 2 seconds.'
+    }
   },
   {
     id: 'jang-2',
@@ -48,7 +55,12 @@ window.STORE_ITEMS = [
       'assets/items/jang-2/03.webp',
       'assets/items/jang-2/04.webp',
       'assets/items/jang-2/05.webp'
-    ]
+    ],
+    en: {
+      series: '《Jang, Jang, Jang.》',
+      title: 'Issue 02',
+      description: '5 preview pages · advances automatically every 2 seconds.'
+    }
   },
   {
     id: 'jang-3',
@@ -63,7 +75,12 @@ window.STORE_ITEMS = [
       'assets/items/jang-3/03.webp',
       'assets/items/jang-3/04.webp',
       'assets/items/jang-3/05.webp'
-    ]
+    ],
+    en: {
+      series: '《Jang, Jang, Jang.》',
+      title: 'Issue 03',
+      description: '5 preview pages · advances automatically every 2 seconds.'
+    }
   },
   {
     id: 'jang-4',
@@ -81,6 +98,16 @@ window.STORE_ITEMS = [
       title: '장, 장, 장.',
       sub: '제4권호',
       note: '표지 이미지 준비 중'
+    },
+    en: {
+      series: '《Jang, Jang, Jang.》',
+      title: 'Issue 04',
+      description: 'Cover coming soon · previews will follow.',
+      cover: {
+        title: 'Jang, Jang, Jang.',
+        sub: 'Issue 04',
+        note: 'Cover coming soon'
+      }
     }
   },
   {
@@ -102,6 +129,15 @@ window.STORE_ITEMS = [
       title: '내가 믿지 못한\n푸른 것들',
       sub: '',
       note: '표지 이미지 준비 중'
+    },
+    en: {
+      series: '《Blue Things I Couldn’t Believe》',
+      title: '',
+      description: 'Cover coming soon · it will take this place once the cover is ready.',
+      cover: {
+        title: 'Blue Things\nI Couldn’t Believe',
+        note: 'Cover coming soon'
+      }
     }
   }
 ];

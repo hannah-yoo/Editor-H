@@ -4,6 +4,8 @@
 HTML · CSS · JavaScript만 쓰는 정적 사이트라서 빌드 없이 고치고 `git push`만 하면 반영됩니다.
 
 - 사이트: https://hannah-yoo.github.io/Editor-H/
+- 영문 사이트: https://hannah-yoo.github.io/Editor-H/?lang=en
+  (헤더 오른쪽 `KR / EN` 버튼으로도 바뀝니다. 영문으로 바꾸면 주소에 `?lang=en`이 붙어 그대로 공유할 수 있습니다.)
 - 주문 기록: 구글 시트 **인디 잡지 주문 관리**
   (`판매내역` 탭에 주문이 쌓이고, `재고관리` 탭에서 권호별 재고를 관리합니다)
 
@@ -13,7 +15,8 @@ HTML · CSS · JavaScript만 쓰는 정적 사이트라서 빌드 없이 고치�
 | --- | --- |
 | `index.html` | 페이지 구조와 주문서 양식 |
 | `styles.css` | 디자인 (전체 글꼴은 본고딕 Noto Sans) |
-| `data/items.js` | **상품 목록** — 이름·가격·이미지·설명 |
+| `i18n.js` | **한국어 / English 문구 사전**과 `KR / EN` 전환 (`?lang=en`) |
+| `data/items.js` | **상품 목록** — 이름·가격·이미지·설명 (영문 값은 `en:`) |
 | `app.js` | 미리보기 슬라이드쇼, 배송 규칙, 주문서 전송, 비회원 조회 |
 | `config.js` | 계좌·문의처, Apps Script 주소 |
 | `assets/items/<아이디>/` | 상품별 미리보기 이미지 (01.webp, 02.webp …) |
@@ -41,7 +44,12 @@ assets/items/새-아이디/
   description: '미리보기 2장.',
   price: 6000,                    // 연말 세일가
   originalPrice: 8000,            // 정가 (취소선)
-  images: ['assets/items/새-아이디/01.webp', 'assets/items/새-아이디/02.webp']
+  images: ['assets/items/새-아이디/01.webp', 'assets/items/새-아이디/02.webp'],
+  en: {                           // 영문 페이지에서 쓸 값 (비워 두면 한글 값이 그대로 나옵니다)
+    series: '《Magazine Name》',
+    title: 'Issue 05',
+    description: '2 preview pages.'
+  }
 }
 ```
 
@@ -65,17 +73,38 @@ assets/items/새-아이디/
 `data/items.js`만 고치면 됩니다. `price`(세일가), `originalPrice`(정가), `images`(미리보기)를 바꾸면 사이트 전체에 반영됩니다.
 
 ### 배송비 · 권수 제한
-`app.js`의 `SHIPPING`에서 고칩니다.
+`app.js`의 `SHIPPING`에서 고칩니다. (화면에 보이는 이름은 `i18n.js`의 `ship.*` 문구)
 
 ```js
 var SHIPPING = {
-  post:       { label: '일반우편',   fee: 1200, maxQty: 1 },        // 1권까지만
-  registered: { label: '준등기',     fee: 1800, maxQty: 3 },        // 3권까지
-  cu:         { label: 'CU끼리택배', fee: 1800, maxQty: Infinity }  // 권수 제한 없음
+  post:       { fee: 1200, maxQty: 1 },        // 일반우편 — 1권까지만
+  registered: { fee: 1800, maxQty: 3 },        // 준등기 — 3권까지
+  cu:         { fee: 1800, maxQty: Infinity }, // CU끼리택배 — 권수 제한 없음
+  intl:       { fee: 0,    maxQty: Infinity }  // 해외우편 — 이메일 문의 (주문서 접수 없음)
 };
 ```
 
 담은 권수가 제한을 넘으면 그 배송 방식은 자동으로 선택할 수 없게 바뀝니다.
+
+## 해외우편 (International Shipping)
+
+배송 방식에서 **해외우편**을 고르면 국내 주소·무통장입금·주문서 보내기 칸이 모두 숨겨집니다.
+(해외 주문이 국내 원화 주문으로 잘못 접수되지 않게 하려는 장치입니다.)
+
+대신 **해외우편 안내 상자**가 나옵니다.
+
+- 담은 권호와 수량·상품금액이 그대로 보입니다.
+- **이메일 복사** 버튼 — `hannah.yoo.hy@gmail.com` 을 한 번에 복사 (복사되면 버튼 글자가 `복사됨`으로 바뀝니다).
+- **메일 앱으로 열기** 버튼 — `mailto:` 로 메일 앱을 열고, 제목과 본문에 담은 권호·수량·상품금액을 미리 채워 둡니다.
+  받는 분은 배송 국가·주소만 적어 보내면 됩니다.
+- 해외 주문은 사이트 주문서로 접수되지 않으므로 구글 시트에 쌓이지 않고, 메일로 받은 내용을 보고 직접 안내합니다.
+
+## 영문 버전 (KR / EN)
+
+- 헤더 오른쪽 **KR / EN** 버튼으로 언어를 바꿉니다. `?lang=en` 주소로 바로 영문 페이지를 열 수도 있습니다.
+- 영문으로 바꾸면 주소에 `?lang=en` 이 붙고, 그 주소를 그대로 공유하면 받는 사람도 영문으로 열립니다.
+- 문구는 모두 `i18n.js` 의 `ko` / `en` 사전에 있습니다. 문구를 고칠 때는 같은 key 를 양쪽에서 함께 고치세요.
+- 상품 이름·설명의 영문 값은 `data/items.js` 의 `en:` 에 넣습니다.
 
 ### 계좌 · 문의처
 `config.js`에서 고칩니다.
@@ -163,5 +192,6 @@ var SHIPPING = {
 
 - 주문 완료 화면의 **주문 내용 복사** 버튼으로 주문 내용을 복사해
   이메일로 보낼 수 있습니다. (Apps Script 연결 전에도 사용 가능)
-- 글꼴은 본고딕(Noto Sans KR/SC/TC)만 사용합니다. 한자 欌 · 場 · 狀도 같은 글꼴로 보입니다.
+- 글꼴은 본고딕(Noto Sans / Noto Sans KR·SC·TC)만 사용합니다. 한자 欌 · 場 · 狀도 같은 글꼴로 보입니다.
+  영문 페이지도 같은 본고딕 계열에 라틴 문자 기준 커닝·자간을 따로 잡아 두었습니다.
 - 문의: hannah.yoo.hy@gmail.com · 홍보용 인스타그램 [@hannah.yoo.hy](https://instagram.com/hannah.yoo.hy)

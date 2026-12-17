@@ -12,8 +12,10 @@ window.STORE_CONFIG = {
   /* 무통장입금 계좌 */
   BANK: {
     name: '우리은행',
+    nameEn: 'Woori Bank',
     account: '1002-758-265291',
-    holder: '유해나'
+    holder: '유해나',
+    holderEn: 'Yoo Haena'
   },
 
   /* 문의처 */

@@ -4,57 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에디터 H 스토어 — 독립 매거진 《장, 장, 장.》</title>
-<meta name="description" content="독립 매거진 《장, 장, 장.》 제1–4권호를 연말 세일 가격으로 보내드립니다. 무통장입금 주문.">
+<meta name="description" content="독립 매거진 《장, 장, 장.》 제1–4권호를 연말 세일 가격으로 보내드립니다. 국내는 무통장입금, 해외는 이메일 문의로 주문합니다.">
 <meta name="theme-color" content="#fbf9f4">
 <meta property="og:title" content="에디터 H 스토어">
 <meta property="og:description" content="독립 매거진 《장, 장, 장.》 제1–4권호 — 연말 세일">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#shop">본문으로 바로 가기</a>
+<a class="skip-link" href="#shop" data-i18n="a11y.skip">본문으로 바로 가기</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top">
-      <span class="brand-name">에디터 H 스토어</span>
-      <span class="brand-sub">EDITOR H STORE</span>
+    <a class="brand" href="#top" data-i18n-aria="a11y.brand">
+      <span class="brand-name" data-i18n="brand.name">에디터 H 스토어</span>
+      <span class="brand-sub" data-i18n="brand.sub">EDITOR H STORE</span>
     </a>
-    <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="#shop">매거진</a>
-      <a href="#order">주문서</a>
-      <a href="#lookup">주문·문의</a>
-      <a href="#guide">주문 안내</a>
-      <button type="button" class="nav-btn" data-inquiry-open>문의</button>
-    </nav>
+    <div class="header-tools">
+      <nav class="site-nav" aria-label="주요 메뉴" data-i18n-aria="a11y.nav">
+        <a href="#shop" data-i18n="nav.magazine">매거진</a>
+        <a href="#order" data-i18n="nav.order">주문서</a>
+        <a href="#lookup" data-i18n="nav.lookup">주문·문의</a>
+        <a href="#guide" data-i18n="nav.guide">주문 안내</a>
+        <button type="button" class="nav-btn" data-inquiry-open data-i18n="nav.inquiry">문의</button>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="언어 선택" data-i18n-aria="a11y.lang">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KR</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="eyebrow">INDEPENDENT MAGAZINE · 연말 세일</p>
-      <h1 class="hero-title">장롱 속 취향을,<br>마당으로.</h1>
-      <p class="hero-lede">
+      <p class="eyebrow" data-i18n="hero.eyebrow">INDEPENDENT MAGAZINE · 연말 세일</p>
+      <h1 class="hero-title" data-i18n-html="hero.title">장롱 속 취향을,<br>마당으로.</h1>
+      <p class="hero-lede" data-i18n="hero.lede">
         유별난 행동에도 저마다의 이야기가 있는 법. 장롱 장(欌), 마당 장(場), 문서 장(狀)을 쓰는
         독립 매거진 《장, 장, 장.》은 매 권호마다 장롱처럼 깊숙한 곳에 숨어있는 독특한 취향을
         발굴해 모두가 보는 마당으로 끌어낸 뒤 문서화한다.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-ink" href="#shop">매거진 보기</a>
-        <a class="btn btn-line" href="#guide">배송·입금 안내</a>
+        <a class="btn btn-ink" href="#shop" data-i18n="hero.cta1">매거진 보기</a>
+        <a class="btn btn-line" href="#guide" data-i18n="hero.cta2">배송·입금 안내</a>
       </div>
       <dl class="hero-facts">
         <div>
-          <dt>세일 가격</dt>
-          <dd>《장, 장, 장.》 제1~4권호 · 권당 6,000원 (정가 8,000원)</dd>
+          <dt data-i18n="hero.priceLabel">세일 가격</dt>
+          <dd data-i18n="hero.price">《장, 장, 장.》 제1~4권호 · 권당 6,000원 (정가 8,000원)</dd>
         </div>
         <div>
-          <dt>입금 계좌</dt>
-          <dd>우리은행 1002-758-265291 (예금주 유해나)</dd>
+          <dt data-i18n="hero.bankLabel">입금 계좌</dt>
+          <dd data-i18n="hero.bank">우리은행 1002-758-265291 (예금주 유해나)</dd>
         </div>
       </dl>
     </div>
@@ -63,12 +72,12 @@
   <section id="shop" class="section" aria-labelledby="shop-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="shop-title" class="section-title">매거진</h2>
-        <p class="section-note">권호별로 수량을 담아 주세요. 담은 수량에 따라 고를 수 있는 배송 방식이 달라집니다.</p>
+        <h2 id="shop-title" class="section-title" data-i18n="shop.title">매거진</h2>
+        <p class="section-note" data-i18n="shop.note">권호별로 수량을 담아 주세요. 담은 수량에 따라 고를 수 있는 배송 방식이 달라집니다.</p>
       </div>
       <div id="product-grid" class="product-grid" aria-live="polite"></div>
       <noscript>
-        <p class="notice notice-line">주문서를 사용하려면 브라우저에서 자바스크립트를 켜 주세요. 문의: <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a></p>
+        <p class="notice notice-line" data-i18n-html="shop.noscript">주문서를 사용하려면 브라우저에서 자바스크립트를 켜 주세요. 문의: <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a></p>
       </noscript>
     </div>
   </section>
@@ -76,69 +85,69 @@
   <section id="order" class="section section-order" aria-labelledby="order-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="order-title" class="section-title">주문서</h2>
-        <p class="section-note">금액과 계좌를 확인해 <strong>먼저 입금</strong>한 뒤 주문서를 보내 주세요. 주문번호가 발급되고, 입금이 확인되면 발송됩니다.</p>
+        <h2 id="order-title" class="section-title" data-i18n="order.title">주문서</h2>
+        <p class="section-note" data-i18n-html="order.note">금액과 계좌를 확인해 <strong>먼저 입금</strong>한 뒤 주문서를 보내 주세요. 주문번호가 발급되고, 입금이 확인되면 발송됩니다.</p>
       </div>
 
       <div class="order-layout">
         <aside class="order-aside" aria-labelledby="summary-title">
           <div class="panel">
-            <h3 id="summary-title" class="panel-title">주문 요약</h3>
+            <h3 id="summary-title" class="panel-title" data-i18n="summary.title">주문 요약</h3>
             <ul id="summary-items" class="summary-items">
-              <li class="summary-empty">아직 담은 매거진이 없습니다.</li>
+              <li class="summary-empty" data-i18n="summary.empty">아직 담은 매거진이 없습니다.</li>
             </ul>
             <div class="summary-rows">
-              <div class="summary-row"><span>상품금액</span><span id="sum-subtotal">0원</span></div>
-              <div class="summary-row"><span>배송비</span><span id="sum-shipping">0원</span></div>
-              <div class="summary-row summary-total"><span>총 결제금액</span><span id="sum-total">0원</span></div>
+              <div class="summary-row"><span data-i18n="summary.subtotal">상품금액</span><span id="sum-subtotal">0원</span></div>
+              <div class="summary-row"><span data-i18n="summary.shipping">배송비</span><span id="sum-shipping">0원</span></div>
+              <div class="summary-row summary-total"><span data-i18n="summary.total">총 결제금액</span><span id="sum-total">0원</span></div>
             </div>
-            <p class="summary-count">총 <span id="sum-qty">0</span>권</p>
+            <p class="summary-count" id="sum-count">총 0권</p>
           </div>
 
-          <div class="panel panel-bank">
-            <h3 class="panel-title">무통장입금</h3>
+          <div class="panel panel-bank" id="bank-panel" data-domestic>
+            <h3 class="panel-title" data-i18n="bank.title">무통장입금</h3>
             <p class="bank-name"><span id="bank-label">우리은행</span></p>
             <p class="bank-account">
               <span id="bank-account">1002-758-265291</span>
-              <button type="button" class="copy-btn" data-copy-target="bank-account" aria-label="계좌번호 복사">복사</button>
+              <button type="button" class="copy-btn" data-copy-target="bank-account" aria-label="계좌번호 복사" data-i18n-aria="form.copyAccount" data-i18n="ui.copy">복사</button>
             </p>
-            <p class="bank-holder">예금주 <span id="bank-holder">유해나</span></p>
-            <p class="bank-hint">입금자명이 주문자명과 다르면 주문서에 적어 주세요.</p>
+            <p class="bank-holder"><span data-i18n="bank.holder">예금주</span> <span id="bank-holder">유해나</span></p>
+            <p class="bank-hint" data-i18n="bank.hint">입금자명이 주문자명과 다르면 주문서에 적어 주세요.</p>
           </div>
         </aside>
 
         <form id="order-form" class="order-form" novalidate>
           <fieldset class="fieldset">
-            <legend class="fieldset-title"><span class="fieldset-num">01</span> 주문자 정보</legend>
+            <legend class="fieldset-title"><span class="fieldset-num">01</span> <span data-i18n="form.orderer">주문자 정보</span></legend>
             <div class="field-grid">
               <div class="field">
-                <label for="name">주문자명 <span class="req">필수</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" required placeholder="이름">
+                <label for="name"><span data-i18n="form.name">주문자명</span> <span class="req" data-i18n="form.required">필수</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required placeholder="이름" data-i18n-ph="form.namePh">
                 <p class="error" id="err-name" hidden></p>
               </div>
               <div class="field">
-                <label for="phone">연락처 <span class="req">필수</span></label>
-                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="010-0000-0000">
+                <label for="phone"><span data-i18n="form.phone">연락처</span> <span class="req" data-i18n="form.required">필수</span></label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="010-0000-0000" data-i18n-ph="form.phonePh">
                 <p class="error" id="err-phone" hidden></p>
               </div>
               <div class="field">
-                <label for="email">이메일 <span class="opt">선택</span></label>
-                <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@mail.com">
+                <label for="email"><span data-i18n="form.email">이메일</span> <span class="opt" data-i18n="form.optional">선택</span></label>
+                <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@mail.com" data-i18n-ph="form.emailPh">
                 <p class="error" id="err-email" hidden></p>
               </div>
             </div>
           </fieldset>
 
           <fieldset class="fieldset">
-            <legend class="fieldset-title"><span class="fieldset-num">02</span> 배송 방식</legend>
-            <p class="fieldset-note" id="shipping-note">담은 수량에 따라 고를 수 있는 방식이 달라집니다.</p>
+            <legend class="fieldset-title"><span class="fieldset-num">02</span> <span data-i18n="form.shipTitle">배송 방식</span></legend>
+            <p class="fieldset-note" id="shipping-note" data-i18n="form.shipNote">담은 수량에 따라 고를 수 있는 방식이 달라집니다.</p>
             <div class="ship-options" role="radiogroup" aria-labelledby="shipping-note">
               <label class="ship-option" data-ship="post">
                 <input type="radio" name="shipping" value="post">
                 <span class="ship-inner">
                   <span class="ship-line">
-                    <span class="ship-name">일반우편</span>
-                    <span class="ship-fee">1,200원</span>
+                    <span class="ship-name" data-i18n="ship.post.name">일반우편</span>
+                    <span class="ship-fee" data-i18n="ship.post.fee">1,200원</span>
                   </span>
                   <span class="ship-desc" data-desc>추적 불가 · 1권까지만 선택할 수 있습니다</span>
                 </span>
@@ -147,8 +156,8 @@
                 <input type="radio" name="shipping" value="registered">
                 <span class="ship-inner">
                   <span class="ship-line">
-                    <span class="ship-name">준등기</span>
-                    <span class="ship-fee">1,800원</span>
+                    <span class="ship-name" data-i18n="ship.registered.name">준등기</span>
+                    <span class="ship-fee" data-i18n="ship.registered.fee">1,800원</span>
                   </span>
                   <span class="ship-desc" data-desc>추적 가능 · 3권까지 선택할 수 있습니다</span>
                 </span>
@@ -157,10 +166,20 @@
                 <input type="radio" name="shipping" value="cu">
                 <span class="ship-inner">
                   <span class="ship-line">
-                    <span class="ship-name">CU끼리택배</span>
-                    <span class="ship-fee">1,800원</span>
+                    <span class="ship-name" data-i18n="ship.cu.name">CU끼리택배</span>
+                    <span class="ship-fee" data-i18n="ship.cu.fee">1,800원</span>
                   </span>
                   <span class="ship-desc" data-desc>권수 제한 없음 · 받으실 CU 지점으로 배송</span>
+                </span>
+              </label>
+              <label class="ship-option ship-option-intl" data-ship="intl">
+                <input type="radio" name="shipping" value="intl">
+                <span class="ship-inner">
+                  <span class="ship-line">
+                    <span class="ship-name" data-i18n="ship.intl.name">해외우편</span>
+                    <span class="ship-fee" data-i18n="ship.intl.fee">문의 후 진행</span>
+                  </span>
+                  <span class="ship-desc" data-desc>권수 제한 없음 · 배송비는 이메일로 안내</span>
                 </span>
               </label>
             </div>
@@ -169,16 +188,16 @@
             <div class="address-block" id="postal-fields" hidden>
               <div class="field-grid">
                 <div class="field field-postcode">
-                  <label for="postcode">우편번호 <span class="req">필수</span></label>
-                  <input id="postcode" name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000">
+                  <label for="postcode"><span data-i18n="form.postcode">우편번호</span> <span class="req" data-i18n="form.required">필수</span></label>
+                  <input id="postcode" name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000" data-i18n-ph="form.postcodePh">
                 </div>
                 <div class="field field-address">
-                  <label for="address">주소 <span class="req">필수</span></label>
-                  <input id="address" name="address" type="text" autocomplete="street-address" placeholder="도로명 주소">
+                  <label for="address"><span data-i18n="form.address">주소</span> <span class="req" data-i18n="form.required">필수</span></label>
+                  <input id="address" name="address" type="text" autocomplete="street-address" placeholder="도로명 주소" data-i18n-ph="form.addressPh">
                 </div>
                 <div class="field field-address2">
-                  <label for="address2">상세주소</label>
-                  <input id="address2" name="address2" type="text" autocomplete="address-line2" placeholder="동·호수 (있을 경우)">
+                  <label for="address2" data-i18n="form.address2">상세주소</label>
+                  <input id="address2" name="address2" type="text" autocomplete="address-line2" placeholder="동·호수 (있을 경우)" data-i18n-ph="form.address2Ph">
                 </div>
               </div>
               <p class="error" id="err-address" hidden></p>
@@ -186,46 +205,64 @@
 
             <div class="address-block" id="cu-fields" hidden>
               <div class="field">
-                <label for="cu-store">수령하실 CU 편의점 지점명 <span class="req">필수</span></label>
-                <input id="cu-store" name="cu-store" type="text" placeholder="예: CU 홍대점">
-                <p class="field-hint">받으실 지점 이름을 정확히 적어 주세요. 지점을 잘 모르면 가장 가까운 CU 지점명을 적어 주시면 확인 후 안내드립니다.</p>
+                <label for="cu-store"><span data-i18n="form.cuStore">수령하실 CU 편의점 지점명</span> <span class="req" data-i18n="form.required">필수</span></label>
+                <input id="cu-store" name="cu-store" type="text" placeholder="예: CU 홍대점" data-i18n-ph="form.cuStorePh">
+                <p class="field-hint" data-i18n="form.cuStoreHint">받으실 지점 이름을 정확히 적어 주세요. 지점을 잘 모르면 가장 가까운 CU 지점명을 적어 주시면 확인 후 안내드립니다.</p>
               </div>
               <p class="error" id="err-cu" hidden></p>
             </div>
           </fieldset>
 
-          <fieldset class="fieldset">
-            <legend class="fieldset-title"><span class="fieldset-num">03</span> 요청사항</legend>
+          <div class="intl-guide" id="intl-guide" hidden>
+            <p class="eyebrow" data-i18n="intl.eyebrow">INTERNATIONAL SHIPPING</p>
+            <h3 class="intl-title" data-i18n="intl.title">해외우편 (문의 후 진행)</h3>
+            <p class="intl-lede" data-i18n="intl.lede">해외 배송은 이메일로 문의해 주세요. 담은 권호와 수량을 함께 보내 주시면 해외 배송비와 결제 방법을 안내드립니다. 이 경우 국내 계좌이체 주문서는 쓰지 않습니다.</p>
+            <div class="intl-cart">
+              <p class="intl-cart-label" data-i18n="intl.cartLabel">담은 매거진</p>
+              <ul class="intl-cart-list" id="intl-cart-list"></ul>
+            </div>
+            <div class="intl-contact">
+              <p class="intl-email"><a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a></p>
+              <div class="intl-actions">
+                <button type="button" class="copy-btn copy-btn-line intl-copy" data-copy-text="hannah.yoo.hy@gmail.com" data-i18n="intl.copyEmail">이메일 복사</button>
+                <a class="btn btn-ink intl-mail" id="intl-mail-btn" href="mailto:hannah.yoo.hy@gmail.com" data-i18n="intl.sendEmail">메일 앱으로 열기</a>
+              </div>
+            </div>
+            <p class="intl-note" data-i18n="intl.note">메일 앱이 열리지 않으면 hannah.yoo.hy@gmail.com 으로 직접 보내 주세요.</p>
+          </div>
+
+          <fieldset class="fieldset" id="requests-fieldset" data-domestic>
+            <legend class="fieldset-title"><span class="fieldset-num">03</span> <span data-i18n="form.requestTitle">요청사항</span></legend>
             <div class="field">
-              <label for="memo">요청사항 <span class="opt">선택</span></label>
-              <textarea id="memo" name="memo" rows="3" placeholder="포장, 배송 관련 요청을 적어 주세요."></textarea>
+              <label for="memo"><span data-i18n="form.memo">요청사항</span> <span class="opt" data-i18n="form.optional">선택</span></label>
+              <textarea id="memo" name="memo" rows="3" placeholder="포장, 배송 관련 요청을 적어 주세요." data-i18n-ph="form.memoPh"></textarea>
             </div>
           </fieldset>
 
-          <fieldset class="fieldset fieldset-pay">
-            <legend class="fieldset-title"><span class="fieldset-num">04</span> 입금 확인</legend>
+          <fieldset class="fieldset fieldset-pay" id="pay-fieldset" data-domestic>
+            <legend class="fieldset-title"><span class="fieldset-num">04</span> <span data-i18n="form.payTitle">입금 확인</span></legend>
             <div class="pay-box">
               <div class="pay-amount-row">
-                <span class="pay-label">입금하실 금액</span>
+                <span class="pay-label" data-i18n="form.payLabel">입금하실 금액</span>
                 <strong class="pay-amount" id="pay-total">0원</strong>
               </div>
               <p class="pay-breakdown" id="pay-breakdown">상품 0원 + 배송비 0원</p>
               <div class="pay-bank">
                 <span class="pay-bank-name" id="pay-bank">우리은행 1002-758-265291</span>
-                <span class="pay-bank-holder">예금주 유해나</span>
-                <button type="button" class="copy-btn copy-btn-line" data-copy-target="pay-bank">계좌번호 복사</button>
+                <span class="pay-bank-holder" data-i18n="form.payHolder">예금주 유해나</span>
+                <button type="button" class="copy-btn copy-btn-line" data-copy-target="pay-bank" data-i18n="form.copyAccount">계좌번호 복사</button>
               </div>
-              <p class="pay-note"><strong>위 계좌로 먼저 입금</strong>한 뒤 주문서를 보내 주세요.</p>
+              <p class="pay-note" data-i18n-html="form.payNote"><strong>위 계좌로 먼저 입금</strong>한 뒤 주문서를 보내 주세요.</p>
             </div>
 
             <div class="field-grid">
               <div class="field">
-                <label for="depositor">입금자명 <span class="req">필수</span></label>
-                <input id="depositor" name="depositor" type="text" autocomplete="off" placeholder="통장에 찍히는 이름">
+                <label for="depositor"><span data-i18n="form.depositor">입금자명</span> <span class="req" data-i18n="form.required">필수</span></label>
+                <input id="depositor" name="depositor" type="text" autocomplete="off" placeholder="통장에 찍히는 이름" data-i18n-ph="form.depositorPh">
                 <p class="error" id="err-depositor" hidden></p>
               </div>
               <div class="field">
-                <label for="deposit-date">입금일 <span class="req">필수</span></label>
+                <label for="deposit-date"><span data-i18n="form.depositDate">입금일</span> <span class="req" data-i18n="form.required">필수</span></label>
                 <input id="deposit-date" name="deposit-date" type="date">
                 <p class="error" id="err-deposit" hidden></p>
               </div>
@@ -233,16 +270,16 @@
 
             <label class="check check-pay">
               <input type="checkbox" id="agree" name="agree">
-              <span>위 계좌로 총 결제 금액 <strong id="agree-amount">0원</strong> 입금을 완료했습니다.</span>
+              <span><span data-i18n="form.agreePrefix">위 계좌로 총 결제 금액</span> <strong id="agree-amount">0원</strong> <span data-i18n="form.agreeSuffix">입금을 완료했습니다.</span></span>
             </label>
           </fieldset>
 
-          <div class="submit-block">
+          <div class="submit-block" id="submit-block" data-domestic>
             <p class="error" id="err-form" hidden role="alert"></p>
             <button type="submit" class="btn btn-ink btn-submit" id="submit-btn">
-              입금 완료 · 주문서 보내기 · <span id="submit-total">0원</span>
+              <span data-i18n="form.submitLabel">입금 완료 · 주문서 보내기</span> · <span id="submit-total">0원</span>
             </button>
-            <p class="submit-note">입금이 확인되면 주문 순서대로 포장해 발송합니다.</p>
+            <p class="submit-note" data-i18n="form.submitNote">입금이 확인되면 주문 순서대로 포장해 발송합니다.</p>
           </div>
         </form>
       </div>
@@ -252,42 +289,42 @@
   <section id="lookup" class="section section-lookup" aria-labelledby="lookup-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lookup-title" class="section-title">내 주문·문의 조회</h2>
-        <p class="section-note">회원가입 없이 주문 내역과 문의 답변을 확인할 수 있습니다. 이름과 확인 정보가 맞을 때만 보이고, 최근 글이 위에 나옵니다.</p>
+        <h2 id="lookup-title" class="section-title" data-i18n="lookup.title">내 주문·문의 조회</h2>
+        <p class="section-note" data-i18n="lookup.note">회원가입 없이 주문 내역과 문의 답변을 확인할 수 있습니다. 이름과 확인 정보가 맞을 때만 보이고, 최근 글이 위에 나옵니다.</p>
       </div>
 
       <div class="lookup-layout">
         <form id="lookup-form" class="lookup-form" novalidate>
           <div class="field-grid">
             <div class="field">
-              <label for="lookup-name">이름 <span class="req">필수</span></label>
-              <input id="lookup-name" name="lookup-name" type="text" autocomplete="name" placeholder="주문자명 또는 입금자명">
+              <label for="lookup-name"><span data-i18n="lookup.name">이름</span> <span class="req" data-i18n="form.required">필수</span></label>
+              <input id="lookup-name" name="lookup-name" type="text" autocomplete="name" placeholder="주문자명 또는 입금자명" data-i18n-ph="lookup.namePh">
             </div>
             <div class="field">
-              <label for="lookup-order">주문번호 / 문의번호 <span class="opt">선택</span></label>
+              <label for="lookup-order"><span data-i18n="lookup.code">주문번호 / 문의번호</span> <span class="opt" data-i18n="form.optional">선택</span></label>
               <input id="lookup-order" name="lookup-order" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EH-20261217-1234">
             </div>
             <div class="field">
-              <label for="lookup-phone">연락처 <span class="opt">선택</span></label>
-              <input id="lookup-phone" name="lookup-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000">
+              <label for="lookup-phone"><span data-i18n="lookup.phone">연락처</span> <span class="opt" data-i18n="form.optional">선택</span></label>
+              <input id="lookup-phone" name="lookup-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" data-i18n-ph="form.phonePh">
             </div>
             <div class="field">
-              <label for="lookup-email">이메일 <span class="opt">선택</span></label>
-              <input id="lookup-email" name="lookup-email" type="email" inputmode="email" autocomplete="off" placeholder="example@mail.com">
+              <label for="lookup-email"><span data-i18n="lookup.email">이메일</span> <span class="opt" data-i18n="form.optional">선택</span></label>
+              <input id="lookup-email" name="lookup-email" type="email" inputmode="email" autocomplete="off" placeholder="example@mail.com" data-i18n-ph="form.emailPh">
             </div>
             <div class="field">
-              <label for="lookup-date">주문일 / 입금예정일 <span class="opt">선택</span></label>
+              <label for="lookup-date"><span data-i18n="lookup.date">주문일 / 입금예정일</span> <span class="opt" data-i18n="form.optional">선택</span></label>
               <input id="lookup-date" name="lookup-date" type="date">
             </div>
           </div>
 
-          <p class="lookup-hint">이름과 함께 위 항목 중 <strong>하나 이상</strong>을 입력해 주세요. 입력한 정보가 일치하는 주문과 문의만 보여 줍니다.</p>
+          <p class="lookup-hint" data-i18n-html="lookup.hint">이름과 함께 위 항목 중 <strong>하나 이상</strong>을 입력해 주세요. 입력한 정보가 일치하는 주문과 문의만 보여 줍니다.</p>
           <p class="error" id="err-lookup" hidden role="alert"></p>
-          <button type="submit" class="btn btn-line lookup-submit" id="lookup-btn">조회하기</button>
+          <button type="submit" class="btn btn-line lookup-submit" id="lookup-btn" data-i18n="lookup.button">조회하기</button>
         </form>
 
         <div id="lookup-results" class="lookup-results" aria-live="polite">
-          <p class="lookup-empty">조회 결과가 여기에 표시됩니다.</p>
+          <p class="lookup-empty" data-i18n="lookup.initial">조회 결과가 여기에 표시됩니다.</p>
         </div>
       </div>
     </div>
@@ -296,33 +333,34 @@
   <section id="guide" class="section section-guide" aria-labelledby="guide-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="guide-title" class="section-title">주문 안내</h2>
+        <h2 id="guide-title" class="section-title" data-i18n="guide.title">주문 안내</h2>
       </div>
       <div class="guide-grid">
         <div class="guide-card">
-          <h3>배송 방식과 배송비</h3>
+          <h3 data-i18n="guide.shipTitle">배송 방식과 배송비</h3>
           <ul class="guide-list">
-            <li><span class="guide-k">일반우편</span><span class="guide-v">1,200원</span><span class="guide-d">추적 불가 · 1권까지만</span></li>
-            <li><span class="guide-k">준등기</span><span class="guide-v">1,800원</span><span class="guide-d">추적 가능 · 3권까지</span></li>
-            <li><span class="guide-k">CU끼리택배</span><span class="guide-v">1,800원</span><span class="guide-d">권수 제한 없음 · CU 지점 수령</span></li>
+            <li><span class="guide-k" data-i18n="guide.postK">일반우편</span><span class="guide-v" data-i18n="guide.postV">1,200원</span><span class="guide-d" data-i18n="guide.postD">추적 불가 · 1권까지만</span></li>
+            <li><span class="guide-k" data-i18n="guide.regK">준등기</span><span class="guide-v" data-i18n="guide.regV">1,800원</span><span class="guide-d" data-i18n="guide.regD">추적 가능 · 3권까지</span></li>
+            <li><span class="guide-k" data-i18n="guide.cuK">CU끼리택배</span><span class="guide-v" data-i18n="guide.cuV">1,800원</span><span class="guide-d" data-i18n="guide.cuD">권수 제한 없음 · CU 지점 수령</span></li>
+            <li><span class="guide-k" data-i18n="guide.intlK">해외우편</span><span class="guide-v" data-i18n="guide.intlV">문의 후 진행</span><span class="guide-d" data-i18n="guide.intlD">해외 배송비·결제 방법은 이메일로 안내</span></li>
           </ul>
-          <p class="guide-hint">담은 권수가 방식을 넘어서면 그 방식은 선택할 수 없게 바뀝니다.</p>
+          <p class="guide-hint" data-i18n="guide.shipHint">담은 권수가 방식을 넘어서면 그 방식은 선택할 수 없게 바뀝니다.</p>
         </div>
         <div class="guide-card">
-          <h3>입금과 발송</h3>
+          <h3 data-i18n="guide.payTitle">입금과 발송</h3>
           <ol class="guide-steps">
-            <li>주문서를 보내면 <strong>주문번호</strong>가 발급됩니다.</li>
-            <li><strong>우리은행 1002-758-265291</strong> (예금주 유해나)로 총 결제금액을 입금합니다.</li>
-            <li>입금이 확인되면 주문 순서대로 포장해 발송합니다.</li>
+            <li data-i18n-html="guide.step1">주문서를 보내면 <strong>주문번호</strong>가 발급됩니다.</li>
+            <li data-i18n-html="guide.step2"><strong>우리은행 1002-758-265291</strong> (예금주 유해나)로 총 결제금액을 입금합니다.</li>
+            <li data-i18n-html="guide.step3">입금이 확인되면 주문 순서대로 포장해 발송합니다.</li>
           </ol>
-          <p class="guide-hint">입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.</p>
+          <p class="guide-hint" data-i18n="guide.payHint">입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.</p>
         </div>
         <div class="guide-card">
-          <h3>세일 가격</h3>
+          <h3 data-i18n="guide.saleTitle">세일 가격</h3>
           <ul class="guide-list">
-            <li><span class="guide-k">《장, 장, 장.》</span><span class="guide-v">6,000원</span><span class="guide-d">정가 8,000원 · 권당</span></li>
+            <li><span class="guide-k" data-i18n="guide.saleK">《장, 장, 장.》</span><span class="guide-v" data-i18n="guide.saleV">6,000원</span><span class="guide-d" data-i18n="guide.saleD">정가 8,000원 · 권당</span></li>
           </ul>
-          <p class="guide-hint">권호를 섞어 담아도 권당 가격 그대로 적용됩니다.</p>
+          <p class="guide-hint" data-i18n="guide.saleHint">권호를 섞어 담아도 권당 가격 그대로 적용됩니다.</p>
         </div>
       </div>
     </div>
@@ -332,71 +370,71 @@
 <footer id="contact" class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <p class="footer-title">에디터 H 스토어</p>
-      <p class="footer-sub">EDITOR H STORE · INDEPENDENT MAGAZINE</p>
+      <p class="footer-title" data-i18n="footer.title">에디터 H 스토어</p>
+      <p class="footer-sub" data-i18n="footer.sub">EDITOR H STORE · INDEPENDENT MAGAZINE</p>
     </div>
     <div class="footer-contact">
-      <p class="footer-label">문의</p>
+      <p class="footer-label" data-i18n="footer.contact">문의</p>
       <p><a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a></p>
-      <button type="button" class="footer-inquiry" data-inquiry-open>문의하기</button>
+      <button type="button" class="footer-inquiry" data-inquiry-open data-i18n="footer.inquire">문의하기</button>
     </div>
     <div class="footer-social">
-      <a href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener">Instagram @hannah.yoo.hy</a>
+      <a href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener" data-i18n="footer.instagram">Instagram @hannah.yoo.hy</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© <span id="year">2026</span> 에디터 H. 모든 이미지와 글의 저작권은 작가에게 있습니다.</p>
+    <p data-i18n-year="footer.copy">© 2026 에디터 H. 모든 이미지와 글의 저작권은 작가에게 있습니다.</p>
   </div>
 </footer>
 
 <div id="cart-bar" class="cart-bar" hidden>
   <div class="wrap cart-bar-inner">
     <div class="cart-bar-info">
-      <span class="cart-bar-qty">총 <strong id="bar-qty">0</strong>권</span>
+      <span class="cart-bar-qty" id="bar-qty">총 0권</span>
       <span class="cart-bar-total" id="bar-total">0원</span>
     </div>
-    <a class="btn btn-paper" href="#order">주문서 작성</a>
+    <a class="btn btn-paper" href="#order" data-i18n="bar.cta">주문서 작성</a>
   </div>
 </div>
 
 <section id="confirm" class="confirm" hidden aria-labelledby="confirm-title" aria-live="polite">
   <div class="wrap confirm-inner">
-    <p class="eyebrow">ORDER RECEIVED</p>
-    <h2 id="confirm-title" class="confirm-title">입금 완료 주문이 접수되었습니다</h2>
+    <p class="eyebrow" data-i18n="confirm.eyebrow">ORDER RECEIVED</p>
+    <h2 id="confirm-title" class="confirm-title" data-i18n="confirm.title">입금 완료 주문이 접수되었습니다</h2>
     <p class="confirm-lede" id="confirm-lede">아래 주문번호를 보관해 주세요.</p>
 
     <div class="confirm-grid">
       <div class="confirm-block">
-        <p class="confirm-label">주문번호</p>
+        <p class="confirm-label" data-i18n="confirm.orderNo">주문번호</p>
         <p class="confirm-order" id="confirm-order-no">EH-00000000-0000</p>
-        <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-order-no">주문번호 복사</button>
+        <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-order-no" data-i18n="confirm.copyOrderNo">주문번호 복사</button>
       </div>
       <div class="confirm-block">
-        <p class="confirm-label">총 결제금액</p>
+        <p class="confirm-label" data-i18n="confirm.total">총 결제금액</p>
         <p class="confirm-amount" id="confirm-amount">0원</p>
         <p class="confirm-sub" id="confirm-breakdown">상품 0원 + 배송비 0원</p>
       </div>
       <div class="confirm-block confirm-bank">
-        <p class="confirm-label">입금 계좌</p>
-        <p class="confirm-bank-line"><span id="confirm-bank">우리은행 1002-758-265291</span> <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-bank">계좌 복사</button></p>
-        <p class="confirm-sub">예금주 유해나 · 입금자명 <span id="confirm-depositor">—</span> · 입금일 <span id="confirm-deposit-date">—</span></p>
+        <p class="confirm-label" data-i18n="confirm.bank">입금 계좌</p>
+        <p class="confirm-bank-line"><span id="confirm-bank">우리은행 1002-758-265291</span> <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-bank" data-i18n="confirm.copyAccount">계좌 복사</button></p>
+        <p class="confirm-sub" id="confirm-depositor-line">예금주 유해나 · 입금자명 — · 입금일 —</p>
       </div>
     </div>
 
     <div class="confirm-items">
-      <p class="confirm-label">주문 내용</p>
+      <p class="confirm-label" data-i18n="confirm.items">주문 내용</p>
       <ul id="confirm-items-list"></ul>
       <p class="confirm-sub" id="confirm-shipping-line">배송 방식 —</p>
     </div>
 
     <p class="confirm-notice" id="confirm-notice" hidden></p>
 
-          <div class="confirm-actions">
-      <button type="button" class="btn btn-ink" id="copy-order-btn">주문 내용 복사</button>
-      <a class="btn btn-line" href="#shop" id="new-order-btn">새 주문서 작성</a>
-      <a class="btn btn-line" href="#lookup" id="confirm-lookup-btn">내 주문·문의 조회</a>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-ink" id="copy-order-btn" data-i18n="confirm.copyOrder">주문 내용 복사</button>
+      <a class="btn btn-line" href="#shop" id="new-order-btn" data-i18n="confirm.newOrder">새 주문서 작성</a>
+      <a class="btn btn-line" href="#lookup" id="confirm-lookup-btn" data-i18n="confirm.lookup">내 주문·문의 조회</a>
     </div>
-    <p class="confirm-help">입금 확인이나 배송에 대해 궁금한 점은 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a> 또는 사이트의 <strong>문의하기</strong>로 알려 주세요.</p>
+    <p class="confirm-help" data-i18n-html="confirm.help">입금 확인이나 배송에 대해 궁금한 점은 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a> 또는 사이트의 <strong>문의하기</strong>로 알려 주세요.</p>
   </div>
 </section>
 
@@ -406,49 +444,49 @@
 
 <dialog id="inquiry" class="inquiry" aria-labelledby="inquiry-title">
   <div class="inquiry-inner">
-    <button type="button" class="inquiry-close" data-inquiry-close aria-label="문의 창 닫기">×</button>
+    <button type="button" class="inquiry-close" data-inquiry-close aria-label="문의 창 닫기" data-i18n-aria="inquiry.ariaClose">×</button>
     <p class="eyebrow">CONTACT</p>
-    <h2 id="inquiry-title">문의하기</h2>
-    <p class="inquiry-lede">주문·입금·배송에 대한 문의는 아래 <strong>문의 폼</strong>으로 남겨 주세요. 답변은 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
+    <h2 id="inquiry-title" data-i18n="inquiry.title">문의하기</h2>
+    <p class="inquiry-lede" data-i18n-html="inquiry.lede">주문·입금·배송에 대한 문의는 아래 <strong>문의 폼</strong>으로 남겨 주세요. 답변은 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
     <ul class="inquiry-list">
       <li>
-        <span class="inquiry-k">이메일</span>
+        <span class="inquiry-k" data-i18n="inquiry.emailLabel">이메일</span>
         <a class="inquiry-v" href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>
-        <button type="button" class="copy-btn copy-btn-line" data-copy-text="hannah.yoo.hy@gmail.com">주소 복사</button>
+        <button type="button" class="copy-btn copy-btn-line" data-copy-text="hannah.yoo.hy@gmail.com" data-i18n="inquiry.copyAddr">주소 복사</button>
       </li>
     </ul>
 
     <form id="inquiry-form" class="inquiry-form" novalidate>
-      <p class="inquiry-form-title">사이트에서 문의 남기기</p>
+      <p class="inquiry-form-title" data-i18n="inquiry.formTitle">사이트에서 문의 남기기</p>
       <div class="field">
-        <label for="inq-name">이름 <span class="req">필수</span></label>
-        <input id="inq-name" name="inq-name" type="text" autocomplete="name" placeholder="이름">
+        <label for="inq-name"><span data-i18n="inquiry.name">이름</span> <span class="req" data-i18n="form.required">필수</span></label>
+        <input id="inq-name" name="inq-name" type="text" autocomplete="name" placeholder="이름" data-i18n-ph="form.namePh">
       </div>
       <div class="field">
-        <label for="inq-contact">이메일 또는 연락처 <span class="req">필수</span></label>
-        <input id="inq-contact" name="inq-contact" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example@mail.com / 010-0000-0000">
-        <p class="field-hint">답변 확인에 쓰입니다. 이메일을 적으면 이메일로도 답변드립니다.</p>
+        <label for="inq-contact"><span data-i18n="inquiry.contact">이메일 또는 연락처</span> <span class="req" data-i18n="form.required">필수</span></label>
+        <input id="inq-contact" name="inq-contact" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example@mail.com / 010-0000-0000" data-i18n-ph="inquiry.contactPh">
+        <p class="field-hint" data-i18n="inquiry.contactHint">답변 확인에 쓰입니다. 이메일을 적으면 이메일로도 답변드립니다.</p>
       </div>
       <div class="field">
-        <label for="inq-order">관련 주문번호 <span class="opt">선택</span></label>
+        <label for="inq-order"><span data-i18n="inquiry.orderNo">관련 주문번호</span> <span class="opt" data-i18n="form.optional">선택</span></label>
         <input id="inq-order" name="inq-order" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EH-20261217-1234">
       </div>
       <div class="field">
-        <label for="inq-message">문의 내용 <span class="req">필수</span></label>
-        <textarea id="inq-message" name="inq-message" rows="4" placeholder="궁금한 점을 적어 주세요."></textarea>
+        <label for="inq-message"><span data-i18n="inquiry.message">문의 내용</span> <span class="req" data-i18n="form.required">필수</span></label>
+        <textarea id="inq-message" name="inq-message" rows="4" placeholder="궁금한 점을 적어 주세요." data-i18n-ph="inquiry.messagePh"></textarea>
       </div>
       <p class="error" id="err-inquiry" hidden role="alert"></p>
-      <button type="submit" class="btn btn-ink inquiry-ok" id="inquiry-submit">문의 보내기</button>
-      <p class="inquiry-form-note">문의번호가 발급되고, 답변이 등록되면 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
+      <button type="submit" class="btn btn-ink inquiry-ok" id="inquiry-submit" data-i18n="inquiry.submit">문의 보내기</button>
+      <p class="inquiry-form-note" data-i18n-html="inquiry.note">문의번호가 발급되고, 답변이 등록되면 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
     </form>
 
     <div id="inquiry-done" class="inquiry-done" hidden>
-      <p class="inquiry-done-title">문의가 접수되었습니다</p>
+      <p class="inquiry-done-title" data-i18n="inquiry.doneTitle">문의가 접수되었습니다</p>
       <p class="inquiry-done-no" id="inquiry-done-no">EHQ-00000000-0000</p>
-      <p class="inquiry-done-hint" id="inquiry-done-hint">답변이 등록되면 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
+      <p class="inquiry-done-hint" id="inquiry-done-hint" data-i18n="inquiry.doneOk">문의가 접수되었습니다. 답변이 등록되면 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
       <div class="inquiry-done-actions">
-        <button type="button" class="btn btn-line" data-inquiry-reset>새 문의 남기기</button>
-        <button type="button" class="btn btn-ink" data-inquiry-close>닫기</button>
+        <button type="button" class="btn btn-line" data-inquiry-reset data-i18n="inquiry.reset">새 문의 남기기</button>
+        <button type="button" class="btn btn-ink" data-inquiry-close data-i18n="inquiry.close">닫기</button>
       </div>
     </div>
   </div>

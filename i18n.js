@@ -113,8 +113,8 @@
       'form.cuStoreHint': '받으실 지점 이름을 정확히 적어 주세요. 지점을 잘 모르면 가장 가까운 CU 지점명을 적어 주시면 확인 후 안내해 드려요.',
 
       'form.requestTitle': '요청사항',
-      'form.memo': '요청사항',
-      'form.memoPh': '포장, 배송 관련 요청을 적어 주세요.',
+      'form.memo': '에디터 H에게 남기고 싶은 말…',
+      'form.memoPh': '응원이나 전하고 싶은 말이 있다면 자유롭게 적어 주세요.',
 
       'form.payTitle': '입금 확인',
       'form.payLabel': '입금하실 금액',
@@ -418,8 +418,8 @@
       'form.cuStoreHint': 'Write the store name exactly. If you are not sure, give the nearest CU store and we will confirm it with you.',
 
       'form.requestTitle': 'Requests',
-      'form.memo': 'Requests',
-      'form.memoPh': 'Packaging or delivery notes.',
+      'form.memo': 'A note for Editor H…',
+      'form.memoPh': 'A word of encouragement or anything you would like to say — write freely.',
 
       'form.payTitle': 'Deposit',
       'form.payLabel': 'Amount to transfer',
@@ -722,8 +722,8 @@
       'form.cuStoreHint': '请准确填写取件门店名称。如果不确定，填写最近的CU门店即可，我们确认后会告知您。',
 
       'form.requestTitle': '备注',
-      'form.memo': '备注',
-      'form.memoPh': '包装、配送相关的要求请写在这里。',
+      'form.memo': '想对 Editor H 说的话…',
+      'form.memoPh': '想说的话或鼓励，都可以自由写在这里。',
 
       'form.payTitle': '汇款确认',
       'form.payLabel': '汇款金额',
@@ -1026,8 +1026,8 @@
       'form.cuStoreHint': '受け取り先の店舗名を正確にご記入ください。店舗がわからない場合は最寄りのCU店舗名をお書きいただければ、確認してご案内します。',
 
       'form.requestTitle': 'ご要望',
-      'form.memo': 'ご要望',
-      'form.memoPh': '梱包や配送についてのご希望をご記入ください。',
+      'form.memo': 'Editor H へのメッセージ…',
+      'form.memoPh': '応援メッセージなど、自由にお書きください。',
 
       'form.payTitle': '入金確認',
       'form.payLabel': 'ご入金額',

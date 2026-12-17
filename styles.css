@@ -73,7 +73,6 @@ h1, h2, h3, h4 {
 
 /* 라틴 문자 라벨: 커닝 + 광학 자간 통일 (편집 디자인 기준) */
 .eyebrow,
-.brand-sub,
 .cover-kicker,
 .panel-title,
 .confirm-label,
@@ -209,12 +208,6 @@ h1, h2, h3, h4 {
   line-height: 1.1;
   white-space: nowrap;
 }
-.brand-sub {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--muted);
-}
 .site-nav {
   display: flex;
   align-items: center;
@@ -348,7 +341,7 @@ h1, h2, h3, h4 {
     radial-gradient(120% 90% at 88% 0%, var(--paper-2) 0%, rgba(243, 239, 228, 0) 62%),
     var(--paper);
 }
-.hero-inner { display: grid; gap: 18px; max-width: 900px; }
+.hero-inner { display: grid; gap: 18px; max-width: none; }
 .hero-title {
   font-size: clamp(2.1rem, 7.4vw, 4.3rem);
   font-weight: 900;
@@ -1895,7 +1888,6 @@ html[lang="en"] .brand-name {
   line-height: 1.05;
   max-width: 11em;
 }
-html[lang="en"] .brand-sub { font-size: 8.5px; letter-spacing: 0.14em; }
 html[lang="en"] .hero-tagline { letter-spacing: -0.024em; }
 html[lang="en"] .eyebrow,
 html[lang="en"] .badge,

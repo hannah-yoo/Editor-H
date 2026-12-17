@@ -916,6 +916,86 @@ h1, h2, h3, h4 {
 }
 .notice-line { margin-top: 16px; }
 
+/* ---------- 주문 조회 ---------- */
+
+.section-lookup { background: var(--paper-2); }
+.lookup-layout {
+  display: grid;
+  gap: clamp(16px, 2.6vw, 26px);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+@media (min-width: 940px) {
+  .lookup-layout { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+}
+.lookup-form {
+  display: grid;
+  gap: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: clamp(16px, 2.6vw, 24px);
+}
+.lookup-form .field-grid { gap: 12px; }
+.lookup-hint { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.lookup-hint strong { color: var(--ink-soft); }
+.lookup-submit { width: 100%; }
+.lookup-results { display: grid; gap: 12px; }
+.lookup-empty {
+  background: var(--white);
+  border: 1px dashed var(--line-strong);
+  border-radius: 2px;
+  padding: 22px 18px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.lookup-count { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.02em; }
+
+.order-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 12px;
+}
+.order-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.order-no {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.order-status {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  color: var(--ink-soft);
+}
+.order-status.is-done { background: #e3efe2; color: #2c5a2f; }
+.order-status.is-wait { background: var(--sale); color: #6b4f10; }
+.order-meta { display: grid; gap: 6px 18px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 620px) {
+  .order-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.order-meta > div { display: flex; gap: 8px; font-size: 13px; line-height: 1.55; min-width: 0; }
+.order-meta dt { color: var(--muted); flex: 0 0 auto; min-width: 64px; }
+.order-meta dd { margin: 0; color: var(--ink); min-width: 0; overflow-wrap: break-word; }
+.order-meta .order-meta-wide { grid-column: 1 / -1; }
+.order-amount { font-weight: 800; font-variant-numeric: tabular-nums; }
+
 /* ---------- 안내 ---------- */
 
 .guide-grid {

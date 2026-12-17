@@ -1,7 +1,7 @@
 /* ==========================================================================
    에디터 H 스토어 — i18n.js
    한국어 / English / 简体中文 / 日本語 문구 사전과 언어 전환
-   (KR / EN / 中文 / JP, ?lang=ko|en|zh|ja)
+   (KR / EN / 中文 / JP, ?lang=ko|en|zh|jp — ?lang=ja 는 예전 주소 호환)
    --------------------------------------------------------------------------
    · 모든 화면 문구는 이 파일의 사전에 모아 두었습니다.
    · HTML의 정적 문구는 data-i18n / data-i18n-html / data-i18n-ph / data-i18n-aria
@@ -1630,13 +1630,28 @@
     if (node) node.setAttribute('content', content);
   }
 
+  /* 주소에 쓰는 언어 표기 — 일본어는 jp 를 씁니다. (ja 로 들어온 예전 주소도 계속 받습니다) */
+  function langParam(lang) { return lang === 'ja' ? 'jp' : lang; }
+
   function updateUrl() {
     try {
       var url = new URL(window.location.href);
       if (current === 'ko') url.searchParams.delete('lang');
-      else url.searchParams.set('lang', current);
+      else url.searchParams.set('lang', langParam(current));
       window.history.replaceState(null, '', url.toString());
     } catch (e) { /* 주소를 바꿀 수 없는 환경은 건너뜁니다 */ }
+  }
+
+  /* ?lang=ja 로 들어온 예전 주소를 ?lang=jp 로 정리합니다. */
+  function canonicalizeLangParam() {
+    try {
+      var url = new URL(window.location.href);
+      var raw = String(url.searchParams.get('lang') || '').toLowerCase();
+      if (raw === 'ja') {
+        url.searchParams.set('lang', 'jp');
+        window.history.replaceState(null, '', url.toString());
+      }
+    } catch (e) { /* 무시 */ }
   }
 
   /* 사용자가 직접 고른 언어만 저장합니다. (자동 감지만으로는 저장하지 않음) */
@@ -1783,6 +1798,7 @@
   };
 
   function boot() {
+    canonicalizeLangParam();
     apply();
     bindToggle();
     if (autoDetected) showLangNotice();

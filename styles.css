@@ -1738,16 +1738,23 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
 .confirm-method-name { font-weight: 800; }
 .confirm-pay-grid { display: grid; gap: 12px; align-items: center; justify-items: start; }
 @media (min-width: 560px) {
-  .confirm-pay-grid { grid-template-columns: minmax(0, 1fr) auto; }
+  .confirm-pay-grid { grid-template-columns: minmax(0, 1fr) 180px; }
 }
-.confirm-pay-info { display: grid; gap: 6px; align-content: center; }
+.confirm-pay-info { display: grid; gap: 6px; align-content: center; min-width: 0; }
 .confirm-bank .confirm-pay-line {
   justify-content: flex-start;
   gap: 4px 10px;
   flex-wrap: wrap;
   font-size: 17px;
 }
-.confirm-bank .pay-qr-confirm { justify-items: start; }
+/* QR 칸은 폭을 고정합니다. (auto 칸 + 100% 이미지가 서로를 밀어내지 않도록) */
+.confirm-pay-grid .pay-qr { width: 180px; max-width: 100%; justify-items: start; }
+.confirm-pay-grid .pay-qr-img {
+  width: 100%;
+  padding: 6px;
+  background: #FFFFFF;
+}
+.confirm-pay-grid .pay-qr-empty { width: 100%; }
 .confirm-pay-id {
   font-weight: 800;
   word-break: break-all;

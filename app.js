@@ -852,6 +852,49 @@
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
   }
 
+  /* ---------------------------------------------------------------------
+     접수 요청 — Apps Script 응답이 늦거나 끊겨도 화면이 '보내는 중'에
+     머물지 않도록 25초에서 끊고, 결과를 화면에 알립니다.
+     --------------------------------------------------------------------- */
+  var SUBMIT_TIMEOUT_MS = 25000;
+
+  function postOrder(payload, done) {
+    var finished = false;
+    var controller = null;
+    var timer = null;
+
+    function finish(status) {
+      if (finished) return;
+      finished = true;
+      if (timer) clearTimeout(timer);
+      done(status);
+    }
+
+    try { controller = new AbortController(); } catch (e) { controller = null; }
+    if (controller) {
+      timer = setTimeout(function () {
+        try { controller.abort(); } catch (e) { /* 무시 */ }
+        finish('error');
+      }, SUBMIT_TIMEOUT_MS);
+    }
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'cors',
+      redirect: 'follow',
+      signal: controller ? controller.signal : undefined,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.text(); })
+      .then(function (text) {
+        var json = null;
+        try { json = JSON.parse(text); } catch (e) { json = null; }
+        finish(json && json.ok === false ? 'error' : 'ok');
+      })
+      .catch(function () { finish('error'); });
+  }
+
   function submitOrder(event) {
     event.preventDefault();
 
@@ -895,21 +938,7 @@
       return;
     }
 
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'cors',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) { return res.text(); })
-      .then(function (text) {
-        var json = null;
-        try { json = JSON.parse(text); } catch (e) {}
-        if (json && json.ok === false) done('error');
-        else done('ok');
-      })
-      .catch(function () { done('error'); });
+    postOrder(payload, done);
   }
 
   /* ---------------------------------------------------------------------
@@ -1391,20 +1420,7 @@
       return;
     }
 
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'cors',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) { return res.text(); })
-      .then(function (text) {
-        var json = null;
-        try { json = JSON.parse(text); } catch (e) {}
-        done(json && json.ok === true ? 'ok' : 'error');
-      })
-      .catch(function () { done('error'); });
+    postOrder(payload, done);
   }
 
   function resetInquiryForm() {

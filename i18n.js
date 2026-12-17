@@ -1387,6 +1387,13 @@
   function showLangNotice() {
     var box = noticeEl();
     if (!box) return;
+    /* 헤더 높이는 화면 폭에 따라 달라집니다(좁은 화면에서는 두 줄).
+       실제 높이를 재서 그 아래에 띄웁니다. */
+    var header = document.querySelector('.site-header');
+    if (header) {
+      var bottom = Math.round(header.getBoundingClientRect().bottom);
+      if (bottom > 0) box.style.top = (bottom + 12) + 'px';
+    }
     box.hidden = false;
     /* 다음 프레임에 붙여야 전환 애니메이션이 보입니다 */
     window.requestAnimationFrame(function () { box.classList.add('is-visible'); });

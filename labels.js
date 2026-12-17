@@ -903,44 +903,48 @@
         '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.15" stroke-opacity="0.55" stroke-dasharray="1.4 1.4"/>');
     }
 
-    /* ---------- 받는 사람 (전면 단독 레이아웃 — 보내는 사람 라벨과 동일 규격) ---------- */
+    /* ---------- 받는 사람 (전면 단독 레이아웃 · 고가독성 큰 글씨) ---------- */
     var method = String(order.method || '').trim() || '우편';
-    var badgeWidth = Math.min(measure(method, 1.95, 0.12) + 5.2, 28);
+    var badgeWidth = Math.min(measure(method, 2.5, 0.1) + 6, 30);
     var badgeX = 100.5 - badgeWidth;
-    out.push('<rect x="' + n(badgeX) + '" y="3.2" width="' + n(badgeWidth) + '" height="4.6" rx="2.3" fill="' + INK + '"/>');
-    out.push(txt(method, badgeX + badgeWidth / 2, 6.5, 1.95,
+    out.push('<rect x="' + n(badgeX) + '" y="3.0" width="' + n(badgeWidth) + '" height="5.4" rx="2.7" fill="' + INK + '"/>');
+    out.push(txt(method, badgeX + badgeWidth / 2, 6.65, 2.5,
       { fill: '#FFFFFF', weight: 700, anchor: 'middle', spacing: 0.04 }));
 
-    out.push(txt('받는 사람', 5, 7.2, 2, { fill: INK_SOFT, weight: 700, spacing: 0.26 }));
+    out.push(txt('받는 사람', 4.5, 7.2, 3.0, { fill: INK_SOFT, weight: 700, spacing: 0.22 }));
 
     var name = String(order.name || '').trim() || '받는 분';
-    var nameSize = fitSize(name, 54, [6.2, 5.6, 5, 4.4, 3.8], 0);
-    out.push(txt(name, 5, 15.6, nameSize, { weight: 800 }));
-    out.push(txt('귀하', 5 + measure(name, nameSize, 0) + 1.5, 15.4, 3.1, { weight: 500, fill: INK_SOFT }));
+    var nameSize = fitSize(name, 52, [7.6, 6.8, 6.0, 5.2, 4.5], 0);
+    out.push(txt(name, 4.5, 16.2, nameSize, { weight: 800 }));
+    out.push(txt('귀하', 4.5 + measure(name, nameSize, 0) + 1.8, 16.0, 4.2, { weight: 600, fill: INK_SOFT }));
 
     var addressText = String(order.address || '').trim();
     if (order.detail) addressText += (addressText ? ' ' : '') + order.detail;
     if (!addressText) addressText = '—';
 
-    var addrSize = 2.9, lineHeight = 3.4;
-    var lines = wrap(addressText, 63, addrSize, 0);
+    var addrSize = 4.1, lineHeight = 4.9;
+    var lines = wrap(addressText, 64, addrSize, 0);
+    if (lines.length > 2) {
+      addrSize = 3.55; lineHeight = 4.3;
+      lines = wrap(addressText, 64, addrSize, 0);
+    }
     if (lines.length > 3) {
-      addrSize = 2.5; lineHeight = 3.0;
-      lines = wrap(addressText, 63, addrSize, 0);
+      addrSize = 3.1; lineHeight = 3.8;
+      lines = wrap(addressText, 64, addrSize, 0);
     }
     if (lines.length > 3) {
       lines = lines.slice(0, 3);
-      lines[2] = trimTo(lines[2] + '…', 63, addrSize);
+      lines[2] = trimTo(lines[2] + '…', 64, addrSize);
     }
-    var ay = 21.6;
+    var ay = 22.8;
     lines.forEach(function (line) {
-      out.push(txt(line, 5, ay, addrSize, { fill: INK }));
+      out.push(txt(line, 4.5, ay, addrSize, { fill: INK, weight: 500 }));
       ay += lineHeight;
     });
 
     if (prefs.showPhone && order.phone) {
-      var phoneY = Math.min(21.6 + lineHeight * Math.max(lines.length, 1) + 2.4, 35.0);
-      out.push(txt('☎ ' + order.phone, 5, phoneY, 2.4, { weight: 500, fill: INK }));
+      var phoneY = Math.min(22.8 + lineHeight * Math.max(lines.length, 1) + 1.6, 35.6);
+      out.push(txt('☎ ' + order.phone, 4.5, phoneY, 3.4, { weight: 600, fill: INK }));
     }
 
     if (prefs.showTag) {
@@ -948,20 +952,20 @@
       if (order.orderNo) tags.push('주문 ' + order.orderNo);
       if (order.items) tags.push(shortItems(order.items));
       if (order.qty) tags.push('총 ' + order.qty + '권');
-      var tagLine = trimTo(tags.join(' · '), 66, 1.9);
-      if (tagLine) out.push(txt(tagLine, 5, 39.1, 1.9, { fill: INK_SOFT }));
+      var tagLine = trimTo(tags.join(' · '), 65, 2.35);
+      if (tagLine) out.push(txt(tagLine, 4.5, 39.8, 2.35, { fill: INK_SOFT }));
     }
 
     /* ---------- 우편번호 ---------- */
-    out.push('<rect x="73.5" y="25.8" width="27" height="12.2" rx="1.2" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.35"/>');
-    out.push(txt('우편번호', 75.3, 29.3, 1.65, { fill: ZIP_INK, weight: 700, spacing: 0.16 }));
+    out.push('<rect x="72" y="24.6" width="28.5" height="14.0" rx="1.4" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.4"/>');
+    out.push(txt('우편번호', 74.0, 28.4, 2.1, { fill: ZIP_INK, weight: 700, spacing: 0.14 }));
     var zip = String(order.postcode || '').replace(/\D/g, '').slice(0, 5);
     if (zip) {
-      out.push(txt(zip, 87, 36.2, 5.8, { weight: 800, anchor: 'middle', spacing: 1 }));
+      out.push(txt(zip, 86.25, 36.4, 6.6, { weight: 800, anchor: 'middle', spacing: 0.9 }));
     } else if (String(order.method || '').indexOf('CU') !== -1) {
-      out.push(txt('CU', 87, 36.0, 5.0, { weight: 800, anchor: 'middle', spacing: 1.2 }));
+      out.push(txt('CU', 86.25, 36.2, 5.6, { weight: 800, anchor: 'middle', spacing: 1.0 }));
     } else {
-      out.push(txt('—', 87, 36.2, 5.2, { weight: 700, anchor: 'middle', fill: INK_SOFT }));
+      out.push(txt('—', 86.25, 36.4, 5.6, { weight: 700, anchor: 'middle', fill: INK_SOFT }));
     }
 
     return '<g fill="' + INK + '">' + out.join('') + '</g>';
@@ -994,37 +998,43 @@
     var address = [String(sender.address || '').trim(), String(sender.detail || '').trim()]
       .filter(Boolean).join(' ');
 
-    out.push(txt('보내는 사람', 5, 7.2, 2, { fill: INK_SOFT, weight: 700, spacing: 0.26 }));
-    out.push(txt(name, 5, 15.6, fitSize(name, 63, [6.2, 5.6, 5, 4.4, 3.8], 0), { weight: 800 }));
+    out.push(txt('보내는 사람', 4.5, 7.2, 3.0, { fill: INK_SOFT, weight: 700, spacing: 0.22 }));
+    out.push(txt(name, 4.5, 16.2, fitSize(name, 63, [7.2, 6.4, 5.6, 4.8, 4.2], 0), { weight: 800 }));
 
-    var addrLines = wrap(address, 63, 2.9, 0);
+    var addrSize = 4.0, lineHeight = 4.8;
+    var addrLines = wrap(address, 64, addrSize, 0);
+    if (addrLines.length > 2) {
+      addrSize = 3.5; lineHeight = 4.2;
+      addrLines = wrap(address, 64, addrSize, 0);
+    }
     if (addrLines.length > 3) {
-      addrLines = wrap(address, 63, 2.5, 0);
+      addrSize = 3.0; lineHeight = 3.7;
+      addrLines = wrap(address, 64, addrSize, 0);
     }
     if (addrLines.length > 3) {
       addrLines = addrLines.slice(0, 3);
-      addrLines[2] = trimTo(addrLines[2] + '…', 63, 2.5);
+      addrLines[2] = trimTo(addrLines[2] + '…', 64, addrSize);
     }
-    var ly = 21.6;
+    var ly = 22.8;
     addrLines.forEach(function (line) {
-      out.push(txt(line, 5, ly, addrLines.length > 2 ? 2.5 : 2.9, { fill: INK }));
-      ly += 3.4;
+      out.push(txt(line, 4.5, ly, addrSize, { fill: INK, weight: 500 }));
+      ly += lineHeight;
     });
 
     if (phone) {
-      var phoneY = Math.min(21.6 + 3.4 * Math.max(addrLines.length, 1) + 2.6, 35.5);
-      out.push(txt('☎ ' + phone, 5, phoneY, 2.4, { weight: 500, fill: INK }));
+      var phoneY = Math.min(22.8 + lineHeight * Math.max(addrLines.length, 1) + 1.6, 35.6);
+      out.push(txt('☎ ' + phone, 4.5, phoneY, 3.4, { weight: 600, fill: INK }));
     }
 
-    out.push(txt('장, 장, 장.', 5, 39.2, 2.1, { weight: 900 }));
-    out.push(txt('EDITOR H · 반송지', 26.5, 39.1, 1.3, { fill: INK_SOFT, spacing: 0.1 }));
+    out.push(txt('장, 장, 장.', 4.5, 39.8, 2.5, { weight: 900 }));
+    out.push(txt('EDITOR H · 반송지', 29.5, 39.7, 1.8, { fill: INK_SOFT, spacing: 0.1 }));
 
-    out.push('<rect x="73.5" y="18" width="27" height="11" rx="1.2" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.35"/>');
-    out.push(txt('우편번호', 75.3, 21.5, 1.65, { fill: ZIP_INK, weight: 700, spacing: 0.16 }));
+    out.push('<rect x="72" y="24.6" width="28.5" height="14.0" rx="1.4" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.4"/>');
+    out.push(txt('우편번호', 74.0, 28.4, 2.1, { fill: ZIP_INK, weight: 700, spacing: 0.14 }));
     if (post) {
-      out.push(txt(post, 87, 27.9, 5.8, { weight: 800, anchor: 'middle', spacing: 1 }));
+      out.push(txt(post, 86.25, 36.4, 6.6, { weight: 800, anchor: 'middle', spacing: 0.9 }));
     } else {
-      out.push(txt('—', 87, 27.9, 5.2, { weight: 700, anchor: 'middle', fill: INK_SOFT }));
+      out.push(txt('—', 86.25, 36.4, 5.6, { weight: 700, anchor: 'middle', fill: INK_SOFT }));
     }
 
     return '<g fill="' + INK + '">' + out.join('') + '</g>';

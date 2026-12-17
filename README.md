@@ -105,6 +105,14 @@ var SHIPPING = {
 
 배송비는 화면에서 **포장·배송비**로 표시됩니다. (`i18n.js` 의 `summary.shipping`, `form.payBreakdown*`, `confirm.shipLine`)
 
+### 일반우편 동의 칸
+일반우편(`post`)을 고를 때만 주문서 배송 선택 아래에 **동의 확인란**이 나옵니다. (`index.html` 의 `data-post-agree`, `app.js` 의 `updatePostAgree()`)
+
+- 체크하지 않으면 주문이 보내지지 않고 `errors.postAgree` 문구가 나옵니다.
+- 다른 배송 방식으로 바꾸면 칸이 숨겨지고 체크도 풀립니다(동의가 다른 방식으로 따라가지 않게).
+- 안내 카드의 일반우편 칸에는 `분실·파손 시 책임 불가` 를 함께 적었습니다. (`i18n.js` 의 `guide.postD`)
+- 문구는 네 언어로 `ship.post.agree` · `errors.postAgree` 에 있습니다.
+
 ## 여러 권 할인 (3권 2,000원 · 5권 3,000원)
 
 **장, 장, 장.** 여러 권을 담으면 자동으로 깎입니다. 가장 유리한 조합으로 계산합니다.

@@ -1468,6 +1468,19 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
 .check-notify { margin-top: 4px; }
 .check-notify input { width: 18px; height: 18px; min-height: 18px; }
 
+/* 일반우편을 고를 때만 나오는 동의 칸 — 분실·파손 안내 */
+.check-post-agree {
+  margin-top: 10px;
+  padding: 11px 13px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.check-post-agree:hover { border-color: var(--ink-soft); }
+#err-post-agree { margin-top: 6px; }
+
 /* 입금 확인 블록 */
 .fieldset-pay { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 2px; padding: 16px !important; margin-top: 4px; }
 .pay-box {

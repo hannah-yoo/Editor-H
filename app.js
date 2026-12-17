@@ -477,9 +477,23 @@
     updateCards();
     updatePrices();
     updateShippingState();
+    updatePostAgree();
     updateSummary();
     updateCartBar();
     updateAddressBlocks();
+  }
+
+  /* 일반우편을 고를 때만 '분실·파손 책임' 동의 칸을 보입니다.
+     다른 방식으로 바꾸면 칸을 숨기고 체크도 풀어, 동의가 따라가지 않게 합니다. */
+  function updatePostAgree() {
+    var wrap = els.postAgreeWrap;
+    if (!wrap) return;
+    var on = selectedShippingId() === 'post';
+    wrap.hidden = !on;
+    if (!on) {
+      if (els.postAgree) els.postAgree.checked = false;
+      if (els.errPostAgree) { els.errPostAgree.textContent = ''; els.errPostAgree.hidden = true; }
+    }
   }
 
   function applyBank() {
@@ -712,6 +726,7 @@
     setError('Address', '');
     setError('Cu', '');
     setError('Form', '');
+    if (els.errPostAgree) { els.errPostAgree.textContent = ''; els.errPostAgree.hidden = true; }
     if (els.errDepositor) { els.errDepositor.textContent = ''; els.errDepositor.hidden = true; }
     if (els.errDeposit) { els.errDeposit.textContent = ''; els.errDeposit.hidden = true; }
     if (els.depositor) { var dw = els.depositor.closest('.field'); if (dw) dw.classList.remove('has-error'); }
@@ -741,6 +756,13 @@
       firstBad = firstBad || $('.ship-options');
     } else if (totalQty() > SHIPPING[shipId].maxQty) {
       setError('Shipping', t('errors.shipMatch')); ok = false;
+    }
+
+    /* 일반우편: 분실·파손 시 보상·재발송이 어렵다는 동의를 받았는지 */
+    if (shipId === 'post' && els.postAgree && !els.postAgree.checked) {
+      if (els.errPostAgree) { els.errPostAgree.textContent = t('errors.postAgree'); els.errPostAgree.hidden = false; }
+      ok = false;
+      firstBad = firstBad || els.postAgree;
     }
 
     if (SHIP_POSTAL_IDS.indexOf(shipId) !== -1) {
@@ -1694,6 +1716,9 @@
     els.memo = document.getElementById('memo');
     els.agree = document.getElementById('agree');
     els.emailNotify = document.getElementById('email-notify');
+    els.postAgreeWrap = document.querySelector('[data-post-agree]');
+    els.postAgree = document.getElementById('post-agree');
+    els.errPostAgree = document.getElementById('err-post-agree');
     els.submitBtn = document.getElementById('submit-btn');
     els.errName = document.getElementById('err-name');
     els.errPhone = document.getElementById('err-phone');

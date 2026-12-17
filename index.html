@@ -261,6 +261,13 @@
             </div>
             <p class="error" id="err-shipping" hidden></p>
 
+            <!-- 일반우편을 고를 때만 보이는 동의 칸 (분실·파손 시 보상·재발송이 어렵다는 안내) -->
+            <label class="check check-post-agree" data-post-agree hidden>
+              <input type="checkbox" id="post-agree" name="post-agree">
+              <span data-i18n="ship.post.agree">일반우편은 혹시 모를 분실·파손 시 추적 및 보상·재발송이 어렵다는 점을 확인하고 동의해요</span>
+            </label>
+            <p class="error" id="err-post-agree" hidden role="alert"></p>
+
             <div class="address-block" id="postal-fields" hidden>
               <div class="field-grid">
                 <div class="field field-postcode">

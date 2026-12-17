@@ -330,7 +330,10 @@ h1, h2, h3, h4 {
 .lang-notice-ko { border-color: var(--line-strong); color: var(--ink-soft); }
 
 @media (max-width: 620px) {
+  /* 좁은 화면에서는 히어로 제목을 가리지 않도록 화면 아래쪽에 띄웁니다 */
   .lang-notice {
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     left: max(12px, env(safe-area-inset-left, 0px));
     right: max(12px, env(safe-area-inset-right, 0px));
     max-width: none;

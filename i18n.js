@@ -1389,8 +1389,11 @@
     if (!box) return;
     /* 헤더 높이는 화면 폭에 따라 달라집니다(좁은 화면에서는 두 줄).
        실제 높이를 재서 그 아래에 띄웁니다. */
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 620px)').matches;
     var header = document.querySelector('.site-header');
-    if (header) {
+    if (narrow) {
+      box.style.top = '';                       /* 좁은 화면: CSS의 아래쪽 배치를 씁니다 */
+    } else if (header) {
       var bottom = Math.round(header.getBoundingClientRect().bottom);
       if (bottom > 0) box.style.top = (bottom + 12) + 'px';
     }

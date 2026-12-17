@@ -996,7 +996,10 @@
       notice.textContent = '';
     }
 
-    els.confirmLede.textContent = status === 'ok' ? t('confirm.ledeOk') : t('confirm.ledeCheck');
+    var payMode = currencyCode() === 'KRW';
+    els.confirmLede.textContent = status === 'ok'
+      ? t(payMode ? 'confirm.ledeOk' : 'confirm.ledeOkPay')
+      : t(payMode ? 'confirm.ledeCheck' : 'confirm.ledeCheckPay');
   }
 
   function orderText() {

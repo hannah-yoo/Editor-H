@@ -342,7 +342,7 @@
     return ship.fee;
   }
 
-  /* 묶음 할인 대상 권수 (《장, 장, 장.》처럼 bundle: true 인 상품만) */
+  /* 묶음 할인 대상 권수 (장, 장, 장.처럼 bundle: true 인 상품만) */
   function bundleQty() {
     return PRODUCTS.reduce(function (sum, p) {
       return p.bundle ? sum + (cart[p.id] || 0) : sum;

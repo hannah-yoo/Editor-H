@@ -27,7 +27,7 @@
 window.STORE_ITEMS = [
   {
     id: 'jang-1',
-    series: '《장, 장, 장.》',
+    series: '장, 장, 장.',
     title: '제1권호',
     description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
     price: 6000,
@@ -41,14 +41,14 @@ window.STORE_ITEMS = [
       'assets/items/jang-1/05.webp'
     ],
     en: {
-      series: '《Wardrobes, Yards, Records》',
+      series: 'Wardrobes, Yards, Records',
       title: 'Issue 01',
       description: '5 preview pages · advances automatically every 2 seconds.'
     }
   },
   {
     id: 'jang-2',
-    series: '《장, 장, 장.》',
+    series: '장, 장, 장.',
     title: '제2권호',
     description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
     price: 6000,
@@ -62,14 +62,14 @@ window.STORE_ITEMS = [
       'assets/items/jang-2/05.webp'
     ],
     en: {
-      series: '《Wardrobes, Yards, Records》',
+      series: 'Wardrobes, Yards, Records',
       title: 'Issue 02',
       description: '5 preview pages · advances automatically every 2 seconds.'
     }
   },
   {
     id: 'jang-3',
-    series: '《장, 장, 장.》',
+    series: '장, 장, 장.',
     title: '제3권호',
     description: '미리보기 5장 · 2초마다 자동으로 넘어갑니다.',
     price: 6000,
@@ -83,14 +83,14 @@ window.STORE_ITEMS = [
       'assets/items/jang-3/05.webp'
     ],
     en: {
-      series: '《Wardrobes, Yards, Records》',
+      series: 'Wardrobes, Yards, Records',
       title: 'Issue 03',
       description: '5 preview pages · advances automatically every 2 seconds.'
     }
   },
   {
     id: 'jang-4',
-    series: '《장, 장, 장.》',
+    series: '장, 장, 장.',
     title: '제4권호',
     description: '2027년 발간 예정.',
     price: 6000,
@@ -109,7 +109,7 @@ window.STORE_ITEMS = [
       note: '2027 Coming Soon'
     },
     en: {
-      series: '《Wardrobes, Yards, Records》',
+      series: 'Wardrobes, Yards, Records',
       title: 'Issue 04',
       description: 'Publishing in 2027.',
       cover: {

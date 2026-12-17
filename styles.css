@@ -604,7 +604,7 @@ h1, h2, h3, h4 {
 }
 .card-series {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.02em;
 }
@@ -1728,6 +1728,15 @@ html[lang="en"] .guide-hint,
 html[lang="en"] .field-hint,
 html[lang="en"] .lookup-hint,
 html[lang="en"] .intl-lede { letter-spacing: 0.002em; }
+
+/* ---------- 잡지 이름 표기 ----------
+   책 제목 괄호(《》) 대신 굵은 글씨로 강조합니다. 700은 실제로 불러온
+   Noto Sans / Noto Sans KR 700 웨이트라 합성 볼드가 생기지 않습니다. */
+
+.title-heavy {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
 
 /* ---------- 유틸 ---------- */
 

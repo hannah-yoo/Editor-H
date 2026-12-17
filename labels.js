@@ -864,7 +864,7 @@
 
   var SVG_STYLE = '<style>' +
     '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&amp;display=swap");' +
-    'text{font-family:\'Noto Sans KR\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'맑은 고딕\',\'NanumGothic\',sans-serif;fill:#201E1B;letter-spacing:-0.01px}' +
+    'text{font-family:\'Noto Sans KR\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'맑은 고딕\',\'NanumGothic\',sans-serif;}' +
     '</style>';
 
   function labelAria(order) {
@@ -975,7 +975,7 @@
       out.push(txt('—', 84.5, 37.7, 5.4, { weight: 700, anchor: 'middle', fill: '#C9BCA7' }));
     }
 
-    return out.join('');
+    return '<g fill="#201E1B">' + out.join('') + '</g>';
   }
 
   function labelSvg(order) {

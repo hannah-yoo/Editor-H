@@ -1046,7 +1046,10 @@
       ly += 3.4;
     });
 
-    if (phone) out.push(txt('☎ ' + phone, 5, 33.1, 2.4, { weight: 500, fill: INK }));
+    if (phone) {
+      var phoneY = Math.min(21.6 + 3.4 * Math.max(addrLines.length, 1) + 2.6, 35.5);
+      out.push(txt('☎ ' + phone, 5, phoneY, 2.4, { weight: 500, fill: INK }));
+    }
 
     out.push(txt('장, 장, 장.', 5, 39.2, 2.1, { weight: 900 }));
     out.push(txt('EDITOR H · 반송지', 26.5, 39.1, 1.3, { fill: INK_SOFT, spacing: 0.1 }));

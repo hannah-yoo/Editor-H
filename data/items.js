@@ -36,7 +36,7 @@ window.STORE_ITEMS = [
     id: 'jang-1',
     series: '장, 장, 장.',
     title: '제1권호',
-    description: '미리보기 5장 · 2초마다 자동으로 넘어가요.',
+    description: '미리보기 6장 · 2초마다 자동으로 넘어가요.',
     price: 6000,
     originalPrice: 8000,
     bundle: true,
@@ -46,29 +46,30 @@ window.STORE_ITEMS = [
       'assets/items/jang-1/02.webp',
       'assets/items/jang-1/03.webp',
       'assets/items/jang-1/04.webp',
-      'assets/items/jang-1/05.webp'
+      'assets/items/jang-1/05.webp',
+      'assets/items/jang-1/06.webp'
     ],
     en: {
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 01',
-      description: '5 preview pages · advances automatically every 2 seconds.'
+      description: '6 preview pages · advances automatically every 2 seconds.'
     },
     zh: {
       series: '藏, 场, 状.',
       title: '第1期',
-      description: '5张预览 · 每2秒自动切换。'
+      description: '6张预览 · 每2秒自动切换。'
     },
     ja: {
       series: '蔵, 場, 状.',
       title: '第1号',
-      description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
+      description: 'プレビュー6枚 · 2秒ごとに自動で切り替わります。'
     }
   },
   {
     id: 'jang-2',
     series: '장, 장, 장.',
     title: '제2권호',
-    description: '미리보기 5장 · 2초마다 자동으로 넘어가요.',
+    description: '미리보기 6장 · 2초마다 자동으로 넘어가요.',
     price: 6000,
     originalPrice: 8000,
     bundle: true,
@@ -78,29 +79,30 @@ window.STORE_ITEMS = [
       'assets/items/jang-2/02.webp',
       'assets/items/jang-2/03.webp',
       'assets/items/jang-2/04.webp',
-      'assets/items/jang-2/05.webp'
+      'assets/items/jang-2/05.webp',
+      'assets/items/jang-2/06.webp'
     ],
     en: {
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 02',
-      description: '5 preview pages · advances automatically every 2 seconds.'
+      description: '6 preview pages · advances automatically every 2 seconds.'
     },
     zh: {
       series: '藏, 场, 状.',
       title: '第2期',
-      description: '5张预览 · 每2秒自动切换。'
+      description: '6张预览 · 每2秒自动切换。'
     },
     ja: {
       series: '蔵, 場, 状.',
       title: '第2号',
-      description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
+      description: 'プレビュー6枚 · 2秒ごとに自動で切り替わります。'
     }
   },
   {
     id: 'jang-3',
     series: '장, 장, 장.',
     title: '제3권호',
-    description: '미리보기 5장 · 2초마다 자동으로 넘어가요.',
+    description: '미리보기 6장 · 2초마다 자동으로 넘어가요.',
     price: 6000,
     originalPrice: 8000,
     bundle: true,
@@ -110,22 +112,23 @@ window.STORE_ITEMS = [
       'assets/items/jang-3/02.webp',
       'assets/items/jang-3/03.webp',
       'assets/items/jang-3/04.webp',
-      'assets/items/jang-3/05.webp'
+      'assets/items/jang-3/05.webp',
+      'assets/items/jang-3/06.webp'
     ],
     en: {
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 03',
-      description: '5 preview pages · advances automatically every 2 seconds.'
+      description: '6 preview pages · advances automatically every 2 seconds.'
     },
     zh: {
       series: '藏, 场, 状.',
       title: '第3期',
-      description: '5张预览 · 每2秒自动切换。'
+      description: '6张预览 · 每2秒自动切换。'
     },
     ja: {
       series: '蔵, 場, 状.',
       title: '第3号',
-      description: 'プレビュー5枚 · 2秒ごとに自動で切り替わります。'
+      description: 'プレビュー6枚 · 2秒ごとに自動で切り替わります。'
     }
   },
   {

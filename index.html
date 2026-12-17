@@ -83,9 +83,25 @@
           <dd data-i18n-html="hero.price"><strong class="title-heavy">장, 장, 장.</strong> 제1–4권호 · 권당 6,000원 (정가 8,000원)</dd>
           <dd class="hero-sale-note" data-i18n="hero.priceNote">스토어 오픈 기념 25% 할인 · 상시 할인이 아니에요</dd>
         </div>
-        <div>
-          <dt data-i18n="hero.bankLabel">입금 계좌</dt>
-          <dd data-i18n="hero.bank">우리은행 1002-758-265291 (예금주 유해나)</dd>
+        <div class="hero-pay">
+          <dt data-pay-key="hero.bankLabel" data-pay-key-intl="hero.payLabel" data-i18n="hero.bankLabel">입금 계좌</dt>
+          <dd class="hero-pay-line" data-pay-show="KRW" data-i18n="hero.bank">우리은행 1002-758-265291 (예금주 유해나)</dd>
+          <dd class="hero-pay-line" data-pay-show="USD" hidden>
+            <span class="pay-method-chip">
+              <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/><path class="mark-stroke" d="M9.4 9.6 14 19.1 18.6 9.6"/></svg>
+              <span>Venmo</span>
+            </span>
+            <span class="hero-pay-id" id="hero-venmo" data-pay-venmo>hannah.yoo.hy@gmail.com</span>
+            <button type="button" class="copy-btn copy-btn-line" data-copy-target="hero-venmo" data-i18n="ui.copy">복사</button>
+          </dd>
+          <dd class="hero-pay-line" data-pay-show="CNY" hidden>
+            <span class="pay-method-chip">
+              <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/><text class="mark-glyph" x="14" y="19">支</text></svg>
+              <span class="zh" lang="zh-Hans">支付宝</span>
+            </span>
+            <span class="hero-pay-name" data-pay-alipay-name>Hannah Yoo</span>
+            <a class="copy-btn copy-btn-line" href="#pay-fieldset" data-pay-qr-jump data-i18n="pay.qrJump">QR 보기</a>
+          </dd>
         </div>
       </dl>
     </div>
@@ -130,14 +146,35 @@
           </div>
 
           <div class="panel panel-bank" id="bank-panel" data-domestic>
-            <h3 class="panel-title" data-i18n="bank.title">무통장입금</h3>
-            <p class="bank-name"><span id="bank-label">우리은행</span></p>
-            <p class="bank-account">
-              <span id="bank-account">1002-758-265291</span>
-              <button type="button" class="copy-btn" data-copy-target="bank-account" aria-label="계좌번호 복사" data-i18n-aria="form.copyAccount" data-i18n="ui.copy">복사</button>
-            </p>
-            <p class="bank-holder"><span data-i18n="bank.holder">예금주</span> <span id="bank-holder">유해나</span></p>
-            <p class="bank-hint" data-i18n="bank.hint">입금자명이 주문자명과 다르면 주문서에 적어 주세요.</p>
+            <h3 class="panel-title" id="bank-panel-title" data-i18n="bank.title">무통장입금</h3>
+            <div class="bank-variant" data-pay-show="KRW">
+              <p class="bank-name"><span id="bank-label">우리은행</span></p>
+              <p class="bank-account">
+                <span id="bank-account">1002-758-265291</span>
+                <button type="button" class="copy-btn" data-copy-target="bank-account" aria-label="계좌번호 복사" data-i18n-aria="form.copyAccount" data-i18n="ui.copy">복사</button>
+              </p>
+              <p class="bank-holder"><span data-i18n="bank.holder">예금주</span> <span id="bank-holder">유해나</span></p>
+              <p class="bank-hint" data-i18n="bank.hint">입금자명이 주문자명과 다르면 주문서에 적어 주세요.</p>
+            </div>
+            <div class="bank-variant" data-pay-show="USD" hidden>
+              <p class="bank-name" data-i18n="pay.venmoAccount">Venmo 계정</p>
+              <p class="bank-account">
+                <span id="bank-venmo" data-pay-venmo>hannah.yoo.hy@gmail.com</span>
+                <button type="button" class="copy-btn" data-copy-target="bank-venmo" aria-label="복사" data-i18n-aria="ui.copy" data-i18n="ui.copy">복사</button>
+              </p>
+              <p class="bank-hint" data-i18n="bank.venmoHint">보내실 때 주문자명을 메모에 적어 주세요.</p>
+            </div>
+            <div class="bank-variant" data-pay-show="CNY" hidden>
+              <p class="bank-name" data-pay-alipay-name>Hannah Yoo</p>
+              <figure class="pay-qr pay-qr-panel">
+                <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+                <div class="pay-qr-empty" data-qr-empty hidden>
+                  <span class="pay-qr-mark" aria-hidden="true">▦</span>
+                  <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
+                </div>
+              </figure>
+              <p class="bank-hint" data-i18n="bank.alipayHint">支付宝 앱에서 QR을 스캔해 보내 주세요.</p>
+            </div>
           </div>
         </aside>
 
@@ -301,30 +338,64 @@
           </fieldset>
 
           <fieldset class="fieldset fieldset-pay" id="pay-fieldset" data-domestic>
-            <legend class="fieldset-title"><span class="fieldset-num">04</span> <span data-i18n="form.payTitle">입금 확인</span></legend>
+            <legend class="fieldset-title"><span class="fieldset-num">04</span> <span data-pay-key="form.payTitle" data-pay-key-intl="form.payTitlePay" data-i18n="form.payTitle">입금 확인</span></legend>
             <div class="pay-box">
               <div class="pay-amount-row">
-                <span class="pay-label" data-i18n="form.payLabel">입금하실 금액</span>
+                <span class="pay-label" data-pay-key="form.payLabel" data-pay-key-intl="form.paySendLabel" data-i18n="form.payLabel">입금하실 금액</span>
                 <strong class="pay-amount" id="pay-total">0원</strong>
               </div>
               <p class="pay-breakdown" id="pay-breakdown">상품 0원 + 포장·배송비 0원</p>
-              <div class="pay-bank">
+
+              <!-- KRW — 무통장입금 -->
+              <div class="pay-bank" data-pay-show="KRW">
                 <span class="pay-bank-name" id="pay-bank">우리은행 1002-758-265291</span>
                 <span class="pay-bank-holder" data-i18n="form.payHolder">예금주 유해나</span>
                 <button type="button" class="copy-btn copy-btn-line" data-copy-target="pay-bank" data-i18n="form.copyAccount">계좌번호 복사</button>
               </div>
+
+              <!-- USD — Venmo -->
+              <div class="pay-bank pay-bank-method" data-pay-show="USD" hidden>
+                <span class="pay-method-chip pay-method-chip-light">
+                  <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/><path class="mark-stroke" d="M9.4 9.6 14 19.1 18.6 9.6"/></svg>
+                  <span>Venmo</span>
+                </span>
+                <span class="pay-bank-name pay-bank-id" id="pay-venmo-id" data-pay-venmo>hannah.yoo.hy@gmail.com</span>
+                <button type="button" class="copy-btn copy-btn-line" data-copy-target="pay-venmo-id" data-i18n="ui.copy">복사</button>
+              </div>
+
+              <!-- CNY — 支付宝 QR -->
+              <div class="pay-alipay" data-pay-show="CNY" hidden>
+                <div class="pay-bank pay-bank-method">
+                  <span class="pay-method-chip pay-method-chip-light">
+                    <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/><text class="mark-glyph" x="14" y="19">支</text></svg>
+                    <span class="zh" lang="zh-Hans">支付宝</span>
+                  </span>
+                  <span class="pay-bank-name" data-pay-alipay-name>Hannah Yoo</span>
+                </div>
+                <figure class="pay-qr pay-qr-pay">
+                  <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+                  <div class="pay-qr-empty" data-qr-empty hidden>
+                    <span class="pay-qr-mark" aria-hidden="true">▦</span>
+                    <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
+                  </div>
+                  <figcaption class="pay-qr-cap" data-i18n="pay.qrScan">支付宝 앱으로 QR을 스캔해 보내 주세요.</figcaption>
+                </figure>
+              </div>
+
               <p class="currency-note currency-note-pay" data-currency-note data-i18n="currency.note" hidden>기준: KRW · 참고용 환산 금액 · 실제 해외 결제 시 최종 금액 안내</p>
-              <p class="pay-note" data-i18n-html="form.payNote"><strong>위 계좌로 먼저 입금</strong>한 뒤 주문서를 보내 주세요.</p>
+              <p class="pay-note" data-pay-show="KRW" data-i18n-html="form.payNote"><strong>위 계좌로 먼저 입금</strong>한 뒤 주문서를 보내 주세요.</p>
+              <p class="pay-note" data-pay-show="USD" data-i18n-html="form.payNoteVenmo" hidden><strong>위 Venmo 계정으로 먼저 보내</strong> 주신 뒤 주문서를 보내 주세요.</p>
+              <p class="pay-note" data-pay-show="CNY" data-i18n-html="form.payNoteAlipay" hidden><strong>위 支付宝 QR로 먼저 보내</strong> 주신 뒤 주문서를 보내 주세요.</p>
             </div>
 
             <div class="field-grid">
               <div class="field">
-                <label for="depositor"><span data-i18n="form.depositor">입금자명</span> <span class="req" data-i18n="form.required">필수</span></label>
-                <input id="depositor" name="depositor" type="text" autocomplete="off" placeholder="통장에 찍히는 이름" data-i18n-ph="form.depositorPh">
+                <label for="depositor"><span data-pay-key="form.depositor" data-pay-key-intl="form.sender" data-i18n="form.depositor">입금자명</span> <span class="req" data-i18n="form.required">필수</span></label>
+                <input id="depositor" name="depositor" type="text" autocomplete="off" placeholder="통장에 찍히는 이름" data-pay-key="form.depositorPh" data-pay-key-intl="form.senderPh" data-i18n-ph="form.depositorPh">
                 <p class="error" id="err-depositor" hidden></p>
               </div>
               <div class="field">
-                <label for="deposit-date"><span data-i18n="form.depositDate">입금일</span> <span class="req" data-i18n="form.required">필수</span></label>
+                <label for="deposit-date"><span data-pay-key="form.depositDate" data-pay-key-intl="form.sentDate" data-i18n="form.depositDate">입금일</span> <span class="req" data-i18n="form.required">필수</span></label>
                 <input id="deposit-date" name="deposit-date" type="date">
                 <p class="error" id="err-deposit" hidden></p>
               </div>
@@ -332,16 +403,16 @@
 
             <label class="check check-pay">
               <input type="checkbox" id="agree" name="agree">
-              <span><span data-i18n="form.agreePrefix">위 계좌로 총 결제 금액</span> <strong id="agree-amount">0원</strong><span class="agree-suffix" data-i18n="form.agreeSuffix">입금을 완료했어요.</span></span>
+              <span><span data-pay-key="form.agreePrefix" data-pay-key-intl="form.agreePrefixPay" data-i18n="form.agreePrefix">위 계좌로 총 결제 금액</span> <strong id="agree-amount">0원</strong><span class="agree-suffix" data-pay-key="form.agreeSuffix" data-pay-key-intl="form.agreeSuffixPay" data-i18n="form.agreeSuffix">입금을 완료했어요.</span></span>
             </label>
           </fieldset>
 
           <div class="submit-block" id="submit-block" data-domestic>
             <p class="error" id="err-form" hidden role="alert"></p>
             <button type="submit" class="btn btn-ink btn-submit" id="submit-btn">
-              <span data-i18n="form.submitLabel">입금 완료 · 주문서 보내기</span> · <span id="submit-total">0원</span>
+              <span data-pay-key="form.submitLabel" data-pay-key-intl="form.submitLabelPay" data-i18n="form.submitLabel">입금 완료 · 주문서 보내기</span> · <span id="submit-total">0원</span>
             </button>
-            <p class="submit-note" data-i18n="form.submitNote">입금이 확인되면 주문 순서대로 포장해 발송해요.</p>
+            <p class="submit-note" data-pay-key="form.submitNote" data-pay-key-intl="form.submitNotePay" data-i18n="form.submitNote">입금이 확인되면 주문 순서대로 포장해 발송해요.</p>
           </div>
         </form>
       </div>
@@ -414,7 +485,9 @@
           <h3 data-i18n="guide.payTitle">입금과 발송</h3>
           <ol class="guide-steps">
             <li data-i18n-html="guide.step1">주문서를 보내면 <strong>주문번호</strong>가 발급돼요.</li>
-            <li data-i18n-html="guide.step2"><strong>우리은행 1002-758-265291</strong> (예금주 유해나)로 총 결제금액을 입금해요.</li>
+            <li data-pay-show="KRW"><span data-i18n-html="guide.step2"><strong>우리은행 1002-758-265291</strong> (예금주 유해나)로 총 결제금액을 입금해요.</span></li>
+            <li data-pay-show="USD" hidden><span data-i18n-html="guide.step2Venmo">Venmo <strong>hannah.yoo.hy@gmail.com</strong>로 총 결제금액을 보내요.</span></li>
+            <li data-pay-show="CNY" hidden><span data-i18n-html="guide.step2Alipay"><strong>支付宝</strong> QR을 스캔해 총 결제금액을 보내요.</span></li>
             <li data-i18n-html="guide.step3">입금이 확인되면 주문 순서대로 포장해 발송해요.</li>
           </ol>
           <p class="guide-hint" data-i18n="guide.payHint">입금자명이 주문자명과 다르면 주문서의 입금자명 칸에 적어 주세요.</p>
@@ -524,10 +597,27 @@
         <p class="confirm-amount" id="confirm-amount">0원</p>
         <p class="confirm-sub" id="confirm-breakdown">상품 0원 + 포장·배송비 0원</p>
       </div>
-      <div class="confirm-block confirm-bank">
+      <div class="confirm-block confirm-bank" data-pay-show="KRW">
         <p class="confirm-label" data-i18n="confirm.bank">입금 계좌</p>
         <p class="confirm-bank-line"><span id="confirm-bank">우리은행 1002-758-265291</span> <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-bank" data-i18n="confirm.copyAccount">계좌 복사</button></p>
         <p class="confirm-sub" id="confirm-depositor-line">예금주 유해나 · 입금자명 — · 입금일 —</p>
+      </div>
+      <div class="confirm-block confirm-bank" data-pay-show="USD" hidden>
+        <p class="confirm-label" data-i18n="confirm.payMethod">결제 수단</p>
+        <p class="confirm-bank-line"><span class="confirm-method-name">Venmo</span> <span class="confirm-pay-id" id="confirm-venmo" data-pay-venmo>hannah.yoo.hy@gmail.com</span> <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-venmo" data-i18n="ui.copy">복사</button></p>
+        <p class="confirm-sub" data-pay-sent-line>보낸 사람 — · 보낸 날 —</p>
+      </div>
+      <div class="confirm-block confirm-bank" data-pay-show="CNY" hidden>
+        <p class="confirm-label" data-i18n="confirm.payMethod">결제 수단</p>
+        <p class="confirm-bank-line"><span class="confirm-method-name" data-i18n="pay.alipayName">支付宝 (Alipay)</span> <span class="confirm-method-name" data-pay-alipay-name>Hannah Yoo</span></p>
+        <figure class="pay-qr pay-qr-confirm">
+          <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+          <div class="pay-qr-empty" data-qr-empty hidden>
+            <span class="pay-qr-mark" aria-hidden="true">▦</span>
+            <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
+          </div>
+        </figure>
+        <p class="confirm-sub" data-pay-sent-line>보낸 사람 — · 보낸 날 —</p>
       </div>
     </div>
 

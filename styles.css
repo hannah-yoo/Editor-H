@@ -23,8 +23,8 @@
   --accent: #A8321F;       /* 벽돌색 포인트 (스토어 오픈 기념 배지) */
   --sale: #EFE9DE;
   --white: #FAF8F4;        /* 카드 표면 — 소프트 화이트 */
-  --max: 1180px;
-  --gutter: clamp(18px, 4vw, 40px);
+  --max: 1440px;
+  --gutter: clamp(20px, 4vw, 56px);
   --header-h: 64px;
   --font: 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans',
           'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
@@ -501,8 +501,8 @@ h1, h2, h3, h4 {
 @media (min-width: 600px) {
   .product-grid { gap: clamp(16px, 2.4vw, 30px); }
 }
-@media (min-width: 1040px) {
-  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .card {
@@ -1692,6 +1692,55 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
   padding: 12px;
 }
 .pay-qr-mark { font-size: 28px; line-height: 1; color: var(--kraft-ink); }
+
+/* ---------- 통화별 결제 수단 (우리은행 · Venmo · 支付宝) ---------- */
+.hero-pay-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.hero-pay-line .copy-btn { min-height: 28px; padding: 3px 9px; font-size: 11px; }
+.hero-pay-id,
+.hero-pay-name { font-weight: 700; color: var(--ink); }
+.hero-pay-id { word-break: break-all; font-variant-numeric: tabular-nums; }
+.pay-method-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pay-method-chip .pay-mark { width: 18px; height: 18px; }
+.pay-method-chip-light { color: var(--paper); }
+.pay-bank .pay-mark,
+.confirm-bank .pay-mark { color: currentColor; }
+.bank-variant { display: grid; gap: 2px; }
+.bank-variant .bank-hint { margin-top: 8px; }
+.bank-account span { word-break: break-all; }
+.pay-bank-method { gap: 8px 10px; }
+.pay-bank-id { font-size: 14px; word-break: break-all; }
+.pay-alipay { display: grid; gap: 8px; }
+.pay-qr-pay { margin-top: 2px; }
+.pay-qr-pay .pay-qr-img { width: min(100%, 190px); }
+.pay-qr-cap {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+.pay-qr-panel .pay-qr-img { width: min(100%, 168px); }
+.pay-qr-confirm .pay-qr-img {
+  width: min(100%, 180px);
+  padding: 6px;
+  background: #FFFFFF;
+}
+.confirm-method-name { font-weight: 800; }
+.confirm-pay-id {
+  font-weight: 800;
+  word-break: break-all;
+  font-variant-numeric: tabular-nums;
+}
 
 .guide-list { display: grid; gap: 10px; }
 .guide-list li {

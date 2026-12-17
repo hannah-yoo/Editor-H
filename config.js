@@ -7,7 +7,7 @@ window.STORE_CONFIG = {
   /* 주문 접수용 Google Apps Script 웹 앱 주소.
      README.md의 3단계를 따라 배포한 뒤 아래 따옴표 안에 붙여넣고 저장하세요.
      비어 있으면 주문서는 "미리보기 모드"로 동작합니다(시트에 기록되지 않음). */
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzdY02hdLDtIGFxrf0ZapkKaMYg68wU0CXwIjp7rls0XyNTG2iJ8lwxyHKDbX37pkcS/exec',
 
   /* 무통장입금 계좌 — bank.name 은 언어별 이름(ko / en / zh / ja)을 씁니다 */
   BANK: {
@@ -32,7 +32,9 @@ window.STORE_CONFIG = {
      QR 은 assets/pay/alipay-qr.png 에 이미지를 넣으면 자동으로 나타납니다. */
   PAY: {
     VENMO: 'hannah.yoo.hy@gmail.com',
-    ALIPAY_QR: 'assets/pay/alipay-qr.png'
+    ALIPAY_QR: 'assets/pay/alipay-qr.png',
+    /* 支付宝 화면에 보이는 계정 이름 — QR 에 찍힌 이름과 같게 둡니다 */
+    ALIPAY_NAME: 'Hannah Yoo'
   },
 
   /* 문의처 */

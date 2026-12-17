@@ -36,6 +36,66 @@
   function bankLine() { return bankName() + ' ' + BANK.account; }
 
   /* ---------------------------------------------------------------------
+     통화에 따른 결제 수단 — KRW 우리은행 · USD Venmo · CNY 支付宝 QR
+     화면의 [data-pay-show] / [data-pay-key] 자리를 현재 통화에 맞춥니다.
+     --------------------------------------------------------------------- */
+  function currencyCode() { return (I18N.currency && I18N.currency()) || 'KRW'; }
+  function venmoId() { return String(PAY.VENMO || 'hannah.yoo.hy@gmail.com').trim(); }
+  function alipayName() { return String(PAY.ALIPAY_NAME || 'Hannah Yoo').trim(); }
+  function qrSrc() { return String(PAY.ALIPAY_QR || 'assets/pay/alipay-qr.png').trim(); }
+
+  function payLine() {
+    var cur = currencyCode();
+    if (cur === 'USD') return 'Venmo ' + venmoId();
+    if (cur === 'CNY') return t('pay.alipayName') + ' · ' + alipayName();
+    return bankLine() + ' (' + t('bank.holder') + ' ' + bankHolder() + ')';
+  }
+
+  function applyPayMethod() {
+    var cur = currencyCode();
+    var krw = cur === 'KRW';
+
+    /* 지금 통화의 결제 수단만 보입니다 */
+    $$('[data-pay-show]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-pay-show') !== cur;
+    });
+    document.documentElement.setAttribute('data-pay-mode', cur.toLowerCase());
+
+    /* 통화에 따라 문구가 달라지는 자리 (라벨·플레이스홀더·안내문) */
+    $$('[data-pay-key]').forEach(function (el) {
+      var key = krw
+        ? el.getAttribute('data-pay-key')
+        : (el.getAttribute('data-pay-key-intl') || el.getAttribute('data-pay-key'));
+      if (!key) return;
+      if (el.hasAttribute('data-i18n-html')) {
+        el.setAttribute('data-i18n-html', key);
+        el.innerHTML = t(key);
+      } else if (el.hasAttribute('data-i18n-ph')) {
+        el.setAttribute('data-i18n-ph', key);
+        el.setAttribute('placeholder', t(key));
+      } else {
+        el.setAttribute('data-i18n', key);
+        el.textContent = t(key);
+      }
+    });
+
+    /* 주문 요약 옆 패널 제목 — 무통장입금 / Venmo / 支付宝 */
+    var title = document.getElementById('bank-panel-title');
+    if (title) {
+      var titleKey = krw ? 'bank.title' : (cur === 'USD' ? 'bank.titleVenmo' : 'bank.titleAlipay');
+      title.setAttribute('data-i18n', titleKey);
+      title.textContent = t(titleKey);
+    }
+
+    /* Venmo 아이디 · 支付宝 계정 이름 */
+    $$('[data-pay-venmo]').forEach(function (el) { el.textContent = venmoId(); });
+    $$('[data-pay-alipay-name]').forEach(function (el) { el.textContent = alipayName(); });
+
+    /* 支付宝 QR 은 필요할 때 한 번만 불러옵니다 */
+    if (!krw) loadQrImages();
+  }
+
+  /* ---------------------------------------------------------------------
      상품 목록은 data/items.js 에서 불러옵니다.
      (상품 추가·가격 수정은 그 파일만 고치면 됩니다)
      --------------------------------------------------------------------- */
@@ -413,6 +473,7 @@
 
   function updateAll() {
     applyBank();
+    applyPayMethod();
     updateCards();
     updatePrices();
     updateShippingState();
@@ -888,6 +949,11 @@
     if (!lastOrder) return;
     var payload = lastOrder;
     var status = lastStatus;
+    var sentLine = t('confirm.sentLine', {
+      name: payload.depositor || '—',
+      date: payload.depositDate || '—'
+    });
+    $$('[data-pay-sent-line]').forEach(function (el) { el.textContent = sentLine; });
 
     els.confirmOrderNo.textContent = payload.orderNo;
     els.confirmAmount.textContent = won(payload.total);
@@ -958,7 +1024,7 @@
       t('form.emailNotify') + ': ' + (o.emailNotify === 'Y' ? 'Y' : 'N'),
       t('form.memo') + ': ' + (o.memo || '—'),
       '',
-      t('confirm.bank') + ': ' + bankLine() + ' (' + t('bank.holder') + ' ' + bankHolder() + ')'
+      t(currencyCode() === 'KRW' ? 'confirm.bank' : 'confirm.payMethod') + ': ' + payLine()
     ];
     return lines.filter(function (line) { return line !== null; }).join('\n');
   }
@@ -1409,11 +1475,29 @@
      7-1. 해외 결제 (Venmo · 支付宝) — 누르면 상세가 열립니다
      --------------------------------------------------------------------- */
   function applyPay() {
-    var venmo = String(PAY.VENMO || '').trim();
-    var node = document.getElementById('venmo-id');
-    if (node && venmo) node.textContent = venmo;
-    var qr = document.getElementById('alipay-qr-img');
-    if (qr && PAY.ALIPAY_QR) qr.setAttribute('data-qr-src', PAY.ALIPAY_QR);
+    var src = qrSrc();
+    if (src) $$('img[data-qr-src]').forEach(function (img) { img.setAttribute('data-qr-src', src); });
+  }
+
+  /* 支付宝 QR — [data-qr-src] 가 붙은 이미지를 한 번만 불러오고, 실패하면 자리 표시를 보입니다. */
+  var qrImagesLoaded = false;
+  function loadQrImages() {
+    if (qrImagesLoaded) return;
+    qrImagesLoaded = true;
+    $$('img[data-qr-src]').forEach(function (img) {
+      var figure = img.closest('figure') || img.parentNode;
+      var empty = figure ? figure.querySelector('[data-qr-empty]') : null;
+      img.addEventListener('load', function () {
+        img.hidden = false;
+        if (empty) empty.hidden = true;
+      });
+      img.addEventListener('error', function () {
+        img.hidden = true;
+        if (empty) empty.hidden = false;
+      });
+      var src = img.getAttribute('data-qr-src') || qrSrc();
+      if (src) img.src = src;
+    });
   }
 
   function bindPayMethods() {
@@ -1421,25 +1505,6 @@
     if (!wrap) return;
     var buttons = $$('[data-pay-toggle]', wrap);
     var panels = $$('[data-pay-panel]', wrap);
-    var qr = document.getElementById('alipay-qr-img');
-    var qrEmpty = wrap.querySelector('[data-qr-empty]');
-    var qrRequested = false;
-
-    /* QR 은 支付宝 패널을 처음 열 때만 불러옵니다. */
-    function loadQr() {
-      if (!qr || qrRequested) return;
-      qrRequested = true;
-      qr.addEventListener('load', function () {
-        qr.hidden = false;
-        if (qrEmpty) qrEmpty.hidden = true;
-      });
-      qr.addEventListener('error', function () {
-        qr.hidden = true;
-        if (qrEmpty) qrEmpty.hidden = false;
-      });
-      var src = qr.getAttribute('data-qr-src');
-      if (src) qr.src = src;
-    }
 
     function setOpen(name) {
       buttons.forEach(function (btn) {
@@ -1450,7 +1515,7 @@
       panels.forEach(function (panel) {
         panel.hidden = panel.getAttribute('data-pay-panel') !== name;
       });
-      if (name === 'alipay') loadQr();
+      if (name === 'alipay') loadQrImages();
     }
 
     buttons.forEach(function (btn) {
@@ -1682,6 +1747,7 @@
     I18N.onCurrency(function () {
       updatePrices();
       updateAll();
+      if (els.confirmVisible && lastOrder) renderConfirm();
     });
 
     /* 언어가 바뀌면 사전으로 다시 그리는 부분 */

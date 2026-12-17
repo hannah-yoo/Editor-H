@@ -914,9 +914,9 @@
     out.push(txt('받는 사람', 4.5, 7.2, 3.0, { fill: INK_SOFT, weight: 700, spacing: 0.22 }));
 
     var name = String(order.name || '').trim() || '받는 분';
-    var nameSize = fitSize(name, 52, [7.6, 6.8, 6.0, 5.2, 4.5], 0);
-    out.push(txt(name, 4.5, 16.2, nameSize, { weight: 800 }));
-    out.push(txt('귀하', 4.5 + measure(name, nameSize, 0) + 1.8, 16.0, 4.2, { weight: 600, fill: INK_SOFT }));
+    var nameSize = fitSize(name, 52, [5.4, 5.0, 4.6, 4.2, 3.8], 0);
+    out.push(txt(name, 4.5, 14.8, nameSize, { weight: 800 }));
+    out.push(txt('귀하', 4.5 + measure(name, nameSize, 0) + 1.6, 14.7, 3.4, { weight: 600, fill: INK_SOFT }));
 
     var addressText = String(order.address || '').trim();
     if (order.detail) addressText += (addressText ? ' ' : '') + order.detail;
@@ -999,7 +999,7 @@
       .filter(Boolean).join(' ');
 
     out.push(txt('보내는 사람', 4.5, 7.2, 3.0, { fill: INK_SOFT, weight: 700, spacing: 0.22 }));
-    out.push(txt(name, 4.5, 16.2, fitSize(name, 63, [7.2, 6.4, 5.6, 4.8, 4.2], 0), { weight: 800 }));
+    out.push(txt(name, 4.5, 14.8, fitSize(name, 63, [5.4, 5.0, 4.6, 4.2, 3.8], 0), { weight: 800 }));
 
     var addrSize = 4.0, lineHeight = 4.8;
     var addrLines = wrap(address, 64, addrSize, 0);

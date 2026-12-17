@@ -49,7 +49,7 @@
 
       'shop.title': '매거진',
       'shop.note': '권호별로 수량을 담아 주세요. 담은 수량에 따라 고를 수 있는 배송 방식이 달라져요.',
-      'shop.bundle': '3권마다 2,000원 · 5권마다 3,000원 추가 할인',
+      'shop.bundle': '3권마다 <span class="money" data-krw="2000">2,000원</span> · 5권마다 <span class="money" data-krw="3000">3,000원</span> 추가 할인',
       'shop.noscript': '주문서를 사용하려면 브라우저에서 자바스크립트를 켜 주세요. 문의: <a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
       'order.title': '주문서',
@@ -131,7 +131,7 @@
       'form.sending': '주문서 보내는 중…',
       'form.submitNote': '입금이 확인되면 주문 순서대로 포장해 발송해요.',
       'form.payBreakdown': '상품 {sub} + 포장·배송비 {ship}',
-      'form.payBreakdownNone': '상품 {sub} + 포장·배송비 0원 (배송 방식 미선택)',
+      'form.payBreakdownNone': '상품 {sub} + 포장·배송비 {ship} (배송 방식 미선택)',
       'form.payBreakdownSale': '상품 {gross} − 여러 권 할인 {discount} + 포장·배송비 {ship}',
 
       'lookup.title': '내 주문·문의 조회',
@@ -370,7 +370,7 @@
 
       'shop.title': 'Magazine',
       'shop.note': 'Add copies issue by issue. The shipping methods you can choose depend on how many copies you add.',
-      'shop.bundle': 'Save ₩2,000 per 3 issues · ₩3,000 per 5 issues',
+      'shop.bundle': 'Save <span class="money" data-krw="2000">₩2,000</span> per 3 issues · <span class="money" data-krw="3000">₩3,000</span> per 5 issues',
       'shop.noscript': 'Please turn on JavaScript in your browser to use the order form. Contact: <a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
       'order.title': 'Order Form',
@@ -452,7 +452,7 @@
       'form.sending': 'Sending…',
       'form.submitNote': 'Once the deposit is confirmed, orders are packed and shipped in order.',
       'form.payBreakdown': 'Items {sub} + packaging & shipping {ship}',
-      'form.payBreakdownNone': 'Items {sub} + packaging & shipping ₩0 (no method chosen)',
+      'form.payBreakdownNone': 'Items {sub} + packaging & shipping {ship} (no method chosen)',
       'form.payBreakdownSale': 'Items {gross} − multi-copy discount {discount} + packaging & shipping {ship}',
 
       'lookup.title': 'Orders & Inquiries',
@@ -690,7 +690,7 @@
 
       'shop.title': '杂志',
       'shop.note': '请按期刊选择数量。可选的配送方式会随加入的数量而变化。',
-      'shop.bundle': '每3本减 ₩2,000 · 每5本减 ₩3,000',
+      'shop.bundle': '每3本减 <span class="money" data-krw="2000">₩2,000</span> · 每5本减 <span class="money" data-krw="3000">₩3,000</span>',
       'shop.noscript': '请开启浏览器 JavaScript 以使用订单。咨询：<a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
       'order.title': '订单',
@@ -772,7 +772,7 @@
       'form.sending': '正在发送…',
       'form.submitNote': '确认到款后，将按订单顺序包装寄出。',
       'form.payBreakdown': '商品 {sub} + 包装·运费 {ship}',
-      'form.payBreakdownNone': '商品 {sub} + 包装·运费 ₩0（未选配送方式）',
+      'form.payBreakdownNone': '商品 {sub} + 包装·运费 {ship}（未选配送方式）',
       'form.payBreakdownSale': '商品 {gross} − 多本优惠 {discount} + 包装·运费 {ship}',
 
       'lookup.title': '我的订单·咨询查询',
@@ -1010,7 +1010,7 @@
 
       'shop.title': 'マガジン',
       'shop.note': '号ごとに数量を入れてください。入れた冊数によって選べる配送方法が変わります。',
-      'shop.bundle': '3冊ごとに ₩2,000 · 5冊ごとに ₩3,000 追加割引',
+      'shop.bundle': '3冊ごとに <span class="money" data-krw="2000">₩2,000</span> · 5冊ごとに <span class="money" data-krw="3000">₩3,000</span> 追加割引',
       'shop.noscript': '注文フォームを使うには、ブラウザのJavaScriptを有効にしてください。お問い合わせ：<a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
       'order.title': '注文フォーム',
@@ -1092,7 +1092,7 @@
       'form.sending': '送信中…',
       'form.submitNote': '入金確認後、ご注文順に梱包して発送します。',
       'form.payBreakdown': '商品 {sub} + 梱包・送料 {ship}',
-      'form.payBreakdownNone': '商品 {sub} + 梱包・送料 ₩0（配送方法未選択）',
+      'form.payBreakdownNone': '商品 {sub} + 梱包・送料 {ship}（配送方法未選択）',
       'form.payBreakdownSale': '商品 {gross} − まとめ買い割引 {discount} + 梱包・送料 {ship}',
 
       'lookup.title': '注文・お問い合わせ照会',

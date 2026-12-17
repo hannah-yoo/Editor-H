@@ -599,7 +599,7 @@
       } else if (shippingFee() > 0) {
         els.payBreakdown.textContent = t('form.payBreakdown', { sub: won(subtotal()), ship: won(shippingFee()) });
       } else {
-        els.payBreakdown.textContent = t('form.payBreakdownNone', { sub: won(subtotal()) });
+        els.payBreakdown.textContent = t('form.payBreakdownNone', { sub: won(subtotal()), ship: won(0) });
       }
     }
     if (els.agreeAmount) els.agreeAmount.textContent = won(grandTotal());

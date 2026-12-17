@@ -16,7 +16,9 @@
      --------------------------------------------------------------------- */
   var STORE_ITEMS = Array.isArray(window.STORE_ITEMS) ? window.STORE_ITEMS : [];
 
-  var PRODUCTS = STORE_ITEMS.map(function (item) {
+  var PRODUCTS = STORE_ITEMS
+    .filter(function (item) { return item.visible !== false; })  /* visible: false 는 사이트에서 숨김 */
+    .map(function (item) {
     var images = Array.isArray(item.images) ? item.images : [];
     return {
       id: item.id,

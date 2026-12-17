@@ -90,8 +90,11 @@ window.STORE_ITEMS = [
     description: '표지 이미지 준비 중 · 표지가 준비되면 이 자리에 들어갑니다.',
     price: 5000,
     originalPrice: 6000,
-    /* 이미지가 준비되면 assets/items/blue-things/ 에 넣고 아래처럼 채우세요.
+    /* 지금은 사이트에 보이지 않게 해 둡니다.
+       다시 판매하려면 아래 visible: false 를 지우거나 visible: true 로 바꾸세요.
+       (이미지가 준비되면 assets/items/blue-things/ 에 넣고 images 를 채우면 됩니다.)
        images: ['assets/items/blue-things/01.webp']  */
+    visible: false,
     images: [],
     cover: {
       theme: 'blue',

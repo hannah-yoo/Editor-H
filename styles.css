@@ -30,6 +30,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
 }
 
 html, body, input, button, select, textarea, optgroup, option {
@@ -44,10 +48,13 @@ body {
   line-height: 1.65;
   font-weight: 400;
   letter-spacing: -0.01em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   word-break: keep-all;
   overflow-wrap: break-word;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 img { max-width: 100%; display: block; height: auto; }
@@ -62,6 +69,42 @@ h1, h2, h3, h4 {
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.035em;
+}
+
+/* 라틴 문자 라벨: 커닝 + 광학 자간 통일 (편집 디자인 기준) */
+.eyebrow,
+.brand-sub,
+.cover-kicker,
+.panel-title,
+.confirm-label,
+.lookup-subtitle,
+.inquiry-k,
+.inquiry-answer-label,
+.footer-label,
+.footer-sub,
+.fieldset-num,
+.footer-social a {
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "calt" 1;
+  letter-spacing: 0.15em;
+  font-optical-sizing: auto;
+}
+
+/* 숫자: 고정폭 + 살짝 좁게 */
+.price-now,
+.price-was,
+.bank-account,
+.pay-amount,
+.confirm-amount,
+.confirm-order,
+.summary-total,
+.summary-item-amount,
+.order-no,
+.guide-v,
+.cart-bar-total,
+.pay-bank-name {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "kern" 1;
 }
 
 .wrap {

@@ -241,7 +241,7 @@
 
       var slides = gallery.map(function (src, i) {
         return '<figure class="slide' + (i === 0 ? ' is-active' : '') + '">' +
-          '<img src="' + src + '" alt="' + esc(t('card.alt', { name: label, i: i + 1 })) + '"' +
+          '<img src="' + esc(src) + '" alt="' + esc(t('card.alt', { name: label, i: i + 1 })) + '"' +
           (i === 0 ? '' : ' loading="lazy"') + ' decoding="async">' +
           '</figure>';
       }).join('');
@@ -263,7 +263,7 @@
       }
 
       return '' +
-        '<article class="card" data-id="' + p.id + '">' +
+        '<article class="card" data-id="' + esc(p.id) + '">' +
           '<div class="card-media">' +
             '<div class="slideshow" data-slideshow role="group" aria-label="' + esc(t('card.group', { name: label })) + '">' +
               badge +
@@ -289,11 +289,11 @@
               ? '<div class="card-buy card-buy-soon"><p class="card-soon">' + esc(t('card.comingSoonNote')) + '</p></div>'
               : '<div class="card-buy">' +
                   '<div class="qty">' +
-                    '<button type="button" class="qty-btn qty-minus" data-id="' + p.id + '" aria-label="' + esc(t('card.ariaMinus', { name: label })) + '" disabled>−</button>' +
-                    '<span class="qty-value" data-qty-for="' + p.id + '" aria-live="polite">0</span>' +
-                    '<button type="button" class="qty-btn qty-plus" data-id="' + p.id + '" aria-label="' + esc(t('card.ariaPlus', { name: label })) + '">+</button>' +
+                    '<button type="button" class="qty-btn qty-minus" data-id="' + esc(p.id) + '" aria-label="' + esc(t('card.ariaMinus', { name: label })) + '" disabled>−</button>' +
+                    '<span class="qty-value" data-qty-for="' + esc(p.id) + '" aria-live="polite">0</span>' +
+                    '<button type="button" class="qty-btn qty-plus" data-id="' + esc(p.id) + '" aria-label="' + esc(t('card.ariaPlus', { name: label })) + '">+</button>' +
                   '</div>' +
-                  '<p class="card-picked" data-picked-for="' + p.id + '"></p>' +
+                  '<p class="card-picked" data-picked-for="' + esc(p.id) + '"></p>' +
                 '</div>') +
           '</div>' +
         '</article>';

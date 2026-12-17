@@ -621,7 +621,7 @@
 
   function apply() {
     document.documentElement.lang = current === 'en' ? 'en' : 'ko';
-    document.documentElement.setAttribute('data-lang', current);
+    document.documentElement.setAttribute('data-lang-mode', current);
 
     each('[data-i18n]', function (el) {
       var key = el.getAttribute('data-i18n');
@@ -652,7 +652,7 @@
     setMeta('property', 'og:description', t('meta.ogDescription'));
     setMeta('property', 'og:locale', current === 'en' ? 'en_US' : 'ko_KR');
 
-    each('[data-lang]', function (btn) {
+    each('button[data-lang]', function (btn) {
       var active = btn.getAttribute('data-lang') === current;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -691,7 +691,8 @@
 
   function bindToggle() {
     document.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('[data-lang]') : null;
+      /* 헤더의 KR / EN 버튼만 — <html data-lang-mode> 는 건드리지 않습니다 */
+      var btn = e.target.closest ? e.target.closest('button[data-lang]') : null;
       if (!btn) return;
       e.preventDefault();
       var lang = normalize(btn.getAttribute('data-lang'));
@@ -704,7 +705,7 @@
   current = detect();
   try { window.localStorage.setItem(LANG_KEY, current); } catch (e) { /* 무시 */ }
   document.documentElement.lang = current === 'en' ? 'en' : 'ko';
-  document.documentElement.setAttribute('data-lang', current);
+  document.documentElement.setAttribute('data-lang-mode', current);
 
   window.EditorHI18n = {
     t: t,

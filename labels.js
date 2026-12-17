@@ -903,72 +903,44 @@
         '" rx="1.6" fill="none" stroke="' + CUT + '" stroke-width="0.15" stroke-opacity="0.55" stroke-dasharray="1.4 1.4"/>');
     }
 
-    /* ---------- 보내는 사람 ---------- */
-    var senderName = String(sender.name || '').trim();
-    var senderPhone = String(sender.phone || '').trim();
-    var senderPost = String(sender.postcode || '').trim();
-    var senderAddress = [String(sender.address || '').trim(), String(sender.detail || '').trim()]
-      .filter(Boolean).join(' ');
-
-    out.push(txt('보내는 사람', 4, 6.5, 1.75, { fill: INK_SOFT, weight: 700, spacing: 0.22 }));
-    out.push(txt(senderName || '보내는 사람', 4, 11.3,
-      fitSize(senderName || '보내는 사람', 32.5, [3, 2.7, 2.4, 2.1], 0), { weight: 800 }));
-
-    var senderLines = wrap(senderAddress, 33.4, 2.05, 0).slice(0, 3);
-    var sy = 15.2;
-    senderLines.forEach(function (line) {
-      out.push(txt(line, 4, sy, 2.05, { fill: INK_SOFT }));
-      sy += 2.6;
-    });
-    if (senderPhone) { out.push(txt(senderPhone, 4, sy + 1.3, 2, { fill: INK_SOFT })); sy += 3.8; }
-    if (senderPost) out.push(txt('우 ' + senderPost, 4, sy + 1.1, 1.85, { fill: INK_SOFT }));
-
-    out.push(txt('장, 장, 장.', 4, 36.9, 2.3, { weight: 900 }));
-    out.push(txt('EDITOR H · 발송 라벨', 4, 39.7, 1.3, { fill: INK_SOFT, spacing: 0.1 }));
-
-    out.push('<line x1="42.2" y1="3.6" x2="42.2" y2="39.2" stroke="' + RULE + '" stroke-width="0.22"/>');
-
-    /* ---------- 받는 사람 ---------- */
+    /* ---------- 받는 사람 (전면 단독 레이아웃 — 보내는 사람 라벨과 동일 규격) ---------- */
     var method = String(order.method || '').trim() || '우편';
-    var badgeWidth = Math.min(measure(method, 1.95, 0.12) + 5.2, 30);
-    var badgeX = 101.2 - badgeWidth;
-    out.push('<rect x="' + n(badgeX) + '" y="2.6" width="' + n(badgeWidth) + '" height="4.6" rx="2.3" fill="' + INK + '"/>');
-    out.push(txt(method, badgeX + badgeWidth / 2, 5.9, 1.95,
+    var badgeWidth = Math.min(measure(method, 1.95, 0.12) + 5.2, 28);
+    var badgeX = 100.5 - badgeWidth;
+    out.push('<rect x="' + n(badgeX) + '" y="3.2" width="' + n(badgeWidth) + '" height="4.6" rx="2.3" fill="' + INK + '"/>');
+    out.push(txt(method, badgeX + badgeWidth / 2, 6.5, 1.95,
       { fill: '#FFFFFF', weight: 700, anchor: 'middle', spacing: 0.04 }));
 
-    out.push(txt('받는 사람', 45, 6.5, 1.75, { fill: INK_SOFT, weight: 700, spacing: 0.22 }));
+    out.push(txt('받는 사람', 5, 7.2, 2, { fill: INK_SOFT, weight: 700, spacing: 0.26 }));
 
     var name = String(order.name || '').trim() || '받는 분';
-    var nameSize = fitSize(name, 40, [5.4, 4.9, 4.4, 3.9, 3.4], 0);
-    out.push(txt(name, 45, 14, nameSize, { weight: 800 }));
-    out.push(txt('귀하', 45 + measure(name, nameSize, 0) + 1.3, 13.9, 2.9, { weight: 500, fill: INK_SOFT }));
+    var nameSize = fitSize(name, 54, [6.2, 5.6, 5, 4.4, 3.8], 0);
+    out.push(txt(name, 5, 15.6, nameSize, { weight: 800 }));
+    out.push(txt('귀하', 5 + measure(name, nameSize, 0) + 1.5, 15.4, 3.1, { weight: 500, fill: INK_SOFT }));
 
     var addressText = String(order.address || '').trim();
     if (order.detail) addressText += (addressText ? ' ' : '') + order.detail;
     if (!addressText) addressText = '—';
 
-    var size = 2.6, lineHeight = 2.9;
-    var lines = wrap(addressText, 55.4, size, 0);
-    if (lines.length > 4) {
-      size = 2.35; lineHeight = 2.75;
-      lines = wrap(addressText, 55.4, size, 0);
+    var addrSize = 2.9, lineHeight = 3.4;
+    var lines = wrap(addressText, 63, addrSize, 0);
+    if (lines.length > 3) {
+      addrSize = 2.5; lineHeight = 3.0;
+      lines = wrap(addressText, 63, addrSize, 0);
     }
-    if (lines.length > 4) {
-      size = 2.15; lineHeight = 2.5;
-      lines = wrap(addressText, 55.4, size, 0);
+    if (lines.length > 3) {
+      lines = lines.slice(0, 3);
+      lines[2] = trimTo(lines[2] + '…', 63, addrSize);
     }
-    if (lines.length > 4) {
-      lines = lines.slice(0, 4);
-      lines[3] = trimTo(lines[3] + '…', 55.4, size);
-    }
-    var ay = 18.2;
+    var ay = 21.6;
     lines.forEach(function (line) {
-      out.push(txt(line, 45, ay, size, { fill: INK }));
+      out.push(txt(line, 5, ay, addrSize, { fill: INK }));
       ay += lineHeight;
     });
 
     if (prefs.showPhone && order.phone) {
-      out.push(txt('☎ ' + order.phone, 45, 30.4, 2.35, { weight: 500, fill: INK_SOFT }));
+      var phoneY = Math.min(21.6 + lineHeight * Math.max(lines.length, 1) + 2.4, 35.0);
+      out.push(txt('☎ ' + order.phone, 5, phoneY, 2.4, { weight: 500, fill: INK }));
     }
 
     if (prefs.showTag) {
@@ -976,27 +948,20 @@
       if (order.orderNo) tags.push('주문 ' + order.orderNo);
       if (order.items) tags.push(shortItems(order.items));
       if (order.qty) tags.push('총 ' + order.qty + '권');
-
-      var ty = 33.4;
-      tags.forEach(function (entry) {
-        wrap(entry, 22.2, 1.8, 0).slice(0, 2).forEach(function (line) {
-          if (ty > 39.6) return;
-          out.push(txt(line, 45, ty, 1.8, { fill: INK_SOFT }));
-          ty += 2;
-        });
-      });
+      var tagLine = trimTo(tags.join(' · '), 66, 1.9);
+      if (tagLine) out.push(txt(tagLine, 5, 39.1, 1.9, { fill: INK_SOFT }));
     }
 
     /* ---------- 우편번호 ---------- */
-    out.push('<rect x="67.8" y="27.4" width="33.4" height="11.6" rx="1.2" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.35"/>');
-    out.push(txt('우편번호', 69.6, 30.9, 1.65, { fill: ZIP_INK, weight: 700, spacing: 0.16 }));
+    out.push('<rect x="73.5" y="25.8" width="27" height="12.2" rx="1.2" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.35"/>');
+    out.push(txt('우편번호', 75.3, 29.3, 1.65, { fill: ZIP_INK, weight: 700, spacing: 0.16 }));
     var zip = String(order.postcode || '').replace(/\D/g, '').slice(0, 5);
     if (zip) {
-      out.push(txt(zip, 84.5, 37.7, 6.2, { weight: 800, anchor: 'middle', spacing: 1 }));
+      out.push(txt(zip, 87, 36.2, 5.8, { weight: 800, anchor: 'middle', spacing: 1 }));
     } else if (String(order.method || '').indexOf('CU') !== -1) {
-      out.push(txt('CU', 84.5, 37.4, 5.2, { weight: 800, anchor: 'middle', spacing: 1.2 }));
+      out.push(txt('CU', 87, 36.0, 5.0, { weight: 800, anchor: 'middle', spacing: 1.2 }));
     } else {
-      out.push(txt('—', 84.5, 37.7, 5.4, { weight: 700, anchor: 'middle', fill: INK_SOFT }));
+      out.push(txt('—', 87, 36.2, 5.2, { weight: 700, anchor: 'middle', fill: INK_SOFT }));
     }
 
     return '<g fill="' + INK + '">' + out.join('') + '</g>';

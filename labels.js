@@ -944,7 +944,7 @@
     });
 
     if (prefs.showPhone && order.phone) {
-      out.push(txt('☎ ' + order.phone, 45, 30.8, 2.35, { weight: 500, fill: '#3C372F' }));
+      out.push(txt('☎ ' + order.phone, 45, 30.4, 2.35, { weight: 500, fill: '#3C372F' }));
     }
 
     if (prefs.showTag) {
@@ -953,12 +953,12 @@
       if (order.items) tags.push(shortItems(order.items));
       if (order.qty) tags.push('총 ' + order.qty + '권');
 
-      var ty = 33.9;
+      var ty = 33.4;
       tags.forEach(function (entry) {
-        wrap(entry, 21.4, 1.7, 0).slice(0, 2).forEach(function (line) {
-          if (ty > 39.5) return;
-          out.push(txt(line, 45, ty, 1.7, { fill: '#8A847C' }));
-          ty += 1.9;
+        wrap(entry, 22.2, 1.8, 0).slice(0, 2).forEach(function (line) {
+          if (ty > 39.6) return;
+          out.push(txt(line, 45, ty, 1.8, { fill: '#8A847C' }));
+          ty += 2;
         });
       });
     }

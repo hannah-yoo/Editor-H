@@ -598,7 +598,6 @@
       phone: els.phone.value.trim(),
       depositor: els.depositor.value.trim() || name,
       email: els.email.value.trim(),
-      instagram: els.instagram.value.trim(),
       depositDate: els.depositDate.value || todayISO(),
       items: items,
       itemsText: items.map(function (it) { return it.name + ' ×' + it.qty; }).join(' / '),
@@ -690,10 +689,10 @@
     var notice = els.confirmNotice;
     if (status === 'demo') {
       notice.hidden = false;
-      notice.textContent = '미리보기 모드입니다. config.js에 Apps Script 웹 앱 주소가 아직 없어서 주문이 시트에 기록되지 않았습니다. 아래 주문 내용을 복사해 인스타그램 @hannah.yoo.hy 또는 hannah.yoo.hy@gmail.com으로 보내 주세요.';
+      notice.textContent = '미리보기 모드입니다. config.js에 Apps Script 웹 앱 주소가 아직 없어서 주문이 시트에 기록되지 않았습니다. 아래 주문 내용을 복사해 hannah.yoo.hy@gmail.com으로 보내 주세요.';
     } else if (status === 'error') {
       notice.hidden = false;
-      notice.textContent = '자동 접수가 확인되지 않았습니다. 주문번호를 보관하고, 아래 주문 내용을 복사해 인스타그램 @hannah.yoo.hy 또는 hannah.yoo.hy@gmail.com으로 보내 주세요.';
+      notice.textContent = '자동 접수가 확인되지 않았습니다. 주문번호를 보관하고, 아래 주문 내용을 복사해 hannah.yoo.hy@gmail.com으로 보내 주세요.';
     } else {
       notice.hidden = true;
       notice.textContent = '';
@@ -751,72 +750,121 @@
   }
 
   /* ---------------------------------------------------------------------
-     6-2. 주문 조회 (비회원) — 서버가 없을 때는 이 브라우저에 저장된 주문으로
+     6-2. 비회원 주문·문의 조회 (서버가 없을 때는 이 브라우저에 저장된 기록으로)
      --------------------------------------------------------------------- */
   var LS_KEY = 'editorh-store-orders-v1';
+  var LS_INQ_KEY = 'editorh-store-inquiries-v1';
 
-  function loadLocalOrders() {
+  function loadLocal(key) {
     try {
-      var raw = window.localStorage.getItem(LS_KEY);
+      var raw = window.localStorage.getItem(key);
       var arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? arr : [];
     } catch (e) { return []; }
   }
 
-  function saveLocalOrder(payload) {
+  function saveLocal(key, record, idField) {
     try {
-      var list = loadLocalOrders().filter(function (o) { return o.orderNo !== payload.orderNo; });
-      list.unshift({
-        orderNo: payload.orderNo,
-        orderedAt: payload.orderedAt,
-        depositDate: payload.depositDate,
-        name: payload.name,
-        depositor: payload.depositor,
-        instagram: payload.instagram || '',
-        email: payload.email || '',
-        itemsText: payload.itemsText,
-        totalQty: payload.totalQty,
-        total: payload.total,
-        shippingMethod: payload.shippingMethod,
-        depositStatus: '미확인',
-        shippingStatus: '접수',
-        tracking: ''
-      });
-      window.localStorage.setItem(LS_KEY, JSON.stringify(list.slice(0, 50)));
+      var list = loadLocal(key).filter(function (o) { return o[idField] !== record[idField]; });
+      list.unshift(record);
+      window.localStorage.setItem(key, JSON.stringify(list.slice(0, 50)));
     } catch (e) { /* 저장할 수 없는 브라우저는 건너뜁니다 */ }
+  }
+
+  function loadLocalOrders() { return loadLocal(LS_KEY); }
+  function loadLocalInquiries() { return loadLocal(LS_INQ_KEY); }
+
+  function saveLocalOrder(payload) {
+    saveLocal(LS_KEY, {
+      orderNo: payload.orderNo,
+      orderedAt: payload.orderedAt,
+      depositDate: payload.depositDate,
+      name: payload.name,
+      depositor: payload.depositor,
+      instagram: '',
+      phone: payload.phone || '',
+      email: payload.email || '',      itemsText: payload.itemsText,
+      totalQty: payload.totalQty,
+      total: payload.total,
+      shippingMethod: payload.shippingMethod,
+      depositStatus: '미확인',
+      shippingStatus: '접수',
+      tracking: ''
+    }, 'orderNo');
+  }
+
+  function saveLocalInquiry(payload) {
+    saveLocal(LS_INQ_KEY, {
+      inquiryNo: payload.inquiryNo,
+      createdAt: payload.createdAt,
+      name: payload.name,
+      contact: payload.contact,
+      relatedOrderNo: payload.relatedOrderNo || '',
+      message: payload.message,
+      answerStatus: '대기',
+      answer: '',
+      answeredAt: ''
+    }, 'inquiryNo');
   }
 
   function normName(value) {
     return String(value || '').replace(/\s+/g, '').toLowerCase();
   }
 
-  function normIg(value) {
+  function normPhone(value) {
+    return String(value || '').replace(/[^0-9]/g, '');
+  }
+
+  function contactEmail(value) {
     var s = String(value || '').trim().toLowerCase();
-    if (s.indexOf('instagram.com/') !== -1) s = s.split('instagram.com/').pop();
-    return s.replace(/^@+/, '').replace(/\/+$/, '').replace(/\s+/g, '');
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s) ? s : '';
+  }
+
+  function contactPhone(value) {
+    var s = String(value || '').trim();
+    if (!s || contactEmail(s)) return '';
+    var d = normPhone(s);
+    return d.length >= 9 ? d : '';
   }
 
   function lookupQuery() {
     return {
       name: normName(els.lookupName.value),
-      orderNo: String(els.lookupOrder.value || '').replace(/\s+/g, '').toLowerCase(),
-      instagram: normIg(els.lookupInstagram.value),
+      code: String(els.lookupOrder.value || '').replace(/\s+/g, '').toLowerCase(),
+      phone: normPhone(els.lookupPhone.value),
       email: String(els.lookupEmail.value || '').trim().toLowerCase(),
       date: els.lookupDate.value || ''
     };
   }
 
-  function lookupLocal(q) {
+  function lookupLocalOrders(q) {
     return loadLocalOrders().filter(function (o) {
       if (normName(o.name) !== q.name && normName(o.depositor) !== q.name) return false;
       var hits = [];
-      if (q.orderNo) hits.push(String(o.orderNo || '').replace(/\s+/g, '').toLowerCase() === q.orderNo);
-      if (q.instagram) hits.push(normIg(o.instagram) === q.instagram);
+      if (q.code) hits.push(String(o.orderNo || '').replace(/\s+/g, '').toLowerCase() === q.code);
+      if (q.phone) hits.push(normPhone(o.phone) === q.phone);
       if (q.email) hits.push(String(o.email || '').trim().toLowerCase() === q.email);
       if (q.date) hits.push(String(o.orderedAt || '').slice(0, 10) === q.date || String(o.depositDate || '') === q.date);
       return hits.length > 0 && hits.indexOf(true) !== -1;
     }).sort(function (a, b) {
       return String(b.orderedAt).localeCompare(String(a.orderedAt));
+    });
+  }
+
+  function lookupLocalInquiries(q) {
+    return loadLocalInquiries().filter(function (o) {
+      if (normName(o.name) !== q.name) return false;
+      var hits = [];
+      if (q.code) {
+        hits.push(String(o.inquiryNo || '').replace(/\s+/g, '').toLowerCase() === q.code);
+        hits.push(String(o.relatedOrderNo || '').replace(/\s+/g, '').toLowerCase() === q.code);
+      }
+      if (q.phone) hits.push(contactPhone(o.contact) === q.phone);
+      if (q.email) hits.push(contactEmail(o.contact) === q.email);
+      if (q.date) hits.push(String(o.createdAt || '').slice(0, 10) === q.date);
+      return hits.length > 0 && hits.indexOf(true) !== -1;
+    }).sort(function (a, b) {
+      return String(b.createdAt).localeCompare(String(a.createdAt));
     });
   }
 
@@ -837,31 +885,32 @@
       els.lookupName.focus();
       return;
     }
-    if (!q.orderNo && !q.instagram && !q.email && !q.date) {
-      setLookupError('이름 외에 주문번호·인스타 아이디·이메일·주문일 중 하나 이상을 입력해 주세요.');
+    if (!q.code && !q.phone && !q.email && !q.date) {
+      setLookupError('이름 외에 주문번호·문의번호·이메일·연락처·날짜 중 하나 이상을 입력해 주세요.');
       els.lookupOrder.focus();
       return;
     }
 
     var btn = els.lookupBtn;
-    var label = '주문 조회하기';
+    var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = '조회 중…';
 
-    function finish(orders, note) {
+    function finish(orders, inquiries, note) {
       btn.disabled = false;
       btn.textContent = label;
-      renderLookup(orders, note);
+      renderLookup(orders, inquiries, note);
     }
 
     if (!APPS_SCRIPT_URL) {
-      finish(lookupLocal(q), '미리보기 모드입니다. Apps Script를 연결하기 전에는 이 브라우저에서 만든 주문만 조회됩니다.');
+      finish(lookupLocalOrders(q), lookupLocalInquiries(q),
+        '미리보기 모드입니다. Apps Script를 연결하기 전에는 이 브라우저에서 남긴 주문·문의만 조회됩니다.');
       return;
     }
 
     var params = ['name=' + encodeURIComponent(els.lookupName.value.trim())];
-    if (els.lookupOrder.value.trim()) params.push('orderNo=' + encodeURIComponent(els.lookupOrder.value.trim()));
-    if (els.lookupInstagram.value.trim()) params.push('instagram=' + encodeURIComponent(els.lookupInstagram.value.trim()));
+    if (els.lookupOrder.value.trim()) params.push('code=' + encodeURIComponent(els.lookupOrder.value.trim()));
+    if (els.lookupPhone.value.trim()) params.push('phone=' + encodeURIComponent(els.lookupPhone.value.trim()));
     if (els.lookupEmail.value.trim()) params.push('email=' + encodeURIComponent(els.lookupEmail.value.trim()));
     if (q.date) params.push('date=' + encodeURIComponent(q.date));
 
@@ -872,14 +921,16 @@
       .then(function (text) {
         var json = null;
         try { json = JSON.parse(text); } catch (e) {}
-        if (json && json.ok && Array.isArray(json.orders)) {
-          finish(json.orders, '');
+        if (json && json.ok && (Array.isArray(json.orders) || Array.isArray(json.inquiries))) {
+          finish(json.orders || [], json.inquiries || [], '');
         } else {
-          finish(lookupLocal(q), '주문을 불러오지 못했습니다. 이 브라우저에 남아 있는 주문만 보여 줍니다.');
+          finish(lookupLocalOrders(q), lookupLocalInquiries(q),
+            '주문·문의를 불러오지 못했습니다. 이 브라우저에 남아 있는 기록만 보여 줍니다.');
         }
       })
       .catch(function () {
-        finish(lookupLocal(q), '주문을 불러오지 못했습니다. 이 브라우저에 남아 있는 주문만 보여 줍니다.');
+        finish(lookupLocalOrders(q), lookupLocalInquiries(q),
+          '주문·문의를 불러오지 못했습니다. 이 브라우저에 남아 있는 기록만 보여 줍니다.');
       });
   }
 
@@ -912,21 +963,169 @@
     '</article>';
   }
 
-  function renderLookup(orders, note) {
+  function inquiryItemHtml(o) {
+    var answered = !!(o.answer && String(o.answer).trim());
+    var answerDate = o.answeredAt ? String(o.answeredAt) : '';
+    return '<article class="order-item inquiry-item">' +
+      '<div class="order-item-head">' +
+        '<p class="order-no">' + esc(o.inquiryNo || '') + '</p>' +
+        '<span class="order-status ' + (answered ? 'is-done' : 'is-wait') + '">' + (answered ? '답변완료' : '답변대기') + '</span>' +
+      '</div>' +
+      '<dl class="order-meta">' +
+        metaRow('접수일시', o.createdAt || '—') +
+        metaRow('관련 주문', o.relatedOrderNo || '—') +
+      '</dl>' +
+      '<p class="inquiry-message">' + esc(o.message || '') + '</p>' +
+      (answered
+        ? '<div class="inquiry-answer">' +
+            '<span class="inquiry-answer-label">답변</span>' +
+            '<span class="inquiry-answer-text">' + esc(o.answer) + '</span>' +
+            (answerDate ? '<span class="inquiry-answer-label">' + esc(answerDate) + '</span>' : '') +
+          '</div>'
+        : '<p class="inquiry-answer-wait">아직 답변이 등록되지 않았습니다. 답변이 달리면 이 화면에 표시되고, 급한 문의는 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>으로도 보내 주세요.</p>') +
+    '</article>';
+  }
+
+  function renderLookup(orders, inquiries, note) {
     var box = els.lookupResults;
     if (!box) return;
-    if (!orders || !orders.length) {
+    var o = orders || [];
+    var n = inquiries || [];
+
+    if (!o.length && !n.length) {
       box.innerHTML = '<p class="lookup-empty">' +
         (note ? esc(note) + '<br><br>' : '') +
-        '일치하는 주문을 찾지 못했습니다. 이름 표기와 확인 정보를 다시 확인해 주세요.<br>' +
-        '계속 찾기 어려우면 <a href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener">인스타그램 @hannah.yoo.hy</a>로 문의해 주세요.' +
+        '일치하는 주문이나 문의를 찾지 못했습니다. 이름 표기와 확인 정보를 다시 확인해 주세요.<br>' +
+        '계속 찾기 어려우면 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>으로 문의해 주세요.' +
         '</p>';
       return;
     }
-    box.innerHTML =
-      (note ? '<p class="lookup-hint">' + esc(note) + '</p>' : '') +
-      '<p class="lookup-count">' + orders.length + '건의 주문</p>' +
-      orders.map(orderItemHtml).join('');
+
+    var html = (note ? '<p class="lookup-hint">' + esc(note) + '</p>' : '') +
+      '<p class="lookup-count">주문 ' + o.length + '건 · 문의 ' + n.length + '건</p>';
+
+    if (o.length) {
+      html += '<div class="lookup-group">' +
+        '<h3 class="lookup-subtitle">주문 내역</h3>' +
+        o.map(orderItemHtml).join('') +
+        '</div>';
+    }
+    if (n.length) {
+      html += '<div class="lookup-group">' +
+        '<h3 class="lookup-subtitle">문의 및 답변</h3>' +
+        n.map(inquiryItemHtml).join('') +
+        '</div>';
+    }
+
+    box.innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------------------
+     6-3. 문의 접수 (모달 폼)
+     --------------------------------------------------------------------- */
+  function inquiryNumber() {
+    var now = new Date();
+    var ymd = String(now.getFullYear()) + pad2(now.getMonth() + 1) + pad2(now.getDate());
+    var rand = String(Math.floor(Math.random() * 9000) + 1000);
+    return 'EHQ-' + ymd + '-' + rand;
+  }
+
+  function setInquiryError(message) {
+    var node = els.errInquiry;
+    if (!node) return;
+    node.textContent = message || '';
+    node.hidden = !message;
+  }
+
+  function submitInquiry(event) {
+    event.preventDefault();
+    setInquiryError('');
+
+    var name = els.inqName.value.trim();
+    var contact = els.inqContact.value.trim();
+    var related = els.inqOrder.value.trim();
+    var message = els.inqMessage.value.trim();
+
+    if (!name) {
+      setInquiryError('이름을 입력해 주세요.');
+      els.inqName.focus();
+      return;
+    }
+    if (!contact) {
+      setInquiryError('답변받을 이메일이나 연락처를 적어 주세요.');
+      els.inqContact.focus();
+      return;
+    }
+    if (!contactEmail(contact) && normPhone(contact).length < 9) {
+      setInquiryError('연락처를 이메일 주소나 휴대폰 번호로 적어 주세요.');
+      els.inqContact.focus();
+      return;
+    }
+    if (message.length < 2) {
+      setInquiryError('문의 내용을 적어 주세요.');
+      els.inqMessage.focus();
+      return;
+    }
+
+    var payload = {
+      type: 'inquiry',
+      inquiryNo: inquiryNumber(),
+      createdAt: stamp(new Date()),
+      name: name,
+      contact: contact,
+      relatedOrderNo: related,
+      message: message
+    };
+
+    saveLocalInquiry(payload);
+
+    var btn = els.inqSubmit;
+    var label = '문의 보내기';
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+
+    function done(status) {
+      btn.disabled = false;
+      btn.textContent = label;
+      els.inquiryForm.hidden = true;
+      els.inquiryDone.hidden = false;
+      els.inquiryDoneNo.textContent = payload.inquiryNo;
+      if (status === 'ok') {
+        els.inquiryDoneHint.innerHTML = '문의가 접수되었습니다. 답변이 등록되면 아래 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.';
+      } else if (status === 'error') {
+        els.inquiryDoneHint.textContent = '자동 접수가 확인되지 않았습니다. 문의번호를 보관하고 hannah.yoo.hy@gmail.com으로도 알려 주세요.';
+      } else {
+        els.inquiryDoneHint.textContent = '미리보기 모드입니다. 이 브라우저에만 저장되었고, Apps Script를 연결하면 시트(문의내역)로 접수됩니다.';
+      }
+    }
+
+    if (!APPS_SCRIPT_URL) {
+      setTimeout(function () { done('demo'); }, 300);
+      return;
+    }
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'cors',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.text(); })
+      .then(function (text) {
+        var json = null;
+        try { json = JSON.parse(text); } catch (e) {}
+        done(json && json.ok === true ? 'ok' : 'error');
+      })
+      .catch(function () { done('error'); });
+  }
+
+  function resetInquiryForm() {
+    if (!els.inquiryForm) return;
+    els.inquiryForm.reset();
+    setInquiryError('');
+    els.inquiryForm.hidden = false;
+    els.inquiryDone.hidden = true;
   }
 
   /* ---------------------------------------------------------------------
@@ -1053,7 +1252,6 @@
     els.phone = document.getElementById('phone');
     els.depositor = document.getElementById('depositor');
     els.email = document.getElementById('email');
-    els.instagram = document.getElementById('instagram');
     els.depositDate = document.getElementById('deposit-date');
     els.postcode = document.getElementById('postcode');
     els.address = document.getElementById('address');
@@ -1072,12 +1270,22 @@
     els.lookupForm = document.getElementById('lookup-form');
     els.lookupName = document.getElementById('lookup-name');
     els.lookupOrder = document.getElementById('lookup-order');
-    els.lookupInstagram = document.getElementById('lookup-instagram');
+    els.lookupPhone = document.getElementById('lookup-phone');
     els.lookupEmail = document.getElementById('lookup-email');
     els.lookupDate = document.getElementById('lookup-date');
     els.lookupResults = document.getElementById('lookup-results');
     els.lookupBtn = document.getElementById('lookup-btn');
     els.errLookup = document.getElementById('err-lookup');
+    els.inquiryForm = document.getElementById('inquiry-form');
+    els.inqName = document.getElementById('inq-name');
+    els.inqContact = document.getElementById('inq-contact');
+    els.inqOrder = document.getElementById('inq-order');
+    els.inqMessage = document.getElementById('inq-message');
+    els.errInquiry = document.getElementById('err-inquiry');
+    els.inqSubmit = document.getElementById('inquiry-submit');
+    els.inquiryDone = document.getElementById('inquiry-done');
+    els.inquiryDoneNo = document.getElementById('inquiry-done-no');
+    els.inquiryDoneHint = document.getElementById('inquiry-done-hint');
     els.confirmVisible = false;
   }
 
@@ -1130,8 +1338,14 @@
     /* 입금 예정일 기본값: 오늘 (필요하면 바꿀 수 있음) */
     if (els.depositDate && !els.depositDate.value) els.depositDate.value = todayISO();
 
-    /* 비회원 주문 조회 */
+    /* 비회원 주문·문의 조회 */
     if (els.lookupForm) els.lookupForm.addEventListener('submit', handleLookup);
+
+    /* 문의 폼 */
+    if (els.inquiryForm) els.inquiryForm.addEventListener('submit', submitInquiry);
+    $$('[data-inquiry-reset]').forEach(function (btn) {
+      btn.addEventListener('click', resetInquiryForm);
+    });
 
     /* 새 주문서 */
     var newOrder = document.getElementById('new-order-btn');

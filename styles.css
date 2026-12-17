@@ -1077,6 +1077,7 @@ h1, h2, h3, h4 {
 }
 @media (min-width: 700px) {
   .footer-inner { grid-template-columns: 1fr auto; align-items: start; }
+  .footer-social { grid-column: 1 / -1; padding-top: 4px; }
 }
 .footer-title { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; }
 .footer-sub {
@@ -1335,6 +1336,79 @@ body.has-cart-bar { padding-bottom: 78px; }
 .inquiry-list .copy-btn { justify-self: start; margin-top: 4px; }
 .inquiry-ok { width: 100%; }
 
+.inquiry-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.inquiry-form-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.inquiry-form .field { gap: 5px; }
+.inquiry-form .field label { font-size: 12px; }
+.inquiry-form .field textarea { min-height: 96px; }
+.inquiry-form-note { font-size: 11px; color: var(--muted); line-height: 1.6; text-align: center; }
+.inquiry-done { display: grid; gap: 10px; padding-top: 6px; }
+.inquiry-done-title { font-size: 16px; font-weight: 800; }
+.inquiry-done-no {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  padding: 10px 12px;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  text-align: center;
+}
+.inquiry-done-hint { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+/* 조회 결과 구역 */
+.lookup-group { display: grid; gap: 10px; }
+.lookup-subtitle {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 4px;
+}
+.inquiry-item .order-meta { grid-template-columns: minmax(0, 1fr); }
+.inquiry-message {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.inquiry-answer {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--ink);
+  background: var(--paper-2);
+  border-radius: 0 2px 2px 0;
+}
+.inquiry-answer-label { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--muted); }
+.inquiry-answer-text { font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.inquiry-answer-wait { font-size: 12px; color: var(--muted); }
+
+.inquiry-done-actions { display: grid; gap: 8px; margin-top: 2px; }
+@media (min-width: 420px) {
+  .inquiry-done-actions { grid-template-columns: 1fr 1fr; }
+}
+
+.footer-social a {
+  font-size: 12px;
+  color: rgba(251, 249, 244, 0.55);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.footer-social a:hover { color: var(--paper); text-decoration: underline; }
 .footer-inquiry {
   margin-top: 10px;
   border: 1px solid rgba(251, 249, 244, 0.4);

@@ -26,7 +26,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#shop">매거진</a>
       <a href="#order">주문서</a>
-      <a href="#lookup">주문 조회</a>
+      <a href="#lookup">주문·문의</a>
       <a href="#guide">주문 안내</a>
       <button type="button" class="nav-btn" data-inquiry-open>문의</button>
     </nav>
@@ -131,11 +131,6 @@
                 <p class="error" id="err-email" hidden></p>
               </div>
               <div class="field">
-                <label for="instagram">인스타 아이디 <span class="opt">선택</span></label>
-                <input id="instagram" name="instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@hannah.yoo.hy">
-                <p class="field-hint">DM 받을 계정이 있으면 적어 주세요. <strong>인스타그램이 없어도 주문할 수 있습니다.</strong></p>
-              </div>
-              <div class="field">
                 <label for="deposit-date">입금 예정일 <span class="opt">선택</span></label>
                 <input id="deposit-date" name="deposit-date" type="date">
                 <p class="field-hint">비워 두면 오늘로 접수됩니다.</p>
@@ -235,8 +230,8 @@
   <section id="lookup" class="section section-lookup" aria-labelledby="lookup-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lookup-title" class="section-title">내 주문 조회</h2>
-        <p class="section-note">회원가입 없이 주문한 내역을 확인할 수 있습니다. 이름과 확인 정보가 주문과 맞을 때만 보이고, 최근 주문이 위에 나옵니다.</p>
+        <h2 id="lookup-title" class="section-title">내 주문·문의 조회</h2>
+        <p class="section-note">회원가입 없이 주문 내역과 문의 답변을 확인할 수 있습니다. 이름과 확인 정보가 맞을 때만 보이고, 최근 글이 위에 나옵니다.</p>
       </div>
 
       <div class="lookup-layout">
@@ -247,26 +242,26 @@
               <input id="lookup-name" name="lookup-name" type="text" autocomplete="name" placeholder="주문자명 또는 입금자명">
             </div>
             <div class="field">
-              <label for="lookup-order">주문번호 <span class="opt">선택</span></label>
+              <label for="lookup-order">주문번호 / 문의번호 <span class="opt">선택</span></label>
               <input id="lookup-order" name="lookup-order" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EH-20261217-1234">
             </div>
             <div class="field">
-              <label for="lookup-instagram">인스타 아이디 <span class="opt">선택</span></label>
-              <input id="lookup-instagram" name="lookup-instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@hannah.yoo.hy">
+              <label for="lookup-phone">연락처 <span class="opt">선택</span></label>
+              <input id="lookup-phone" name="lookup-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000">
             </div>
             <div class="field">
               <label for="lookup-email">이메일 <span class="opt">선택</span></label>
               <input id="lookup-email" name="lookup-email" type="email" inputmode="email" autocomplete="off" placeholder="example@mail.com">
             </div>
             <div class="field">
-              <label for="lookup-date">주문일 / 입금일 <span class="opt">선택</span></label>
+              <label for="lookup-date">주문일 / 입금예정일 <span class="opt">선택</span></label>
               <input id="lookup-date" name="lookup-date" type="date">
             </div>
           </div>
 
-          <p class="lookup-hint">이름과 함께 위 항목 중 <strong>하나 이상</strong>을 입력해 주세요. 입력한 정보가 일치하는 주문만 보여 줍니다.</p>
+          <p class="lookup-hint">이름과 함께 위 항목 중 <strong>하나 이상</strong>을 입력해 주세요. 입력한 정보가 일치하는 주문과 문의만 보여 줍니다.</p>
           <p class="error" id="err-lookup" hidden role="alert"></p>
-          <button type="submit" class="btn btn-line lookup-submit" id="lookup-btn">주문 조회하기</button>
+          <button type="submit" class="btn btn-line lookup-submit" id="lookup-btn">조회하기</button>
         </form>
 
         <div id="lookup-results" class="lookup-results" aria-live="polite">
@@ -321,9 +316,11 @@
     </div>
     <div class="footer-contact">
       <p class="footer-label">문의</p>
-      <p><a href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener">인스타그램 @hannah.yoo.hy</a></p>
       <p><a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a></p>
       <button type="button" class="footer-inquiry" data-inquiry-open>문의하기</button>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener">Instagram @hannah.yoo.hy</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -378,7 +375,7 @@
       <a class="btn btn-line" href="#shop" id="new-order-btn">새 주문서 작성</a>
       <a class="btn btn-line" href="#lookup" id="confirm-lookup-btn">내 주문 조회</a>
     </div>
-    <p class="confirm-help">입금 확인이나 배송에 대해 궁금한 점은 <a href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener">인스타그램 @hannah.yoo.hy</a> 또는 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>으로 알려 주세요.</p>
+    <p class="confirm-help">입금 확인이나 배송에 대해 궁금한 점은 <a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a> 또는 사이트의 <strong>문의하기</strong>로 알려 주세요.</p>
   </div>
 </section>
 
@@ -390,20 +387,48 @@
     <button type="button" class="inquiry-close" data-inquiry-close aria-label="문의 창 닫기">×</button>
     <p class="eyebrow">CONTACT</p>
     <h2 id="inquiry-title">문의하기</h2>
-    <p class="inquiry-lede">주문·입금·배송에 대해 궁금한 점은 아래로 알려 주세요. 인스타그램 DM이 가장 빠릅니다.</p>
+    <p class="inquiry-lede">주문·입금·배송에 대한 문의는 아래 <strong>문의 폼</strong>으로 남겨 주세요. 답변은 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
     <ul class="inquiry-list">
-      <li>
-        <span class="inquiry-k">인스타그램</span>
-        <a class="inquiry-v" href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener">@hannah.yoo.hy</a>
-        <button type="button" class="copy-btn copy-btn-line" data-copy-text="@hannah.yoo.hy">아이디 복사</button>
-      </li>
       <li>
         <span class="inquiry-k">이메일</span>
         <a class="inquiry-v" href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>
         <button type="button" class="copy-btn copy-btn-line" data-copy-text="hannah.yoo.hy@gmail.com">주소 복사</button>
       </li>
     </ul>
-    <button type="button" class="btn btn-ink inquiry-ok" data-inquiry-close>닫기</button>
+
+    <form id="inquiry-form" class="inquiry-form" novalidate>
+      <p class="inquiry-form-title">사이트에서 문의 남기기</p>
+      <div class="field">
+        <label for="inq-name">이름 <span class="req">필수</span></label>
+        <input id="inq-name" name="inq-name" type="text" autocomplete="name" placeholder="이름">
+      </div>
+      <div class="field">
+        <label for="inq-contact">이메일 또는 연락처 <span class="req">필수</span></label>
+        <input id="inq-contact" name="inq-contact" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example@mail.com / 010-0000-0000">
+        <p class="field-hint">답변 확인에 쓰입니다. 이메일을 적으면 이메일로도 답변드립니다.</p>
+      </div>
+      <div class="field">
+        <label for="inq-order">관련 주문번호 <span class="opt">선택</span></label>
+        <input id="inq-order" name="inq-order" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EH-20261217-1234">
+      </div>
+      <div class="field">
+        <label for="inq-message">문의 내용 <span class="req">필수</span></label>
+        <textarea id="inq-message" name="inq-message" rows="4" placeholder="궁금한 점을 적어 주세요."></textarea>
+      </div>
+      <p class="error" id="err-inquiry" hidden role="alert"></p>
+      <button type="submit" class="btn btn-ink inquiry-ok" id="inquiry-submit">문의 보내기</button>
+      <p class="inquiry-form-note">문의번호가 발급되고, 답변이 등록되면 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
+    </form>
+
+    <div id="inquiry-done" class="inquiry-done" hidden>
+      <p class="inquiry-done-title">문의가 접수되었습니다</p>
+      <p class="inquiry-done-no" id="inquiry-done-no">EHQ-00000000-0000</p>
+      <p class="inquiry-done-hint" id="inquiry-done-hint">답변이 등록되면 <strong>내 주문·문의 조회</strong>에서 확인할 수 있습니다.</p>
+      <div class="inquiry-done-actions">
+        <button type="button" class="btn btn-line" data-inquiry-reset>새 문의 남기기</button>
+        <button type="button" class="btn btn-ink" data-inquiry-close>닫기</button>
+      </div>
+    </div>
   </div>
 </dialog>
 </body>

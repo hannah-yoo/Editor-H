@@ -1811,6 +1811,16 @@
       });
     }
 
+    /* 일반우편 동의를 체크하면 동의 오류를 바로 지웁니다 */
+    if (els.postAgree) {
+      els.postAgree.addEventListener('change', function () {
+        if (els.postAgree.checked && els.errPostAgree) {
+          els.errPostAgree.textContent = '';
+          els.errPostAgree.hidden = true;
+        }
+      });
+    }
+
     /* 입금 예정일 기본값: 오늘 (필요하면 바꿀 수 있음) */
     if (els.depositDate && !els.depositDate.value) els.depositDate.value = todayISO();
 

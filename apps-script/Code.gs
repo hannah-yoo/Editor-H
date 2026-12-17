@@ -271,10 +271,10 @@ function lookup_(p) {
  * ADMIN_KEY 는 Apps Script 편집 → 프로젝트 설정 → 스크립트 속성에 넣습니다.
  * 키가 맞지 않으면 아무 것도 돌려주지 않습니다. */
 function adminOrders_(data) {
-  var key = String((data && data.key) || '');
+  var key = String((data && data.key) || '').trim();
   var saved = '';
   try {
-    saved = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || '';
+    saved = String(PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || '').trim();
   } catch (e) {
     saved = '';
   }

@@ -592,7 +592,7 @@
      무료·API 키 없음. 한국어 화면에서만 켜고, 다른 언어는 지금처럼
      우편번호와 주소를 직접 적습니다. (개인정보는 브라우저 안에서만 씁니다)
      --------------------------------------------------------------------- */
-  var POSTCODE_SRC = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+  var POSTCODE_SRC = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
   var postcodeLoading = null;
   var addressManual = false;
 

@@ -15,7 +15,7 @@ window.STORE_CONFIG = {
     nameEn: 'Woori Bank',
     account: '1002-758-265291',
     holder: '유해나',
-    holderEn: 'Yoo Haena'
+    holderEn: '유해나'   /* 영문 화면에서도 통장에 찍힌 예금주명 그대로 보여 줍니다 */
   },
 
   /* 문의처 */

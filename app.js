@@ -1,6 +1,6 @@
 /* ==========================================================================
    에디터 H 스토어 — app.js
-   상품 목록 · 슬라이드쇼 · 배송 규칙(국내 3종 + 해외우편) · 주문서 전송
+   상품 목록 · 슬라이드쇼 · 배송 규칙(국내 4종 + 해외우편) · 주문서 전송
    화면 문구는 i18n.js 의 사전을 씁니다. (t('key'))
    ========================================================================== */
 
@@ -65,14 +65,17 @@
     };
   });
 
-  /* 배송 방식 — 국내 3종 + 해외우편(이메일 문의) */
+  /* 배송 방식 — 국내 4종 + 해외우편(이메일 문의) */
   var SHIPPING = {
     post: { id: 'post', fee: 1200, maxQty: 1 },
     registered: { id: 'registered', fee: 2000, maxQty: 3 },
+    parcel: { id: 'parcel', fee: 3500, maxQty: Infinity },
     cu: { id: 'cu', fee: 2000, maxQty: Infinity },
     intl: { id: 'intl', fee: 0, maxQty: Infinity }
   };
-  var SHIP_IDS = ['post', 'registered', 'cu', 'intl'];
+  var SHIP_IDS = ['post', 'registered', 'parcel', 'cu', 'intl'];
+  /* 우편번호·주소·상세주소를 받는 방식 */
+  var SHIP_POSTAL_IDS = ['post', 'registered', 'parcel'];
 
   /* 묶음 할인 — 3권마다 2,000원 · 5권마다 3,000원, 가장 유리한 조합으로 계산 */
   var BUNDLE_RULES = [{ qty: 5, off: 3000 }, { qty: 3, off: 2000 }];
@@ -454,7 +457,7 @@
 
   function updateAddressBlocks() {
     var id = selectedShippingId();
-    var postal = (id === 'post' || id === 'registered');
+    var postal = SHIP_POSTAL_IDS.indexOf(id) !== -1;
     if (els.postalFields) els.postalFields.hidden = !postal;
     if (els.cuFields) els.cuFields.hidden = id !== 'cu';
     updateIntlState(id === 'intl');
@@ -628,7 +631,7 @@
       setError('Shipping', t('errors.shipMatch')); ok = false;
     }
 
-    if (shipId === 'post' || shipId === 'registered') {
+    if (SHIP_POSTAL_IDS.indexOf(shipId) !== -1) {
       var postcode = els.postcode.value.trim();
       var address = els.address.value.trim();
       if (!postcode) { setError('Address', t('errors.postcode')); ok = false; firstBad = firstBad || els.postcode; }

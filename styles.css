@@ -185,14 +185,6 @@ h1, h2, h3, h4 {
   gap: 16px;
   min-height: var(--header-h);
 }
-.header-tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: clamp(10px, 2vw, 22px);
-  min-width: 0;
-  flex: 1 1 auto;
-}
 .brand {
   display: flex;
   flex-direction: column;
@@ -215,6 +207,7 @@ h1, h2, h3, h4 {
   overflow-x: auto;
   min-width: 0;
   flex: 0 1 auto;
+  margin-left: auto;
   scrollbar-width: none;
 }
 .site-nav::-webkit-scrollbar { display: none; }
@@ -264,21 +257,21 @@ h1, h2, h3, h4 {
 
 @media (max-width: 620px) {
   /* 좁은 화면: 첫 줄에 이름과 언어 버튼, 둘째 줄에 메뉴 전체 */
-  .header-inner { min-height: 0; padding: 6px 0 2px; }
-  .header-tools { flex-wrap: wrap; row-gap: 0; }
-  .lang-switch { order: 1; margin-left: auto; gap: 2px; padding-left: 8px; }
+  .header-inner { min-height: 0; padding: 6px 0 2px; flex-wrap: wrap; row-gap: 0; gap: 0 12px; }
+  .lang-switch { order: 2; margin-left: auto; gap: 2px; padding-left: 8px; }
   .lang-btn { font-size: 10.5px; letter-spacing: 0.02em; padding: 6px 1px; }
   .lang-btn[data-lang="en"] { letter-spacing: 0.08em; }
   .lang-sep { display: none; }
   .site-nav {
-    order: 2;
+    order: 3;
     flex: 1 1 100%;
-    gap: 14px;
+    gap: 12px;
+    margin-left: 0;
     margin-top: 2px;
     padding: 4px 0 6px;
     border-top: 1px solid var(--line);
   }
-  .site-nav a, .site-nav .nav-btn { font-size: 13px; }
+  .site-nav a, .site-nav .nav-btn { font-size: 12.5px; }
 }
 
 /* ---------- 자동 언어 전환 안내 팝업 ----------

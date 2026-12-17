@@ -927,9 +927,9 @@
       'brand.name': '箪笥、庭、文書',
 
       'nav.magazine': 'マガジン',
-      'nav.order': '注文フォーム',
+      'nav.order': '注文',
       'nav.lookup': '注文照会',
-      'nav.guide': 'ご注文ガイド',
+      'nav.guide': 'ご注文案内',
       'nav.inquiry': 'お問い合わせ',
 
       'hero.eyebrow': 'INDEPENDENT MAGAZINE · 年末セール',

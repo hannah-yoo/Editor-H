@@ -652,6 +652,9 @@
     var email = els.email.value.trim();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       setError('Email', t('errors.email')); ok = false; firstBad = firstBad || els.email;
+    } else if (els.emailNotify && els.emailNotify.checked && !email) {
+      /* 이메일 알림을 고른 경우에는 이메일을 반드시 적어야 합니다 */
+      setError('Email', t('errors.emailNotify')); ok = false; firstBad = firstBad || els.email;
     }
 
     var shipId = selectedShippingId();
@@ -750,6 +753,7 @@
       phone: els.phone.value.trim(),
       depositor: els.depositor.value.trim() || name,
       email: els.email.value.trim(),
+      emailNotify: els.emailNotify && els.emailNotify.checked ? 'Y' : 'N',
       depositDate: els.depositDate.value || todayISO(),
       items: items,
       itemsText: items.map(function (it) { return it.name + ' ×' + it.qty; }).join(' / '),
@@ -935,6 +939,7 @@
       t('meta.total') + ': ' + won(o.total),
       t('meta.dropoff') + ': ' + o.dropoff,
       t('form.email') + ': ' + (o.email || '—'),
+      t('form.emailNotify') + ': ' + (o.emailNotify === 'Y' ? 'Y' : 'N'),
       t('form.memo') + ': ' + (o.memo || '—'),
       '',
       t('confirm.bank') + ': ' + bankLine() + ' (' + t('bank.holder') + ' ' + bankHolder() + ')'
@@ -977,6 +982,7 @@
       instagram: '',
       phone: payload.phone || '',
       email: payload.email || '',
+      emailNotify: payload.emailNotify || 'N',
       itemsText: payload.itemsText,
       totalQty: payload.totalQty,
       total: payload.total,
@@ -1461,6 +1467,7 @@
     els.cuStore = document.getElementById('cu-store');
     els.memo = document.getElementById('memo');
     els.agree = document.getElementById('agree');
+    els.emailNotify = document.getElementById('email-notify');
     els.submitBtn = document.getElementById('submit-btn');
     els.errName = document.getElementById('err-name');
     els.errPhone = document.getElementById('err-phone');
@@ -1543,6 +1550,13 @@
     });
 
     document.getElementById('order-form').addEventListener('submit', submitOrder);
+
+    /* 이메일 알림 체크를 바꾸면 이메일 오류 표시를 다시 맞춥니다 */
+    if (els.emailNotify) {
+      els.emailNotify.addEventListener('change', function () {
+        if (!els.emailNotify.checked) setError('Email', '');
+      });
+    }
 
     /* 입금 예정일 기본값: 오늘 (필요하면 바꿀 수 있음) */
     if (els.depositDate && !els.depositDate.value) els.depositDate.value = todayISO();

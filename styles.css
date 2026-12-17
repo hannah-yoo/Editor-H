@@ -560,6 +560,14 @@ h1, h2, h3, h4 {
   background-size: 14px 14px;
 }
 .cover-art-paper .cover-title { color: var(--ink); }
+.cover-art-white {
+  color: var(--ink);
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.cover-art-white .cover-title { color: var(--ink); }
+.cover-art-white .cover-kicker { color: var(--muted); }
+.cover-art-white .cover-bottom { border-top-color: var(--line-strong); }
 .cover-art-blue {
   color: #f4f6f9;
   background: linear-gradient(160deg, #1c3f6b 0%, #12294a 55%, #0c1c33 100%);
@@ -1289,6 +1297,8 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
   accent-color: var(--ink);
   flex: 0 0 auto;
 }
+.check-notify { margin-top: 4px; }
+.check-notify input { width: 18px; height: 18px; min-height: 18px; }
 
 /* 입금 확인 블록 */
 .fieldset-pay { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 2px; padding: 16px !important; margin-top: 4px; }

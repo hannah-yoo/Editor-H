@@ -18,9 +18,9 @@
     /* ======================= 한국어 ======================= */
     ko: {
       'meta.title': '장, 장, 장. — 독립 매거진',
-      'meta.description': '독립 매거진 장, 장, 장. 제1–3권호를 연말 기념 25% 할인가로 보내드려요. 3권마다 2,000원, 5권마다 3,000원 여러 권 할인도 있어요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
+      'meta.description': '독립 매거진 장, 장, 장. 제1–4권호를 연말 기념 25% 할인가로 보내드려요. 3권마다 2,000원, 5권마다 3,000원 여러 권 할인도 있어요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
       'meta.ogTitle': '장, 장, 장.',
-      'meta.ogDescription': '장, 장, 장. 제1–3권호 — 연말 기념 25% 할인',
+      'meta.ogDescription': '장, 장, 장. 제1–4권호 — 연말 기념 25% 할인',
 
       'a11y.skip': '본문으로 바로 가기',
       'a11y.nav': '주요 메뉴',
@@ -42,7 +42,7 @@
       'hero.cta1': '매거진 보기',
       'hero.cta2': '배송·입금 안내',
       'hero.priceLabel': '세일 가격',
-      'hero.price': '<strong class="title-heavy">장, 장, 장.</strong> 제1–3권호 · 권당 6,000원 (정가 8,000원)',
+      'hero.price': '<strong class="title-heavy">장, 장, 장.</strong> 제1–4권호 · 권당 6,000원 (정가 8,000원)',
       'hero.bankLabel': '입금 계좌',
       'hero.bank': '우리은행 1002-758-265291 (예금주 유해나)',
 
@@ -78,6 +78,7 @@
       'form.phone': '연락처',
       'form.phonePh': '010-0000-0000',
       'form.email': '이메일',
+      'form.emailNotify': '이메일로 주문·입금·배송 진행 상황 알림 받기',
       'form.emailPh': 'example@mail.com',
 
       'form.shipTitle': '배송 방식',
@@ -267,6 +268,7 @@
       'errors.phone': '연락처를 입력해 주세요.',
       'errors.phoneFormat': '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)',
       'errors.email': '이메일 주소를 확인해 주세요.',
+      'errors.emailNotify': '이메일 알림을 받으려면 이메일을 적어 주세요.',
       'errors.itemFirst': '매거진을 1권 이상 담아 주세요.',
       'errors.shipPick': '배송 방식을 골라 주세요.',
       'errors.shipMatch': '담은 권수에 맞는 배송 방식을 골라 주세요.',
@@ -320,9 +322,9 @@
     /* ======================= English ======================= */
     en: {
       'meta.title': 'Wardrobes, Yards, Records — Independent Magazine',
-      'meta.description': 'Issues 01–03 of the independent magazine Wardrobes, Yards, Records at a year-end 25% off, with ₩2,000 off per 3 issues and ₩3,000 per 5. Bank transfer in Korea, email inquiry for international orders.',
+      'meta.description': 'Issues 01–04 of the independent magazine Wardrobes, Yards, Records at a year-end 25% off, with ₩2,000 off per 3 issues and ₩3,000 per 5. Bank transfer in Korea, email inquiry for international orders.',
       'meta.ogTitle': 'Wardrobes, Yards, Records',
-      'meta.ogDescription': 'Wardrobes, Yards, Records — Issues 01–03, Year-End Special 25% Off',
+      'meta.ogDescription': 'Wardrobes, Yards, Records — Issues 01–04, Year-End Special 25% Off',
 
       'a11y.skip': 'Skip to content',
       'a11y.nav': 'Main menu',
@@ -344,7 +346,7 @@
       'hero.cta1': 'Browse the issues',
       'hero.cta2': 'Shipping & payment',
       'hero.priceLabel': 'Sale price',
-      'hero.price': '<strong class="title-heavy">Wardrobes, Yards, Records</strong> Issues 01–03 · ₩6,000 each (list ₩8,000)',
+      'hero.price': '<strong class="title-heavy">Wardrobes, Yards, Records</strong> Issues 01–04 · ₩6,000 each (list ₩8,000)',
       'hero.bankLabel': 'Bank transfer',
       'hero.bank': 'Woori Bank 1002-758-265291 (account holder 유해나)',
 
@@ -380,6 +382,7 @@
       'form.phone': 'Phone',
       'form.phonePh': '010-0000-0000',
       'form.email': 'Email',
+      'form.emailNotify': 'Receive order, payment & shipping updates by email',
       'form.emailPh': 'example@mail.com',
 
       'form.shipTitle': 'Shipping',
@@ -569,6 +572,7 @@
       'errors.phone': 'Please enter your phone number.',
       'errors.phoneFormat': 'Please enter a valid phone number. (e.g. 010-0000-0000)',
       'errors.email': 'Please check the email address.',
+      'errors.emailNotify': 'Add your email address to receive email updates.',
       'errors.itemFirst': 'Please add at least one magazine.',
       'errors.shipPick': 'Please choose a shipping method.',
       'errors.shipMatch': 'Please choose a shipping method that fits your copy count.',
@@ -621,9 +625,9 @@
     /* ======================= 简体中文 ======================= */
     zh: {
       'meta.title': '衣橱、庭院、文书 — 独立杂志',
-      'meta.description': '独立杂志“衣橱、庭院、文书”第1–3期以年末纪念25%折扣寄出。每3本减₩2,000、每5本减₩3,000组合优惠。韩国国内使用银行转账，海外请通过邮件咨询下单。',
+      'meta.description': '独立杂志“衣橱、庭院、文书”第1–4期以年末纪念25%折扣寄出。每3本减₩2,000、每5本减₩3,000组合优惠。韩国国内使用银行转账，海外请通过邮件咨询下单。',
       'meta.ogTitle': '衣橱、庭院、文书',
-      'meta.ogDescription': '衣橱、庭院、文书 — 第1–3期 年末纪念 25% 折扣',
+      'meta.ogDescription': '衣橱、庭院、文书 — 第1–4期 年末纪念 25% 折扣',
 
       'a11y.skip': '跳到正文',
       'a11y.nav': '主菜单',
@@ -645,7 +649,7 @@
       'hero.cta1': '查看杂志',
       'hero.cta2': '配送·付款指南',
       'hero.priceLabel': '特惠价',
-      'hero.price': '<strong class="title-heavy">衣橱、庭院、文书</strong> 第1–3期 · 每本 ₩6,000（原价 ₩8,000）',
+      'hero.price': '<strong class="title-heavy">衣橱、庭院、文书</strong> 第1–4期 · 每本 ₩6,000（原价 ₩8,000）',
       'hero.bankLabel': '汇款账户',
       'hero.bank': '友利银行 1002-758-265291（户名 유해나）',
 
@@ -681,6 +685,7 @@
       'form.phone': '联系电话',
       'form.phonePh': '010-0000-0000',
       'form.email': '邮箱',
+      'form.emailNotify': '通过电子邮件接收订单·汇款·发货进度通知',
       'form.emailPh': 'example@mail.com',
 
       'form.shipTitle': '配送方式',
@@ -870,6 +875,7 @@
       'errors.phone': '请输入联系电话。',
       'errors.phoneFormat': '请填写正确的联系电话。（例：010-0000-0000）',
       'errors.email': '请确认邮箱地址。',
+      'errors.emailNotify': '如要接收邮件通知，请填写邮箱地址。',
       'errors.itemFirst': '请加入至少1本杂志。',
       'errors.shipPick': '请选择配送方式。',
       'errors.shipMatch': '请选择与数量相符的配送方式。',
@@ -922,9 +928,9 @@
     /* ======================= 日本語 ======================= */
     ja: {
       'meta.title': '箪笥、庭、文書 — 独立系マガジン',
-      'meta.description': '独立系マガジン「箪笥、庭、文書」第1–3号を年末記念25%オフでお届けします。3冊ごとに₩2,000、5冊ごとに₩3,000のセット割引。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
+      'meta.description': '独立系マガジン「箪笥、庭、文書」第1–4号を年末記念25%オフでお届けします。3冊ごとに₩2,000、5冊ごとに₩3,000のセット割引。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
       'meta.ogTitle': '箪笥、庭、文書',
-      'meta.ogDescription': '箪笥、庭、文書 — 第1–3号 年末記念 25%オフ',
+      'meta.ogDescription': '箪笥、庭、文書 — 第1–4号 年末記念 25%オフ',
 
       'a11y.skip': '本文へスキップ',
       'a11y.nav': 'メインメニュー',
@@ -946,7 +952,7 @@
       'hero.cta1': 'マガジンを見る',
       'hero.cta2': '配送・お支払いのご案内',
       'hero.priceLabel': 'セール価格',
-      'hero.price': '<strong class="title-heavy">箪笥、庭、文書</strong> 第1–3号 · 1冊 ₩6,000（定価 ₩8,000）',
+      'hero.price': '<strong class="title-heavy">箪笥、庭、文書</strong> 第1–4号 · 1冊 ₩6,000（定価 ₩8,000）',
       'hero.bankLabel': '振込先',
       'hero.bank': 'ウリ銀行 1002-758-265291（口座名義 유해나）',
 
@@ -982,6 +988,7 @@
       'form.phone': '電話番号',
       'form.phonePh': '010-0000-0000',
       'form.email': 'メールアドレス',
+      'form.emailNotify': '注文・入金・配送状況のメール通知を受け取る',
       'form.emailPh': 'example@mail.com',
 
       'form.shipTitle': '配送方法',
@@ -1171,6 +1178,7 @@
       'errors.phone': '電話番号をご入力ください。',
       'errors.phoneFormat': '正しい電話番号をご入力ください。（例：010-0000-0000）',
       'errors.email': 'メールアドレスをご確認ください。',
+      'errors.emailNotify': 'メール通知を受け取るにはメールアドレスをご入力ください。',
       'errors.itemFirst': 'マガジンを1冊以上入れてください。',
       'errors.shipPick': '配送方法をお選びください。',
       'errors.shipMatch': '冊数に合った配送方法をお選びください。',

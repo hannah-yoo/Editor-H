@@ -17,6 +17,7 @@
      originalPrice 정가 (원, 취소선으로 표시)
      images        미리보기 이미지 경로 목록 (2초마다 자동으로 넘어갑니다)
      cover         이미지가 없을 때 보여 줄 글자 표지 (images가 비어 있을 때만 사용)
+                   theme: 'paper'(모눈 종이) · 'white'(흰 바탕) · 'blue'(푸른 표지)
                    cover.big: true → 표지 제목을 크게 (신간 예고용)
      bundle        true → 묶음 할인(3권 2,000원 · 5권 3,000원)에 포함
      comingSoon    true → 주문 불가 (수량 버튼 대신 발간 예정 안내)
@@ -133,18 +134,17 @@ window.STORE_ITEMS = [
     price: 6000,
     originalPrice: 8000,
     bundle: true,
-    comingSoon: true,
     schedule: 'preview',
     /* 이미지가 준비되면 assets/items/jang-4/ 에 넣고 아래처럼 채우세요.
        images: ['assets/items/jang-4/01.webp']  */
     images: [],
     cover: {
-      theme: 'paper',
+      theme: 'white',
       big: true,
       kicker: 'ISSUE 04',
       title: '홈마로 살아남기',
       sub: '',
-      note: '2027 Coming Soon'
+      note: ''
     },
     en: {
       series: 'Wardrobes, Yards, Records',
@@ -154,7 +154,7 @@ window.STORE_ITEMS = [
         kicker: 'ISSUE 04',
         title: '홈마로 살아남기',
         sub: '',
-        note: '2027 Coming Soon'
+        note: ''
       }
     },
     zh: {
@@ -165,7 +165,7 @@ window.STORE_ITEMS = [
         kicker: 'ISSUE 04',
         title: '홈마로 살아남기',
         sub: '',
-        note: '2027 Coming Soon'
+        note: ''
       }
     },
     ja: {
@@ -176,7 +176,7 @@ window.STORE_ITEMS = [
         kicker: 'ISSUE 04',
         title: '홈마로 살아남기',
         sub: '',
-        note: '2027 Coming Soon'
+        note: ''
       }
     }
   },

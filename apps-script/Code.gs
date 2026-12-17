@@ -16,7 +16,11 @@ var SHEET_ID = '1ChJ5RmJT-QskmwfUseEF-6MJxuJdUOChishqufoKcS0'; // 인디 잡지 
 var ORDER_SHEET = '판매내역';
 var INQUIRY_SHEET = '문의내역';
 
-/* 판매내역 (19열) */
+/* 판매내역 (20열)
+ * 주문 상태 흐름: 접수 → 입금확인 → 포장준비 → 발송완료
+ *   `입금확인` 열: 확인요청 → 확인
+ *   `배송상태` 열: 접수 → 포장준비 → 발송완료
+ *   `이메일알림` 열: 사이트에서 이메일 알림을 신청한 주문이면 Y, 아니면 N */
 var ORDER_HEADERS = [
   '주문일시',
   '주문번호',
@@ -36,7 +40,8 @@ var ORDER_HEADERS = [
   '입금확인',
   '배송상태',
   '운송장번호',
-  '묶음할인'
+  '묶음할인',
+  '이메일알림'
 ];
 
 var O = {
@@ -58,7 +63,8 @@ var O = {
   depositStatus: 15,
   shippingStatus: 16,
   tracking: 17,
-  discount: 18
+  discount: 18,
+  emailNotify: 19
 };
 
 /* 문의내역 (9열) */
@@ -131,6 +137,7 @@ function appendOrder_(data) {
     row[O.depositStatus] = '확인요청';
     row[O.shippingStatus] = '접수';
     row[O.tracking] = '';
+    row[O.emailNotify] = data.emailNotify === 'Y' ? 'Y' : 'N';
 
     sheet.appendRow(row);
     return json_({ ok: true, orderNo: data.orderNo });

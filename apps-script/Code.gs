@@ -278,7 +278,7 @@ function adminOrders_(data) {
   } catch (e) {
     saved = '';
   }
-  if (!saved || key.length < 16 || !sameSecret_(key, saved)) {
+  if (!saved || key.length < 12 || !sameSecret_(key, saved)) {
     return json_({ ok: false, error: 'unauthorized' });
   }
 

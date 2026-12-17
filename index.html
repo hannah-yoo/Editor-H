@@ -28,7 +28,7 @@
       <a href="#order">주문서</a>
       <a href="#lookup">주문 조회</a>
       <a href="#guide">주문 안내</a>
-      <a href="#contact">문의</a>
+      <button type="button" class="nav-btn" data-inquiry-open>문의</button>
     </nav>
   </div>
 </header>
@@ -133,7 +133,7 @@
               <div class="field">
                 <label for="instagram">인스타 아이디 <span class="opt">선택</span></label>
                 <input id="instagram" name="instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@hannah.yoo.hy">
-                <p class="field-hint">주문 조회와 연락에 쓰입니다.</p>
+                <p class="field-hint">DM 받을 계정이 있으면 적어 주세요. <strong>인스타그램이 없어도 주문할 수 있습니다.</strong></p>
               </div>
               <div class="field">
                 <label for="deposit-date">입금 예정일 <span class="opt">선택</span></label>
@@ -323,6 +323,7 @@
       <p class="footer-label">문의</p>
       <p><a href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener">인스타그램 @hannah.yoo.hy</a></p>
       <p><a href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a></p>
+      <button type="button" class="footer-inquiry" data-inquiry-open>문의하기</button>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -383,5 +384,27 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+
+<dialog id="inquiry" class="inquiry" aria-labelledby="inquiry-title">
+  <div class="inquiry-inner">
+    <button type="button" class="inquiry-close" data-inquiry-close aria-label="문의 창 닫기">×</button>
+    <p class="eyebrow">CONTACT</p>
+    <h2 id="inquiry-title">문의하기</h2>
+    <p class="inquiry-lede">주문·입금·배송에 대해 궁금한 점은 아래로 알려 주세요. 인스타그램 DM이 가장 빠릅니다.</p>
+    <ul class="inquiry-list">
+      <li>
+        <span class="inquiry-k">인스타그램</span>
+        <a class="inquiry-v" href="https://instagram.com/hannah.yoo.hy" target="_blank" rel="noopener">@hannah.yoo.hy</a>
+        <button type="button" class="copy-btn copy-btn-line" data-copy-text="@hannah.yoo.hy">아이디 복사</button>
+      </li>
+      <li>
+        <span class="inquiry-k">이메일</span>
+        <a class="inquiry-v" href="mailto:hannah.yoo.hy@gmail.com">hannah.yoo.hy@gmail.com</a>
+        <button type="button" class="copy-btn copy-btn-line" data-copy-text="hannah.yoo.hy@gmail.com">주소 복사</button>
+      </li>
+    </ul>
+    <button type="button" class="btn btn-ink inquiry-ok" data-inquiry-close>닫기</button>
+  </div>
+</dialog>
 </body>
 </html>

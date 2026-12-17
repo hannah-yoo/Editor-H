@@ -979,6 +979,45 @@
 
     var orderBtn = document.getElementById('copy-order-btn');
     if (orderBtn) orderBtn.addEventListener('click', function () { copyText(orderText(), orderBtn); });
+
+    $$('[data-copy-text]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyText(btn.getAttribute('data-copy-text') || '', btn);
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     7-2. 문의하기 모달
+     --------------------------------------------------------------------- */
+  function bindInquiry() {
+    var dialog = document.getElementById('inquiry');
+    if (!dialog) return;
+
+    function open() {
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+      document.body.classList.add('inquiry-open');
+    }
+
+    function close() {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+      document.body.classList.remove('inquiry-open');
+    }
+
+    $$('[data-inquiry-open]').forEach(function (btn) { btn.addEventListener('click', open); });
+    $$('[data-inquiry-close]').forEach(function (btn) { btn.addEventListener('click', close); });
+
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) close();
+    });
+    dialog.addEventListener('close', function () {
+      document.body.classList.remove('inquiry-open');
+    });
   }
 
   /* ---------------------------------------------------------------------
@@ -1124,6 +1163,7 @@
     }
 
     bindCopyButtons();
+    bindInquiry();
     updateAll();
 
     /* 하단 바: 주문서 구간에서는 숨김 */

@@ -149,12 +149,14 @@ h1, h2, h3, h4 {
   gap: 1px;
   text-decoration: none;
   padding: 10px 0;
+  flex: 0 0 auto;
 }
 .brand-name {
-  font-size: 18px;
+  font-size: clamp(16px, 4.4vw, 18px);
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.1;
+  white-space: nowrap;
 }
 .brand-sub {
   font-size: 9px;
@@ -164,8 +166,10 @@ h1, h2, h3, h4 {
 }
 .site-nav {
   display: flex;
+  align-items: center;
   gap: clamp(12px, 2.4vw, 26px);
   overflow-x: auto;
+  min-width: 0;
   scrollbar-width: none;
 }
 .site-nav::-webkit-scrollbar { display: none; }
@@ -1038,9 +1042,8 @@ h1, h2, h3, h4 {
 .guide-d { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
 .guide-steps { display: grid; gap: 8px; counter-reset: step; }
 .guide-steps li {
-  display: grid;
-  grid-template-columns: 20px 1fr;
-  gap: 8px;
+  position: relative;
+  padding-left: 22px;
   font-size: 13px;
   color: var(--ink-soft);
   line-height: 1.6;
@@ -1048,10 +1051,13 @@ h1, h2, h3, h4 {
 }
 .guide-steps li::before {
   content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
   font-size: 11px;
   font-weight: 800;
   color: var(--muted);
-  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
 }
 .guide-hint { font-size: 12px; color: var(--muted); line-height: 1.6; }
 
@@ -1237,9 +1243,118 @@ body.has-cart-bar { padding-bottom: 78px; }
 .confirm-help { font-size: 13px; color: var(--muted); line-height: 1.7; }
 .confirm-help a { color: var(--ink-soft); }
 
+/* ---------- 문의 모달 ---------- */
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+.nav-btn:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.inquiry {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  width: min(440px, calc(100vw - 32px));
+  max-width: 100%;
+  color: var(--ink);
+}
+.inquiry::backdrop {
+  background: rgba(20, 19, 15, 0.55);
+}
+.inquiry-inner {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: clamp(20px, 5vw, 28px);
+  display: grid;
+  gap: 14px;
+  max-height: min(88vh, 640px);
+  overflow-y: auto;
+}
+.inquiry-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 2px;
+}
+.inquiry-close:hover { background: var(--paper-2); color: var(--ink); }
+.inquiry h2 {
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  padding-right: 32px;
+}
+.inquiry-lede { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.inquiry-list { display: grid; gap: 10px; }
+.inquiry-list li {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 2px;
+}
+.inquiry-k {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.inquiry-v {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.inquiry-v:hover { text-decoration: underline; }
+.inquiry-list .copy-btn { justify-self: start; margin-top: 4px; }
+.inquiry-ok { width: 100%; }
+
+.footer-inquiry {
+  margin-top: 10px;
+  border: 1px solid rgba(251, 249, 244, 0.4);
+  background: transparent;
+  color: var(--paper);
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.footer-inquiry:hover { background: var(--paper); color: var(--ink); }
+
 /* ---------- 유틸 ---------- */
 
 [hidden] { display: none !important; }
+
+body.inquiry-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

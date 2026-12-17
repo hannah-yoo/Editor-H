@@ -1027,7 +1027,6 @@
     }
 
     out.push(txt('장, 장, 장.', 4.5, 39.8, 2.5, { weight: 900 }));
-    out.push(txt('EDITOR H · 반송지', 29.5, 39.7, 1.8, { fill: INK_SOFT, spacing: 0.1 }));
 
     out.push('<rect x="72" y="24.6" width="28.5" height="14.0" rx="1.4" fill="none" stroke="' + ZIP_INK + '" stroke-width="0.4"/>');
     out.push(txt('우편번호', 74.0, 28.4, 2.1, { fill: ZIP_INK, weight: 700, spacing: 0.14 }));

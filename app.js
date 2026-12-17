@@ -128,15 +128,17 @@
     return title ? productSeries(p) + ' ' + title : productSeries(p);
   }
 
-  /* 카드 일정 표시 — 예판·미리보기 오픈 안내 */
+  /* 카드 일정 표시 — 예약판매 중 / 발송 예정일 */
   function scheduleTag(p) {
-    if (p.schedule === 'preorder') {
-      return '<p class="card-schedule card-schedule-open">' + esc(t('card.preorderOpen')) + '</p>';
-    }
-    if (p.schedule === 'preview') {
-      return '<p class="card-schedule card-schedule-next">' + esc(t('card.previewOrder')) + '</p>';
-    }
-    return '';
+    var detail = p.schedule === 'jan1' ? t('card.shipJan1')
+      : p.schedule === 'jan17' ? t('card.shipJan17')
+      : '';
+    if (!detail) return '';
+    return '<p class="card-schedule">' +
+      '<span class="cs-state">' + esc(t('card.preorderState')) + '</span>' +
+      '<span class="cs-sep" aria-hidden="true">·</span>' +
+      '<span class="cs-detail">' + esc(detail) + '</span>' +
+    '</p>';
   }
 
   function scrollToEl(node) {

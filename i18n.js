@@ -295,8 +295,9 @@
       'card.alt': '{name} 미리보기 {i}',
       'card.coverNote': '표지 준비 중',
       /* 날짜가 줄바꿈으로 갈라지지 않게 날짜 안쪽은 줄바꿈 없는 공백(NBSP)을 씁니다 */
-      'card.preorderOpen': '1월 1일 예판 오픈',
-      'card.previewOrder': '1월 1일 미리보기 오픈 · 1월 17일 예약판매',
+      'card.preorderState': '예약판매 중',
+      'card.shipJan1': '1월 1일 발송 예정',
+      'card.shipJan17': '1월 17일 발송 예정',
 
       'intl.eyebrow': 'INTERNATIONAL SHIPPING',
       'intl.title': '해외우편 (문의 후 진행)',
@@ -598,8 +599,9 @@
       'card.group': '{name} preview',
       'card.alt': '{name} preview {i}',
       'card.coverNote': 'Cover coming soon',
-      'card.preorderOpen': 'Pre-order Jan 1',
-      'card.previewOrder': 'Preview Jan 1 · Pre-order Jan 17',
+      'card.preorderState': 'Pre-order Open',
+      'card.shipJan1': 'Ships Jan 1',
+      'card.shipJan17': 'Ships Jan 17',
 
       'intl.eyebrow': 'INTERNATIONAL SHIPPING',
       'intl.title': 'International Shipping (Email Inquiry)',
@@ -901,8 +903,9 @@
       'card.group': '{name} 预览',
       'card.alt': '{name} 预览 {i}',
       'card.coverNote': '封面准备中',
-      'card.preorderOpen': '1月1日开启预售',
-      'card.previewOrder': '1月1日开放预览 · 1月17日开启预售',
+      'card.preorderState': '预售中',
+      'card.shipJan1': '预计1月1日发货',
+      'card.shipJan17': '预计1月17日发货',
 
       'intl.eyebrow': 'INTERNATIONAL SHIPPING',
       'intl.title': '海外邮寄（需先咨询）',
@@ -1204,8 +1207,9 @@
       'card.group': '{name}のプレビュー',
       'card.alt': '{name} プレビュー {i}',
       'card.coverNote': '表紙準備中',
-      'card.preorderOpen': '1月1日予約開始',
-      'card.previewOrder': '1月1日プレビュー公開 · 1月17日予約開始',
+      'card.preorderState': '予約販売中',
+      'card.shipJan1': '1月1日発送予定',
+      'card.shipJan17': '1月17日発送予定',
 
       'intl.eyebrow': 'INTERNATIONAL SHIPPING',
       'intl.title': '海外郵便（お問い合わせ後に手続き）',

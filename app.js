@@ -1616,12 +1616,31 @@
   function orderItemHtml(o) {
     var deposit = String(o.depositStatus || t('status.unconfirmed'));
     var ship = String(o.shippingStatus || t('status.received'));
-    var shippingDone = /발송|배송|완료|shipped|delivered|sent/i.test(ship);
+    var isShipped = /발송|배송|완료|shipped|delivered|sent/i.test(ship);
+    var isPacking = isShipped || /포장|packing|preparing/i.test(ship);
+    var isPaid = isPacking ||
+      (/입금확인|확인|완료|paid|confirmed|^o$|^y$/i.test(deposit) &&
+        !/요청|대기|미입금|unconfirmed|pending/i.test(deposit)) ||
+      /입금확인/.test(ship);
+    var stage = isShipped ? 4 : isPacking ? 3 : isPaid ? 2 : 1;
+    var steps = [
+      { n: 1, label: t('step.received') },
+      { n: 2, label: t('step.paid') },
+      { n: 3, label: t('step.packing') },
+      { n: 4, label: t('step.shipped') }
+    ];
+    var stepsHtml = '<ol class="order-steps">' + steps.map(function (s) {
+      var cls = 'order-step';
+      if (s.n < stage) cls += ' is-done';
+      else if (s.n === stage) cls += ' is-current';
+      return '<li class="' + cls + '"><span class="order-step-dot" aria-hidden="true"></span><span class="order-step-label">' + esc(s.label) + '</span></li>';
+    }).join('') + '</ol>';
     return '<article class="order-item">' +
       '<div class="order-item-head">' +
         '<p class="order-no">' + esc(o.orderNo || '') + '</p>' +
-        '<span class="order-status ' + (shippingDone ? 'is-done' : 'is-wait') + '">' + esc(ship) + '</span>' +
+        '<span class="order-status ' + (isShipped ? 'is-done' : 'is-wait') + '">' + esc(ship) + '</span>' +
       '</div>' +
+      stepsHtml +
       '<dl class="order-meta">' +
         metaRow(t('meta.orderedAt'), shownDate(o.orderedAt)) +
         metaRow(t('meta.depositDate'), shownDate(o.depositDate)) +

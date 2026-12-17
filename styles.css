@@ -1815,6 +1815,65 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
 }
 .order-status.is-done { background: #E7EDE1; color: #2C5A2F; }
 .order-status.is-wait { background: var(--sale); color: #6b4f10; }
+.order-steps {
+  list-style: none;
+  margin: 2px 0 4px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.order-step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.order-step::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -50%;
+  right: 50%;
+  height: 1.5px;
+  background: var(--line);
+  z-index: 0;
+}
+.order-step:first-child::before { display: none; }
+.order-step.is-done::before,
+.order-step.is-current::before { background: var(--ink); }
+.order-step-dot {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+}
+.order-step.is-done .order-step-dot {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.order-step.is-current .order-step-dot {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--paper-3);
+}
+.order-step.is-done .order-step-label,
+.order-step.is-current .order-step-label {
+  color: var(--ink);
+  font-weight: 800;
+}
+.field-hint-refund {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
 .order-meta { display: grid; gap: 6px 18px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 620px) {
   .order-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }

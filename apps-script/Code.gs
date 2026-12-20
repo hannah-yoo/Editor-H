@@ -442,9 +442,19 @@ function verifyStripeCheckout_(data) {
   });
 }
 
+/* Stripe 비밀 키 — 보통은 STRIPE_SECRET_KEY 하나에 두지만, 입력칸 길이 제한 때문에
+   두 조각(STRIPE_SECRET_KEY_1 · STRIPE_SECRET_KEY_2 · …)으로 나눠 둘 수도 있습니다.
+   조각이 하나라도 있으면 그 조각들을 이어 붙인 값을 씁니다. */
 function stripeSecret_() {
   try {
-    return String(PropertiesService.getScriptProperties().getProperty('STRIPE_SECRET_KEY') || '').trim();
+    var props = PropertiesService.getScriptProperties();
+    var whole = String(props.getProperty('STRIPE_SECRET_KEY') || '').trim();
+    var parts = '';
+    for (var i = 1; i <= 4; i++) {
+      parts += String(props.getProperty('STRIPE_SECRET_KEY_' + i) || '').trim();
+    }
+    if (parts) return parts;
+    return whole;
   } catch (e) {
     return '';
   }

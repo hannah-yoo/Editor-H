@@ -264,6 +264,7 @@ var SHIPPING = {
 | --- | --- |
 | `ADMIN_KEY` | `labels.html` 관리자 목록 조회용 키 (12자 이상) |
 | `STRIPE_SECRET_KEY` | Stripe **비밀 키** (`sk_live_…`) — 카드 결제 Checkout 세션 생성·확인용. 저장소에 절대 넣지 않습니다 |
+| `STRIPE_SECRET_KEY_1` · `_2` … `_4` | (선택) 입력칸 글자 수 제한 때문에 키를 나눠 넣을 때. 조각이 있으면 `Code.gs` 가 이어 붙여 씁니다 |
 
 ## 시트 구성
 

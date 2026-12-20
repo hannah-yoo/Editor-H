@@ -1207,13 +1207,23 @@ html[lang="zh-Hans"] .pay-prompt h2 { letter-spacing: 0; }
 .field input::placeholder,
 .field textarea::placeholder { color: var(--kraft-ink); }
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   outline: none;
   border-color: var(--ink);
   box-shadow: 0 0 0 1px var(--ink);
 }
+.field select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238C7A65' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
 .field.has-error input,
-.field.has-error textarea { border-color: var(--accent); }
+.field.has-error textarea,
+.field.has-error select { border-color: var(--accent); }
 .field-hint { font-size: 12px; color: var(--muted); line-height: 1.6; }
 
 .error {
@@ -1275,6 +1285,126 @@ html[lang="zh-Hans"] .pay-prompt h2 { letter-spacing: 0; }
 .ship-option-intl { border-style: dashed; }
 .ship-option-intl.is-selected { border-style: solid; }
 .ship-option-intl .ship-fee { color: var(--accent); letter-spacing: 0.01em; }
+
+/* 미국 K-Packet — 카드 아래에 요금 기준 접이식 패널이 붙습니다 */
+.ship-us-block { grid-column: 1 / -1; display: grid; gap: 8px; }
+.ship-option-us .ship-fee.is-calculated { color: var(--ink); }
+.ship-option-intl { grid-column: 1 / -1; }
+
+.us-rate-details {
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--paper);
+}
+.us-rate-details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.us-rate-details summary::-webkit-details-marker { display: none; }
+.us-rate-details summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--kraft-ink);
+}
+.us-rate-details[open] summary::after { content: '–'; }
+.us-rate-details summary:hover { color: var(--ink); }
+.us-rate-details summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.us-rate-details[open] summary { border-bottom: 1px dashed var(--line); }
+.us-rate-details-guide { margin-top: 12px; }
+
+.us-rate-body {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+.us-rate-formula {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.us-rate-current {
+  padding: 8px 11px;
+  border-left: 2px solid var(--kraft-ink);
+  border-radius: 2px;
+  background: var(--kraft-50);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.us-rate-current.is-empty { font-weight: 500; color: var(--muted); border-left-color: var(--line-strong); }
+.us-rate-current.is-over { color: var(--accent); border-left-color: var(--accent); }
+
+.us-rate-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--white);
+}
+.us-rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.us-rate-table caption {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: var(--kraft-50);
+  border-bottom: 1px solid var(--line);
+}
+.us-rate-caption {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.us-rate-table th,
+.us-rate-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+.us-rate-table th {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--paper);
+}
+.us-rate-table th:first-child,
+.us-rate-table td:first-child { text-align: left; }
+.us-rate-table tbody tr:last-child td { border-bottom: 0; }
+.us-rate-table tr.is-current td {
+  background: var(--paper-2);
+  font-weight: 800;
+  color: var(--ink);
+}
+.us-rate-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.us-address-hint { margin-bottom: 12px; }
 
 /* 해외우편 안내 상자 */
 .intl-guide {

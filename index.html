@@ -232,6 +232,22 @@
                   <span class="ship-desc" data-desc>권수 제한 없음 · 우편번호·주소로 배송</span>
                 </span>
               </label>
+              <div class="ship-us-block">
+                <label class="ship-option ship-option-us" data-ship="us">
+                  <input type="radio" name="shipping" value="us">
+                  <span class="ship-inner">
+                    <span class="ship-line">
+                      <span class="ship-name" data-i18n="ship.us.name">미국 K-Packet</span>
+                      <span class="ship-fee" data-us-fee>8,090원부터</span>
+                    </span>
+                    <span class="ship-desc" data-desc>Korea Post · 권당 130g + 포장 100g · 최대 14권(2kg)</span>
+                  </span>
+                </label>
+                <details class="us-rate-details" id="us-rate-details">
+                  <summary data-i18n="ship.us.rateSummary">K-Packet 요금 기준 보기 (무게·요금표)</summary>
+                  <div class="us-rate-body" data-us-rate-body></div>
+                </details>
+              </div>
               <label class="ship-option ship-option-intl" data-ship="intl">
                 <input type="radio" name="shipping" value="intl">
                 <span class="ship-inner">
@@ -278,6 +294,95 @@
                 <button type="button" class="link-btn" id="address-manual" data-i18n="form.addressManual">직접 입력</button>
               </div>
               <p class="error" id="err-address" hidden></p>
+            </div>
+
+            <!-- 미국 K-Packet — 영문 주소 (한국 우편번호 검색 대신 직접 입력) -->
+            <div class="address-block" id="us-fields" hidden>
+              <p class="field-hint us-address-hint" data-i18n="form.usAddressHint">미국 주소는 영문으로 적어 주세요. K-Packet은 영문 주소로 발송해요.</p>
+              <div class="field-grid">
+                <div class="field field-us-recipient">
+                  <label for="us-recipient"><span data-i18n="form.usRecipient">받는 분 (영문)</span> <span class="req" data-i18n="form.required">필수</span></label>
+                  <input id="us-recipient" name="us-recipient" type="text" autocomplete="name" placeholder="Full name">
+                  <p class="error" id="err-us-recipient" hidden></p>
+                </div>
+                <div class="field field-us-zip">
+                  <label for="us-zip"><span data-i18n="form.usZip">ZIP 코드</span> <span class="req" data-i18n="form.required">필수</span></label>
+                  <input id="us-zip" name="us-zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="10001">
+                  <p class="error" id="err-us-zip" hidden></p>
+                </div>
+                <div class="field field-address">
+                  <label for="us-address"><span data-i18n="form.usAddress">주소 (Street address)</span> <span class="req" data-i18n="form.required">필수</span></label>
+                  <input id="us-address" name="us-address" type="text" autocomplete="address-line1" placeholder="Street address">
+                  <p class="error" id="err-us-address" hidden></p>
+                </div>
+                <div class="field field-address2">
+                  <label for="us-address2"><span data-i18n="form.usAddress2">상세주소</span> <span class="opt" data-i18n="form.optional">선택</span></label>
+                  <input id="us-address2" name="us-address2" type="text" autocomplete="address-line2" placeholder="Apt, suite, unit (optional)">
+                </div>
+                <div class="field">
+                  <label for="us-city"><span data-i18n="form.usCity">도시 (City)</span> <span class="req" data-i18n="form.required">필수</span></label>
+                  <input id="us-city" name="us-city" type="text" autocomplete="address-level2" placeholder="City">
+                  <p class="error" id="err-us-city" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="us-state"><span data-i18n="form.usState">주 (State)</span> <span class="req" data-i18n="form.required">필수</span></label>
+                  <select id="us-state" name="us-state" autocomplete="address-level1">
+                    <option value="" data-i18n="form.usStatePh">주 선택</option>
+                    <option value="AL">AL — Alabama</option>
+                    <option value="AK">AK — Alaska</option>
+                    <option value="AZ">AZ — Arizona</option>
+                    <option value="AR">AR — Arkansas</option>
+                    <option value="CA">CA — California</option>
+                    <option value="CO">CO — Colorado</option>
+                    <option value="CT">CT — Connecticut</option>
+                    <option value="DE">DE — Delaware</option>
+                    <option value="DC">DC — District of Columbia</option>
+                    <option value="FL">FL — Florida</option>
+                    <option value="GA">GA — Georgia</option>
+                    <option value="HI">HI — Hawaii</option>
+                    <option value="ID">ID — Idaho</option>
+                    <option value="IL">IL — Illinois</option>
+                    <option value="IN">IN — Indiana</option>
+                    <option value="IA">IA — Iowa</option>
+                    <option value="KS">KS — Kansas</option>
+                    <option value="KY">KY — Kentucky</option>
+                    <option value="LA">LA — Louisiana</option>
+                    <option value="ME">ME — Maine</option>
+                    <option value="MD">MD — Maryland</option>
+                    <option value="MA">MA — Massachusetts</option>
+                    <option value="MI">MI — Michigan</option>
+                    <option value="MN">MN — Minnesota</option>
+                    <option value="MS">MS — Mississippi</option>
+                    <option value="MO">MO — Missouri</option>
+                    <option value="MT">MT — Montana</option>
+                    <option value="NE">NE — Nebraska</option>
+                    <option value="NV">NV — Nevada</option>
+                    <option value="NH">NH — New Hampshire</option>
+                    <option value="NJ">NJ — New Jersey</option>
+                    <option value="NM">NM — New Mexico</option>
+                    <option value="NY">NY — New York</option>
+                    <option value="NC">NC — North Carolina</option>
+                    <option value="ND">ND — North Dakota</option>
+                    <option value="OH">OH — Ohio</option>
+                    <option value="OK">OK — Oklahoma</option>
+                    <option value="OR">OR — Oregon</option>
+                    <option value="PA">PA — Pennsylvania</option>
+                    <option value="RI">RI — Rhode Island</option>
+                    <option value="SC">SC — South Carolina</option>
+                    <option value="SD">SD — South Dakota</option>
+                    <option value="TN">TN — Tennessee</option>
+                    <option value="TX">TX — Texas</option>
+                    <option value="UT">UT — Utah</option>
+                    <option value="VT">VT — Vermont</option>
+                    <option value="VA">VA — Virginia</option>
+                    <option value="WA">WA — Washington</option>
+                    <option value="WV">WV — West Virginia</option>
+                    <option value="WI">WI — Wisconsin</option>
+                    <option value="WY">WY — Wyoming</option>
+                  </select>
+                  <p class="error" id="err-us-state" hidden></p>
+                </div>
+              </div>
             </div>
 
             <div class="address-block" id="cu-fields" hidden>
@@ -479,8 +584,13 @@
             <li><span class="guide-k" data-i18n="guide.regK">준등기</span><span class="guide-v" data-i18n-html="guide.regV">2,000원</span><span class="guide-d" data-i18n="guide.regD">추적 가능 · 3권까지</span></li>
             <li><span class="guide-k" data-i18n="guide.cuK">CU끼리택배</span><span class="guide-v" data-i18n-html="guide.cuV">2,000원</span><span class="guide-d" data-i18n="guide.cuD">권수 제한 없음 · CU 지점 수령</span></li>
             <li><span class="guide-k" data-i18n="guide.parcelK">일반택배</span><span class="guide-v" data-i18n-html="guide.parcelV">3,500원</span><span class="guide-d" data-i18n="guide.parcelD">권수 제한 없음 · 집으로 배송</span></li>
+            <li><span class="guide-k" data-i18n="guide.usK">미국 K-Packet</span><span class="guide-v" data-i18n-html="guide.usV"><span class="money" data-krw="8090">8,090원</span>부터</span><span class="guide-d" data-i18n="guide.usD">Korea Post · 무게 기준(130g/권 + 100g) · 최대 14권</span></li>
             <li><span class="guide-k" data-i18n="guide.intlK">해외우편</span><span class="guide-v" data-i18n="guide.intlV">문의 후 진행</span><span class="guide-d" data-i18n="guide.intlD">해외 포장·배송비·결제 방법은 이메일로 안내해 드려요</span></li>
           </ul>
+          <details class="us-rate-details us-rate-details-guide">
+            <summary data-i18n="ship.us.rateSummary">K-Packet 요금 기준 보기 (무게·요금표)</summary>
+            <div class="us-rate-body" data-us-rate-body></div>
+          </details>
           <p class="guide-hint" data-i18n="guide.shipHint">담은 권수가 방식을 넘어서면 그 방식은 선택할 수 없게 바뀌어요.</p>
         </div>
         <div class="guide-card">

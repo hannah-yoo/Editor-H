@@ -141,18 +141,51 @@
     };
   });
 
-  /* 배송 방식 — 국내 4종 + 해외우편(이메일 문의) */
+  /* 배송 방식 — 국내 4종 + 미국 K-Packet + 해외우편(이메일 문의) */
   var SHIPPING = {
     post: { id: 'post', fee: 1200, maxQty: 1 },
     registered: { id: 'registered', fee: 2000, maxQty: 3 },
     cu: { id: 'cu', fee: 2000, maxQty: Infinity },
     parcel: { id: 'parcel', fee: 3500, maxQty: Infinity },
+    us: { id: 'us', fee: 0, maxQty: 14 },
     intl: { id: 'intl', fee: 0, maxQty: Infinity }
   };
-  /* 화면과 같은 순서 — 낮은 요금부터 (CU끼리택배는 일반택배보다 위) */
-  var SHIP_IDS = ['post', 'registered', 'cu', 'parcel', 'intl'];
-  /* 우편번호·주소·상세주소를 받는 방식 */
+  /* 화면과 같은 순서 — 낮은 요금부터 (미국 K-Packet은 해외우편 문의 바로 위) */
+  var SHIP_IDS = ['post', 'registered', 'cu', 'parcel', 'us', 'intl'];
+  /* 우편번호·주소·상세주소를 받는 방식 (미국 K-Packet은 별도 영문 주소 칸을 씁니다) */
   var SHIP_POSTAL_IDS = ['post', 'registered', 'parcel'];
+
+  /* 미국 K-Packet (우체국) — 무게 기준 요금
+     무게 = 권당 130g + 포장 100g, 최대 2,000g(14권)
+     100g 단위로 올림한 구간의 요금을 씁니다. (우체국 고시 미국 K-Packet 요금, 원) */
+  var KPACKET_US = {
+    perBookG: 130,
+    packagingG: 100,
+    maxG: 2000,
+    stepG: 100,
+    /* index 0 = 100g 구간 … index 19 = 2,000g 구간 */
+    rates: [
+      8090, 8980, 11060, 13170, 15280, 16910, 18530, 20160, 21780, 23430,
+      25780, 28130, 30480, 32810, 35160, 37270, 39350, 41440, 43530, 45690
+    ],
+    /* 요금표의 달러 참고 환산 — 화면 표시 통화와 상관없이 1 USD = 1,450원 고정 */
+    usdRate: 1450
+  };
+
+  function kpacketWeight(qty) { return qty * KPACKET_US.perBookG + KPACKET_US.packagingG; }
+  function kpacketTierG(qty) {
+    var weight = kpacketWeight(qty);
+    if (weight > KPACKET_US.maxG) return 0;
+    return Math.ceil(weight / KPACKET_US.stepG) * KPACKET_US.stepG;
+  }
+  function kpacketRateForTier(tierG) {
+    var i = Math.round(tierG / KPACKET_US.stepG) - 1;
+    return KPACKET_US.rates[i] || 0;
+  }
+  function usShippingFee(qty) {
+    if (qty < 1 || qty > SHIPPING.us.maxQty) return 0;
+    return kpacketRateForTier(kpacketTierG(qty));
+  }
 
   /* 여러 권 할인 — 3권마다 2,000원 · 5권마다 3,000원, 가장 유리한 조합으로 계산 */
   var BUNDLE_RULES = [{ qty: 5, off: 3000 }, { qty: 3, off: 2000 }];
@@ -435,6 +468,7 @@
     if (!ship) return 0;
     if (totalQty() < 1) return 0;
     if (totalQty() > ship.maxQty) return 0;
+    if (id === 'us') return usShippingFee(totalQty());
     return ship.fee;
   }
 
@@ -612,18 +646,40 @@
         if (qty < 1) {
           desc.textContent = t('ship.need');
         } else if (qty > ship.maxQty) {
-          desc.textContent = t('ship.max', {
-            name: shipName(id), max: ship.maxQty, qty: qty,
-            maxText: copyCount(ship.maxQty), qtyText: copyCount(qty)
+          desc.textContent = id === 'us'
+            ? t('ship.us.over', { maxText: copyCount(ship.maxQty), qtyText: copyCount(qty) })
+            : t('ship.max', {
+                name: shipName(id), max: ship.maxQty, qty: qty,
+                maxText: copyCount(ship.maxQty), qtyText: copyCount(qty)
+              });
+        } else if (id === 'us') {
+          desc.textContent = t('ship.us.descDynamic', {
+            qty: qty, qtyText: copyCount(qty),
+            weight: kpacketWeight(qty), tier: kpacketTierG(qty)
           });
         } else {
           desc.textContent = shipDesc(id);
         }
       }
+      /* 미국 K-Packet: 담은 권수에 맞는 요금을 바로 보여 줍니다 */
+      if (id === 'us') {
+        var feeEl = $('[data-us-fee]', label);
+        if (feeEl) {
+          var calculated = !blocked && qty >= 1;
+          feeEl.textContent = calculated
+            ? won(usShippingFee(qty))
+            : t('ship.us.feeFrom', { fee: won(KPACKET_US.rates[0]) });
+          feeEl.classList.toggle('is-calculated', calculated);
+        }
+      }
       label.classList.toggle('is-selected', current === id && !blocked);
       if (current === id && blocked) {
         if (qty > ship.maxQty) {
-          message = t('ship.off', { qty: qty, name: shipName(id), qtyText: copyCount(qty) });
+          message = id === 'us'
+            ? t('ship.us.off', {
+                qty: qty, name: shipName(id), qtyText: copyCount(qty), maxText: copyCount(ship.maxQty)
+              })
+            : t('ship.off', { qty: qty, name: shipName(id), qtyText: copyCount(qty) });
         }
         if (input) input.checked = false;
         label.classList.remove('is-selected');
@@ -642,7 +698,72 @@
     var postal = SHIP_POSTAL_IDS.indexOf(id) !== -1;
     if (els.postalFields) els.postalFields.hidden = !postal;
     if (els.cuFields) els.cuFields.hidden = id !== 'cu';
+    if (els.usFields) els.usFields.hidden = id !== 'us';
     updateIntlState(id === 'intl');
+    renderUsRatePanel();
+  }
+
+  /* ---------------------------------------------------------------------
+     4-0. 미국 K-Packet 요금 기준 (접이식 details 안)
+     무게 계산 공식 · 지금 장바구니의 무게와 구간 · 무게별 요금표(KRW·USD)
+     --------------------------------------------------------------------- */
+  function usdAt1450(krw) {
+    var value = krw / KPACKET_US.usdRate;
+    return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function krwWithWon(n) {
+    return '₩' + Number(n).toLocaleString('en-US');
+  }
+
+  function renderUsRatePanel() {
+    var hosts = $$('[data-us-rate-body]');
+    if (!hosts.length) return;
+    var qty = totalQty();
+    var currentTier = qty > 0 && qty <= SHIPPING.us.maxQty ? kpacketTierG(qty) : 0;
+
+    var html = '';
+    html += '<p class="us-rate-formula">' + esc(t('ship.us.rateFormula')) + '</p>';
+
+    if (qty > 0 && qty <= SHIPPING.us.maxQty) {
+      html += '<p class="us-rate-current">' + esc(t('ship.us.rateCurrent', {
+        n: qty,
+        weight: kpacketWeight(qty),
+        tier: currentTier,
+        fee: won(kpacketRateForTier(currentTier))
+      })) + '</p>';
+    } else if (qty > SHIPPING.us.maxQty) {
+      html += '<p class="us-rate-current is-over">' + esc(t('ship.us.rateCurrentOver', { qtyText: copyCount(qty) })) + '</p>';
+    } else {
+      html += '<p class="us-rate-current is-empty">' + esc(t('ship.us.rateCurrentNone')) + '</p>';
+    }
+
+    var rows = KPACKET_US.rates.map(function (rate, i) {
+      var tier = (i + 1) * KPACKET_US.stepG;
+      return '<tr' + (tier === currentTier ? ' class="is-current"' : '') + '>' +
+        '<td>≤ ' + tier.toLocaleString('en-US') + 'g</td>' +
+        '<td>' + krwWithWon(rate) + '</td>' +
+        '<td>' + usdAt1450(rate) + '</td>' +
+      '</tr>';
+    }).join('');
+
+    html += '<div class="us-rate-table-wrap">' +
+      '<table class="us-rate-table">' +
+        '<caption>' + esc(t('ship.us.rateTableTitle')) +
+          '<span class="us-rate-caption">' + esc(t('ship.us.rateCaption')) + '</span>' +
+        '</caption>' +
+        '<thead><tr>' +
+          '<th scope="col">' + esc(t('ship.us.thWeight')) + '</th>' +
+          '<th scope="col">KRW</th>' +
+          '<th scope="col">USD</th>' +
+        '</tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>' +
+    '</div>';
+    html += '<p class="us-rate-note">' + esc(t('ship.us.rateNote')) + '</p>';
+    html += '<p class="us-rate-note">' + esc(t('ship.us.rateMaxNote')) + '</p>';
+
+    hosts.forEach(function (host) { host.innerHTML = html; });
   }
 
   /* ---------------------------------------------------------------------
@@ -900,7 +1021,8 @@
 
   function el(key) {
     var map = {
-      Postcode: 'postcode', Address: 'address', Cu: 'cu-store', Name: 'name', Phone: 'phone', Email: 'email'
+      Postcode: 'postcode', Address: 'address', Cu: 'cu-store', Name: 'name', Phone: 'phone', Email: 'email',
+      UsRecipient: 'us-recipient', UsAddress: 'us-address', UsCity: 'us-city', UsState: 'us-state', UsZip: 'us-zip'
     };
     return document.getElementById(map[key] || key.toLowerCase());
   }
@@ -917,6 +1039,11 @@
     setError('Shipping', '');
     setError('Address', '');
     setError('Cu', '');
+    setError('UsRecipient', '');
+    setError('UsAddress', '');
+    setError('UsCity', '');
+    setError('UsState', '');
+    setError('UsZip', '');
     if (els.postcode) {
       var pcWrap0 = els.postcode.closest('.field');
       if (pcWrap0) pcWrap0.classList.remove('has-error');
@@ -983,6 +1110,24 @@
     if (shipId === 'cu') {
       if (!els.cuStore.value.trim()) {
         setError('Cu', t('errors.cu')); ok = false; firstBad = firstBad || els.cuStore;
+      }
+    }
+
+    /* 미국 K-Packet: 영문 주소 (받는 분 · 주소 · 도시 · 주 · ZIP) */
+    if (shipId === 'us') {
+      var usRecipient = els.usRecipient ? els.usRecipient.value.trim() : '';
+      var usAddress = els.usAddress ? els.usAddress.value.trim() : '';
+      var usCity = els.usCity ? els.usCity.value.trim() : '';
+      var usState = els.usState ? els.usState.value.trim() : '';
+      var usZip = els.usZip ? els.usZip.value.trim() : '';
+      if (!usRecipient) { setError('UsRecipient', t('errors.usRecipient')); ok = false; firstBad = firstBad || els.usRecipient; }
+      if (!usAddress) { setError('UsAddress', t('errors.usAddress')); ok = false; firstBad = firstBad || els.usAddress; }
+      if (!usCity) { setError('UsCity', t('errors.usCity')); ok = false; firstBad = firstBad || els.usCity; }
+      if (!usState) { setError('UsState', t('errors.usState')); ok = false; firstBad = firstBad || els.usState; }
+      if (!usZip) {
+        setError('UsZip', t('errors.usZip')); ok = false; firstBad = firstBad || els.usZip;
+      } else if (!/^\d{5}(-\d{4})?$/.test(usZip)) {
+        setError('UsZip', t('errors.usZipFormat')); ok = false; firstBad = firstBad || els.usZip;
       }
     }
 
@@ -1075,9 +1220,26 @@
   /* 화면에 쓸 값 — 비어 있으면 — */
   function shownDate(value) { return fmtDateTime(value) || '—'; }
 
+  /* 미국 K-Packet 배송지 — 영문 주소를 한 줄로 정리합니다.
+     예: Haena Yoo, 123 Main St, Apt 4, Los Angeles, CA 90001 */
+  function usDropoffText() {
+    var recipient = els.usRecipient ? els.usRecipient.value.trim() : '';
+    var street = els.usAddress ? els.usAddress.value.trim() : '';
+    var line2 = els.usAddress2 ? els.usAddress2.value.trim() : '';
+    var city = els.usCity ? els.usCity.value.trim() : '';
+    var state = els.usState ? els.usState.value.trim() : '';
+    var zip = els.usZip ? els.usZip.value.trim() : '';
+    var parts = [];
+    if (recipient) parts.push(recipient);
+    var streetFull = street + (line2 ? ', ' + line2 : '');
+    if (streetFull) parts.push(streetFull);
+    var cityState = [city, [state, zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    if (cityState) parts.push(cityState);
+    return parts.join(', ');
+  }
+
   function buildPayload() {
     var shipId = selectedShippingId();
-    var ship = SHIPPING[shipId];
     var items = intlItems().map(function (p) {
       return {
         name: productLabel(p),
@@ -1091,6 +1253,8 @@
     var hasPostal = SHIP_POSTAL_IDS.indexOf(shipId) !== -1;
     if (shipId === 'cu') {
       dropoff = 'CU ' + els.cuStore.value.trim().replace(/^CU\s*/i, '');
+    } else if (shipId === 'us') {
+      dropoff = usDropoffText();
     } else {
       dropoff = '[' + els.postcode.value.trim() + '] ' + els.address.value.trim() +
         (els.address2.value.trim() ? ' ' + els.address2.value.trim() : '');
@@ -1098,6 +1262,7 @@
 
     var gross = subtotal();
     var discount = bundleDiscount();
+    var shipFee = shippingFee();
     var name = els.name.value.trim();
     return {
       orderNo: orderNumber(),
@@ -1116,13 +1281,13 @@
       discount: discount,
       shippingId: shipId,
       shippingMethod: shipName(shipId),
-      shippingFee: ship.fee,
-      total: gross - discount + ship.fee,
+      shippingFee: shipFee,
+      total: gross - discount + shipFee,
       dropoff: dropoff,
       /* 우편번호·주소를 나눠서도 보냅니다 (시트의 배송지 열은 지금처럼 dropoff 한 칸을 씁니다) */
-      postcode: hasPostal ? els.postcode.value.trim() : '',
-      address: hasPostal ? els.address.value.trim() : '',
-      address2: hasPostal ? els.address2.value.trim() : '',
+      postcode: hasPostal ? els.postcode.value.trim() : (shipId === 'us' ? els.usZip.value.trim() : ''),
+      address: hasPostal ? els.address.value.trim() : (shipId === 'us' ? els.usAddress.value.trim() : ''),
+      address2: hasPostal ? els.address2.value.trim() : (shipId === 'us' && els.usAddress2 ? els.usAddress2.value.trim() : ''),
       memo: els.memo.value.trim()
     };
   }
@@ -2097,6 +2262,19 @@
     els.confirmLede = document.getElementById('confirm-lede');
     els.postalFields = document.getElementById('postal-fields');
     els.cuFields = document.getElementById('cu-fields');
+    els.usFields = document.getElementById('us-fields');
+    els.usRecipient = document.getElementById('us-recipient');
+    els.usAddress = document.getElementById('us-address');
+    els.usAddress2 = document.getElementById('us-address2');
+    els.usCity = document.getElementById('us-city');
+    els.usState = document.getElementById('us-state');
+    els.usZip = document.getElementById('us-zip');
+    els.errUsRecipient = document.getElementById('err-us-recipient');
+    els.errUsAddress = document.getElementById('err-us-address');
+    els.errUsCity = document.getElementById('err-us-city');
+    els.errUsState = document.getElementById('err-us-state');
+    els.errUsZip = document.getElementById('err-us-zip');
+    els.usRateDetails = document.getElementById('us-rate-details');
     els.intlGuide = document.getElementById('intl-guide');
     els.intlCartList = document.getElementById('intl-cart-list');
     els.intlMail = document.getElementById('intl-mail-btn');
@@ -2189,11 +2367,12 @@
     });
 
     /* 입력 시 오류 지우기 */
-    [['name', 'Name'], ['phone', 'Phone'], ['email', 'Email'], ['cu-store', 'Cu'], ['postcode', 'Address'], ['address', 'Address'], ['agree', 'Form']]
+    [['name', 'Name'], ['phone', 'Phone'], ['email', 'Email'], ['cu-store', 'Cu'], ['postcode', 'Address'], ['address', 'Address'], ['agree', 'Form'],
+     ['us-recipient', 'UsRecipient'], ['us-address', 'UsAddress'], ['us-city', 'UsCity'], ['us-state', 'UsState'], ['us-zip', 'UsZip']]
       .forEach(function (pair) {
         var node = document.getElementById(pair[0]);
         if (!node) return;
-        var evt = pair[0] === 'agree' ? 'change' : 'input';
+        var evt = (pair[0] === 'agree' || pair[0] === 'us-state') ? 'change' : 'input';
         node.addEventListener(evt, function () {
           if (pair[0] === 'postcode') clearPostcodeError();
           else setError(pair[1], '');

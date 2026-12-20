@@ -96,15 +96,27 @@ var SHIPPING = {
   registered: { fee: 2000, maxQty: 3 },        // 준등기 — 3권까지
   cu:         { fee: 2000, maxQty: Infinity }, // CU끼리택배 — 권수 제한 없음
   parcel:     { fee: 3500, maxQty: Infinity }, // 일반택배 — 권수 제한 없음 (우편번호·주소로 배송)
+  us:         { fee: 0,    maxQty: 14 },       // 미국 K-Packet — 무게 기준 요금 (아래 참고)
   intl:       { fee: 0,    maxQty: Infinity }  // 해외우편 — 이메일 문의 (주문서 접수 없음)
 };
 ```
 
 화면(주문서 배송 선택 · 주문 안내 카드)에는 **낮은 배송비 순서**인
-일반우편 → 준등기 → CU끼리택배 → 일반택배 → 해외우편 순으로 나옵니다.
+일반우편 → 준등기 → CU끼리택배 → 일반택배 → 미국 K-Packet → 해외우편 순으로 나옵니다.
 순서는 `app.js` 의 `SHIP_IDS` 와 `index.html` 의 `data-ship` 순서가 같습니다.
 
 배송비는 화면에서 **포장·배송비**로 표시됩니다. (`i18n.js` 의 `summary.shipping`, `form.payBreakdown*`, `confirm.shipLine`)
+
+### 미국 K-Packet (미국 배송 · 무게 기준 요금)
+`app.js` 의 `KPACKET_US` 에 요금을 정리했습니다.
+
+- 무게 = **권당 130g + 포장 100g** (`totalQty * 130 + 100`), 100g 단위로 올림해 구간 요금을 매깁니다.
+- 최대 **2,000g(14권)** — 15권 이상은 선택할 수 없고 **해외우편 이메일 문의**로 안내합니다.
+  예) 1권 = 230g → 300g 구간 **11,060원**, 3권 = 490g → 500g 구간 **15,280원**.
+- 미국을 고르면 한국 주소 검색 대신 **영문 주소 칸**(받는 분 · ZIP · Street address · 상세주소 · City · State)이 열립니다.
+  주문서의 `배송지/CU지점` 열에는 `Haena Yoo, 123 Main St, Apt 4, Los Angeles, CA 90001` 처럼 영문 한 줄로 들어갑니다.
+- 배송 선택 카드 바로 아래 **접이식(`<details>`) 요금 기준 패널**에 무게 공식, 지금 장바구니의 무게·구간, 무게별 요금표(KRW · USD)가 나옵니다.
+  요금표의 달러 칸은 화면 표시 통화와 상관없이 **1 USD = 1,450원** 고정 환산입니다.
 
 ### 일반우편 동의 칸
 일반우편(`post`)을 고를 때만 주문서 배송 선택 아래에 **동의 확인란**이 나옵니다. (`index.html` 의 `data-post-agree`, `app.js` 의 `updatePostAgree()`)
@@ -162,7 +174,7 @@ var SHIPPING = {
 
 헤더 오른쪽 **KRW · USD · RMB** 버튼으로 화면에 보이는 금액의 통화를 바꿉니다.
 
-- 환율은 `config.js` 의 `CURRENCY_RATES` — **1단위 외화 = 몇 원** 인지를 적습니다. (기본: `USD: 1400`, `RMB: 200`, `KRW: 1`)
+- 환율은 `config.js` 의 `CURRENCY_RATES` — **1단위 외화 = 몇 원** 인지를 적습니다. (기본: `USD: 1450`, `RMB: 200`, `KRW: 1`)
 - 상품 카드·세일 가격·여러 권 할인·배송비·장바구니 합계·입금 금액이 모두 그 통화로 바뀝니다. (`$4.29` · `¥30` 처럼 표시)
 - **실제 결제는 언제나 원화(KRW) 기준**입니다. USD·RMB 를 고르면 주문 요약과 입금 확인 칸에 `기준: KRW · 참고용 환산 금액 …` 안내가 함께 나옵니다.
 - 고른 통화는 저장되고, `?currency=usd` · `?currency=rmb` 주소로도 열 수 있습니다. 예전 주소 `?currency=cny` 도 조용히 RMB 로 열립니다.

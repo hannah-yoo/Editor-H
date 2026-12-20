@@ -467,11 +467,25 @@ function stripeRequest_(secret, method, path, params) {
     var text = response.getContentText();
     var body = null;
     try { body = JSON.parse(text); } catch (e) { body = null; }
-    if (code < 200 || code >= 300) return { ok: false, code: code, body: body };
+    if (code < 200 || code >= 300) {
+      /* 오류 코드만 기록합니다 (Stripe는 비밀 키를 응답에 담지 않습니다) */
+      try { console.error('Stripe API ' + code + ': ' + JSON.stringify(body && body.error ? body.error : text)); } catch (e) { /* 무시 */ }
+      return { ok: false, code: code, body: body };
+    }
     return { ok: true, code: code, body: body };
   } catch (err) {
+    try { console.error('stripeRequest failed: ' + String(err)); } catch (e) { /* 무시 */ }
     return { ok: false, code: 0, body: null };
   }
+}
+
+/* 관리자 확인용 — 편집기에서 실행해 Stripe 연결을 점검합니다 (웹 앱 경로로는 불리지 않음) */
+function stripeProbe() {
+  var secret = stripeSecret_();
+  if (!secret) { console.error('STRIPE_SECRET_KEY is not set'); return; }
+  console.log('STRIPE_SECRET_KEY set (length ' + secret.length + ')');
+  var res = stripeRequest_(secret, 'GET', '/account', null);
+  console.log('probe code=' + res.code + ' ok=' + res.ok + ' body=' + JSON.stringify(res.body && res.body.id ? { id: res.body.id, country: res.body.country, charges_enabled: res.body.charges_enabled } : (res.body && res.body.error ? res.body.error : res.body)));
 }
 
 /* a[b][c]=value 형태의 form-urlencoded 문자열 */

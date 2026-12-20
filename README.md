@@ -185,12 +185,15 @@ var SHIPPING = {
 | 통화 | 보이는 결제 수단 |
 | --- | --- |
 | **KRW** | 우리은행 `1002-758-265291` (예금주 유해나) + 계좌 복사 |
-| **USD** | **Venmo** `hannah.yoo.hy@gmail.com` + 복사 버튼 |
+| **USD** | **Zelle · Venmo · PayPal** 송금 QR 3종(브랜드 컬러 프레임) + **Stripe 카드 결제** (Checkout) |
 | **RMB** | **支付宝 (Alipay) · Hannah Yoo** + 송금 QR 바로 표시 (스캔해서 송금) |
 
 - 화면에서 `[data-pay-show="KRW|USD|RMB"]` 가 붙은 부분만 그 통화에 맞게 보이고, `[data-pay-key]`·`[data-pay-key-intl]` 이 붙은 라벨은 통화에 따라 문구가 바뀝니다. (`app.js` 의 `applyPayMethod()`)
 - 통화에 따라 달라지는 문구는 `i18n.js` 의 `pay.*` · `form.paySendLabel` · `form.payNoteVenmo` · `form.payNoteAlipay` · `confirm.payMethod` · `confirm.sentLine` · `guide.step2Venmo` · `guide.step2Alipay` 등에 네 개 언어로 있습니다.
 - 결제는 통화와 상관없이 **원화 금액 기준으로 시트에 기록**됩니다. (`총결제금액` 열은 원화)
+- **USD QR 3종** — `assets/pay/zelle-qr.webp` · `venmo-qr.webp` · `paypal-qr.webp`. 카드를 누르면 큰 QR을 보여 주는 모달(`#qr-modal`)이 열립니다. 경로·계정 이름은 `config.js` 의 `PAY` 에서 고칩니다.
+- **Stripe 카드 결제(USD)** — 주문서를 채운 뒤 `카드로 결제하기` 를 누르면 Apps Script `createStripeCheckout` 이 주문을 서버에서 다시 검증·계산(`1 USD = 1,450원`)해 판매내역에 적고 Stripe Checkout 주소를 돌려줍니다. 결제 후 `?stripe_status=success&order_id=…&session_id=…` 로 돌아오면 `verifyStripeCheckout` 이 Stripe에 결제 완료를 확인해 `입금확인` 을 `확인완료` 로 바꿉니다.
+- Stripe **비밀 키**는 저장소·`config.js`에 넣지 않고 Apps Script 프로젝트 설정 → 스크립트 속성의 `STRIPE_SECRET_KEY` 에만 둡니다. 공개(publishable) 키는 `config.js` 의 `STRIPE_PUBLISHABLE_KEY` 에 있습니다.
 
 ### 언어를 바꿀 때 통화·결제 수단 전환 팝업
 **영어(EN)** 로 바꿀 때 통화가 USD 가 아니거나, **중국어(中文)** 로 바꿀 때 통화가 RMB 가 아니면 방금 고른 언어로 팝업이 떠서 통화와 결제 수단을 함께 바꿀지 묻습니다.
@@ -200,6 +203,15 @@ var SHIPPING = {
 - 맨 아래 **Don't show this again** / **不再提示** 를 체크하면 `localStorage`(`editorh-pay-prompt-off-v1`)에 저장되어 그 뒤로는 뜨지 않습니다.
 - 헤더의 언어 버튼으로 직접 바꿀 때만 뜨고, `?lang=` 주소로 열거나 브라우저 언어로 자동 전환될 때는 뜨지 않습니다.
 - 팝업은 `<dialog>` 라서 포커스가 팝업 안에 머물고 Esc·배경·× 버튼으로 닫힙니다. 문구는 `i18n.js` 의 `payPrompt.*` 에 네 개 언어로 있습니다.
+
+### 배송 국가 (1단계 선택) · 미국 ZIP 자동 채우기
+
+- 주문서 02 배송 방식 맨 위에서 **한국(기본) / 미국 / 그 외 국가** 중 하나를 고릅니다.
+  - **한국** — 한국 내 주소만: 일반우편 · 준등기 · CU끼리택배 · 일반택배 + 한국 주소 검색(Daum 우편번호)
+  - **미국** — 미국 주소만: 미국 K-Packet(무게별 요금표) + 영문 미국 주소 칸
+  - **그 외 국가** — 미국 외 기타 해외: 해외우편(이메일 문의) 안내와 메일 양식
+- 국가를 바꾸면 그 나라에서 쓸 수 있는 기본 배송 방식이 자동으로 선택되고 요약 금액이 바로 바뀝니다. (`setShipCountry` · `selectDefaultShippingForCountry`)
+- 미국 ZIP을 5자리 입력하면 `https://api.zippopotam.us/us/{zip}` (무료·키 없음)으로 **도시·주**를 자동으로 채웁니다. 실패하면 직접 고를 수 있고, 연결 허용 주소는 `index.html` 의 CSP `connect-src` 에 들어 있습니다.
 
 ## 다국어 (KR / EN / 中文 / JP)
 
@@ -245,6 +257,13 @@ var SHIPPING = {
 배포 후 주소를 브라우저에 열어 `{"ok":true,...}` 가 보이면 정상입니다.
 
 > `Code.gs`를 고친 뒤에는 **배포 → 배포 관리 → 수정 → 새 버전**으로 다시 배포해야 반영됩니다.
+
+### 스크립트 속성 (Apps Script → 프로젝트 설정 → 스크립트 속성)
+
+| 이름 | 용도 |
+| --- | --- |
+| `ADMIN_KEY` | `labels.html` 관리자 목록 조회용 키 (12자 이상) |
+| `STRIPE_SECRET_KEY` | Stripe **비밀 키** (`sk_live_…`) — 카드 결제 Checkout 세션 생성·확인용. 저장소에 절대 넣지 않습니다 |
 
 ## 시트 구성
 

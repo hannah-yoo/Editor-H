@@ -9,7 +9,7 @@
 <!-- 개인정보 보호: 다른 사이트로 주소·연락처가 담긴 페이지 주소(Referer)가 넘어가지 않게 합니다 -->
 <meta name="referrer" content="no-referrer">
 <!-- 허용한 곳(이 사이트·구글 폰트·주소 검색·Apps Script)만 불러오게 합니다 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'self' https://t1.kakaocdn.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://postcode.map.kakao.com https://postcode.map.daum.net https://*.kakao.com https://*.daum.net">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'self' https://t1.kakaocdn.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.zippopotam.us; frame-src https://postcode.map.kakao.com https://postcode.map.daum.net https://*.kakao.com https://*.daum.net">
 <meta property="og:title" content="장, 장, 장.">
 <meta property="og:description" content="장, 장, 장. 제1–4권호 — 스토어 오픈 기념 25% 할인">
 <meta property="og:type" content="website">
@@ -111,6 +111,7 @@
         <h2 id="order-title" class="section-title" data-i18n="order.title">주문서</h2>
         <p class="section-note" data-pay-key="order.note" data-pay-key-intl="order.notePay" data-i18n-html="order.note">금액과 계좌를 확인해 <strong>먼저 입금</strong>한 뒤 주문서를 보내 주세요. 주문번호가 발급되고, 입금이 확인되면 발송해요.</p>
       </div>
+      <p class="pay-cancel-notice" id="stripe-cancel-notice" role="status" hidden data-i18n="stripe.cancelNotice">카드 결제를 취소하셨어요. 주문을 다시 보내거나, 아래 주문서에서 카드 결제를 다시 시도해 주세요.</p>
 
       <div class="order-layout">
         <aside class="order-aside" aria-labelledby="summary-title">
@@ -140,18 +141,28 @@
               <p class="bank-holder"><span data-i18n="bank.holder">예금주</span> <span id="bank-holder">유해나</span></p>
               <p class="bank-hint" data-i18n="bank.hint">입금자명이 주문자명과 다르면 주문서에 적어 주세요.</p>
             </div>
-            <div class="bank-variant" data-pay-show="USD" hidden>
-              <p class="bank-name" data-i18n="pay.venmoAccount">Venmo 계정</p>
-              <p class="bank-account">
-                <span id="bank-venmo" data-pay-venmo>hannah.yoo.hy@gmail.com</span>
-                <button type="button" class="copy-btn" data-copy-target="bank-venmo" aria-label="복사" data-i18n-aria="ui.copy" data-i18n="ui.copy">복사</button>
-              </p>
-              <p class="bank-hint" data-i18n="bank.venmoHint">보내실 때 주문자명을 메모에 적어 주세요.</p>
+            <div class="bank-variant bank-variant-usd" data-pay-show="USD" hidden>
+              <p class="bank-name" data-i18n="pay.usdGroupLabel">Zelle · Venmo · PayPal</p>
+              <div class="pay-qr-grid pay-qr-grid-mini">
+                <button type="button" class="pay-qr-card pay-qr-card-mini pay-qr-card-zelle" data-qr-zoom="zelle" aria-label="Zelle QR 코드 크게 보기" data-i18n-aria="pay.zoomZelleAria">
+                  <img class="pay-qr-card-img" src="assets/pay/zelle-qr.webp" alt="Zelle 송금 QR 코드" data-i18n-alt="pay.zelleQrAlt" loading="lazy" decoding="async">
+                  <span class="pay-qr-card-name">Zelle</span>
+                </button>
+                <button type="button" class="pay-qr-card pay-qr-card-mini pay-qr-card-venmo" data-qr-zoom="venmo" aria-label="Venmo QR 코드 크게 보기" data-i18n-aria="pay.zoomVenmoAria">
+                  <img class="pay-qr-card-img" src="assets/pay/venmo-qr.webp" alt="Venmo 송금 QR 코드" data-i18n-alt="pay.venmoQrAlt" loading="lazy" decoding="async">
+                  <span class="pay-qr-card-name">Venmo</span>
+                </button>
+                <button type="button" class="pay-qr-card pay-qr-card-mini pay-qr-card-paypal" data-qr-zoom="paypal" aria-label="PayPal QR 코드 크게 보기" data-i18n-aria="pay.zoomPaypalAria">
+                  <img class="pay-qr-card-img" src="assets/pay/paypal-qr.webp" alt="PayPal 송금 QR 코드" data-i18n-alt="pay.paypalQrAlt" loading="lazy" decoding="async">
+                  <span class="pay-qr-card-name">PayPal</span>
+                </button>
+              </div>
+              <p class="bank-hint" data-i18n="bank.usdHint">QR을 누르면 크게 볼 수 있어요. 카드 결제(Stripe)는 주문서 04 결제 확인에서 할 수 있어요.</p>
             </div>
             <div class="bank-variant" data-pay-show="RMB" hidden>
               <p class="bank-name" data-pay-alipay-name>Hannah Yoo</p>
               <figure class="pay-qr pay-qr-panel">
-                <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+                <img class="pay-qr-img" data-qr-kind="alipay" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
                 <div class="pay-qr-empty" data-qr-empty hidden>
                   <span class="pay-qr-mark" aria-hidden="true">▦</span>
                   <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
@@ -190,74 +201,132 @@
 
           <fieldset class="fieldset">
             <legend class="fieldset-title"><span class="fieldset-num">02</span> <span data-i18n="form.shipTitle">배송 방식</span></legend>
-            <p class="fieldset-note" id="shipping-note" data-i18n="form.shipNote">담은 수량에 따라 고를 수 있는 방식이 달라져요.</p>
-            <div class="ship-options" role="radiogroup" aria-labelledby="shipping-note">
-              <label class="ship-option" data-ship="post">
-                <input type="radio" name="shipping" value="post">
-                <span class="ship-inner">
-                  <span class="ship-line">
-                    <span class="ship-name" data-i18n="ship.post.name">일반우편</span>
-                    <span class="ship-fee" data-i18n-html="ship.post.fee">1,200원</span>
-                  </span>
-                  <span class="ship-desc" data-desc>추적 불가 · 1권까지만 선택할 수 있어요</span>
-                </span>
-              </label>
-              <label class="ship-option" data-ship="registered">
-                <input type="radio" name="shipping" value="registered">
-                <span class="ship-inner">
-                  <span class="ship-line">
-                    <span class="ship-name" data-i18n="ship.registered.name">준등기</span>
-                    <span class="ship-fee" data-i18n-html="ship.registered.fee">2,000원</span>
-                  </span>
-                  <span class="ship-desc" data-desc>추적 가능 · 3권까지 선택할 수 있어요</span>
-                </span>
-              </label>
-              <label class="ship-option" data-ship="cu">
-                <input type="radio" name="shipping" value="cu">
-                <span class="ship-inner">
-                  <span class="ship-line">
-                    <span class="ship-name" data-i18n="ship.cu.name">CU끼리택배</span>
-                    <span class="ship-fee" data-i18n-html="ship.cu.fee">2,000원</span>
-                  </span>
-                  <span class="ship-desc" data-desc>권수 제한 없음 · 받으실 CU 지점으로 배송</span>
-                </span>
-              </label>
-              <label class="ship-option" data-ship="parcel">
-                <input type="radio" name="shipping" value="parcel">
-                <span class="ship-inner">
-                  <span class="ship-line">
-                    <span class="ship-name" data-i18n="ship.parcel.name">일반택배</span>
-                    <span class="ship-fee" data-i18n-html="ship.parcel.fee">3,500원</span>
-                  </span>
-                  <span class="ship-desc" data-desc>권수 제한 없음 · 우편번호·주소로 배송</span>
-                </span>
-              </label>
-              <div class="ship-us-block">
-                <label class="ship-option ship-option-us" data-ship="us">
-                  <input type="radio" name="shipping" value="us">
-                  <span class="ship-inner">
-                    <span class="ship-line">
-                      <span class="ship-name" data-i18n="ship.us.name">미국 K-Packet</span>
-                      <span class="ship-fee" data-us-fee>8,090원부터</span>
-                    </span>
-                    <span class="ship-desc" data-desc>Korea Post · 권당 130g + 포장 100g · 최대 14권(2kg)</span>
+            <p class="fieldset-note" id="shipping-note" data-i18n="form.shipNote">배송 국가를 먼저 골라 주세요. 나라마다 쓸 수 있는 배송 방식이 달라요.</p>
+
+            <!-- 1단계: 배송 국가 — 고른 나라에 맞는 배송 방식만 아래에 보입니다 (기본: 한국) -->
+            <div class="ship-country" role="radiogroup" aria-labelledby="ship-country-label">
+              <p class="ship-country-label" id="ship-country-label" data-i18n="ship.countryLabel">배송 국가</p>
+              <div class="ship-country-row">
+                <label class="country-option">
+                  <input type="radio" name="ship-country" value="kr" checked>
+                  <span class="country-inner">
+                    <span class="country-name" data-i18n="ship.countryKr">한국</span>
+                    <span class="country-sub" data-i18n="ship.countryKrSub">한국 내 주소만</span>
                   </span>
                 </label>
-                <details class="us-rate-details" id="us-rate-details">
-                  <summary data-i18n="ship.us.rateSummary">K-Packet 요금 기준 보기 (무게·요금표)</summary>
-                  <div class="us-rate-body" data-us-rate-body></div>
-                </details>
-              </div>
-              <label class="ship-option ship-option-intl" data-ship="intl">
-                <input type="radio" name="shipping" value="intl">
-                <span class="ship-inner">
-                  <span class="ship-line">
-                    <span class="ship-name" data-i18n="ship.intl.name">해외우편</span>
-                    <span class="ship-fee" data-i18n="ship.intl.fee">문의 후 진행</span>
+                <label class="country-option">
+                  <input type="radio" name="ship-country" value="us">
+                  <span class="country-inner">
+                    <span class="country-name" data-i18n="ship.countryUs">미국</span>
+                    <span class="country-sub" data-i18n="ship.countryUsSub">미국 주소만</span>
                   </span>
-                  <span class="ship-desc" data-desc>권수 제한 없음 · 포장·배송비는 이메일로 안내</span>
-                </span>
-              </label>
+                </label>
+                <label class="country-option">
+                  <input type="radio" name="ship-country" value="other">
+                  <span class="country-inner">
+                    <span class="country-name" data-i18n="ship.countryOther">그 외 국가</span>
+                    <span class="country-sub" data-i18n="ship.countryOtherSub">미국 외 기타 해외</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="ship-options" role="radiogroup" aria-labelledby="shipping-note">
+              <!-- 한국 — 한국 내 주소만 -->
+              <div class="ship-group" data-ship-group="kr">
+                <p class="ship-group-head">
+                  <span class="ship-group-title" data-i18n="ship.groupKr">한국 내 배송</span>
+                  <span class="ship-region-tag" data-i18n="ship.regionKr">한국 내 주소만</span>
+                </p>
+                <div class="ship-group-grid">
+                  <label class="ship-option" data-ship="post">
+                    <input type="radio" name="shipping" value="post">
+                    <span class="ship-inner">
+                      <span class="ship-line">
+                        <span class="ship-name" data-i18n="ship.post.name">일반우편</span>
+                        <span class="ship-fee" data-i18n-html="ship.post.fee">1,200원</span>
+                      </span>
+                      <span class="ship-desc" data-desc>추적 불가 · 1권까지만 선택할 수 있어요</span>
+                    </span>
+                  </label>
+                  <label class="ship-option" data-ship="registered">
+                    <input type="radio" name="shipping" value="registered">
+                    <span class="ship-inner">
+                      <span class="ship-line">
+                        <span class="ship-name" data-i18n="ship.registered.name">준등기</span>
+                        <span class="ship-fee" data-i18n-html="ship.registered.fee">2,000원</span>
+                      </span>
+                      <span class="ship-desc" data-desc>추적 가능 · 3권까지 선택할 수 있어요</span>
+                    </span>
+                  </label>
+                  <label class="ship-option" data-ship="cu">
+                    <input type="radio" name="shipping" value="cu">
+                    <span class="ship-inner">
+                      <span class="ship-line">
+                        <span class="ship-name" data-i18n="ship.cu.name">CU끼리택배</span>
+                        <span class="ship-fee" data-i18n-html="ship.cu.fee">2,000원</span>
+                      </span>
+                      <span class="ship-desc" data-desc>권수 제한 없음 · 받으실 CU 지점으로 배송</span>
+                    </span>
+                  </label>
+                  <label class="ship-option" data-ship="parcel">
+                    <input type="radio" name="shipping" value="parcel">
+                    <span class="ship-inner">
+                      <span class="ship-line">
+                        <span class="ship-name" data-i18n="ship.parcel.name">일반택배</span>
+                        <span class="ship-fee" data-i18n-html="ship.parcel.fee">3,500원</span>
+                      </span>
+                      <span class="ship-desc" data-desc>권수 제한 없음 · 우편번호·주소로 배송</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 미국 — 미국 주소만 -->
+              <div class="ship-group" data-ship-group="us" hidden>
+                <p class="ship-group-head">
+                  <span class="ship-group-title" data-i18n="ship.groupUs">미국 배송</span>
+                  <span class="ship-region-tag" data-i18n="ship.regionUs">미국 주소만</span>
+                </p>
+                <div class="ship-group-grid">
+                  <div class="ship-us-block">
+                    <label class="ship-option ship-option-us" data-ship="us">
+                      <input type="radio" name="shipping" value="us">
+                      <span class="ship-inner">
+                        <span class="ship-line">
+                          <span class="ship-name" data-i18n="ship.us.name">미국 K-Packet</span>
+                          <span class="ship-fee" data-us-fee>8,090원부터</span>
+                        </span>
+                        <span class="ship-desc" data-desc>Korea Post · 권당 130g + 포장 100g · 최대 14권(2kg)</span>
+                      </span>
+                    </label>
+                    <details class="us-rate-details" id="us-rate-details">
+                      <summary data-i18n="ship.us.rateSummary">K-Packet 요금 기준 보기 (무게·요금표)</summary>
+                      <div class="us-rate-body" data-us-rate-body></div>
+                    </details>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 그 외 국가 — 미국 외 기타 해외 (이메일 문의) -->
+              <div class="ship-group" data-ship-group="other" hidden>
+                <p class="ship-group-head">
+                  <span class="ship-group-title" data-i18n="ship.groupIntl">그 외 해외</span>
+                  <span class="ship-region-tag" data-i18n="ship.regionIntl">미국 외 기타 해외 (이메일 문의)</span>
+                </p>
+                <div class="ship-group-grid">
+                  <label class="ship-option ship-option-intl" data-ship="intl">
+                    <input type="radio" name="shipping" value="intl">
+                    <span class="ship-inner">
+                      <span class="ship-line">
+                        <span class="ship-name" data-i18n="ship.intl.name">해외우편</span>
+                        <span class="ship-fee" data-i18n="ship.intl.fee">문의 후 진행</span>
+                      </span>
+                      <span class="ship-desc" data-desc>권수 제한 없음 · 포장·배송비는 이메일로 안내</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
             </div>
             <p class="error" id="err-shipping" hidden></p>
 
@@ -302,31 +371,32 @@
               <div class="field-grid">
                 <div class="field field-us-recipient">
                   <label for="us-recipient"><span data-i18n="form.usRecipient">받는 분 (영문)</span> <span class="req" data-i18n="form.required">필수</span></label>
-                  <input id="us-recipient" name="us-recipient" type="text" autocomplete="name" placeholder="Full name">
+                  <input id="us-recipient" name="us-recipient" type="text" autocomplete="shipping name" placeholder="Full name">
                   <p class="error" id="err-us-recipient" hidden></p>
                 </div>
                 <div class="field field-us-zip">
                   <label for="us-zip"><span data-i18n="form.usZip">ZIP 코드</span> <span class="req" data-i18n="form.required">필수</span></label>
-                  <input id="us-zip" name="us-zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="10001">
+                  <input id="us-zip" name="us-zip" type="text" inputmode="numeric" autocomplete="shipping postal-code" maxlength="10" placeholder="10001">
+                  <p class="field-hint us-zip-hint" id="us-zip-status" hidden aria-live="polite"></p>
                   <p class="error" id="err-us-zip" hidden></p>
                 </div>
                 <div class="field field-address">
                   <label for="us-address"><span data-i18n="form.usAddress">주소 (Street address)</span> <span class="req" data-i18n="form.required">필수</span></label>
-                  <input id="us-address" name="us-address" type="text" autocomplete="address-line1" placeholder="Street address">
+                  <input id="us-address" name="us-address" type="text" autocomplete="shipping street-address" placeholder="Street address">
                   <p class="error" id="err-us-address" hidden></p>
                 </div>
                 <div class="field field-address2">
                   <label for="us-address2"><span data-i18n="form.usAddress2">상세주소</span> <span class="opt" data-i18n="form.optional">선택</span></label>
-                  <input id="us-address2" name="us-address2" type="text" autocomplete="address-line2" placeholder="Apt, suite, unit (optional)">
+                  <input id="us-address2" name="us-address2" type="text" autocomplete="shipping address-line2" placeholder="Apt, suite, unit (optional)">
                 </div>
                 <div class="field">
                   <label for="us-city"><span data-i18n="form.usCity">도시 (City)</span> <span class="req" data-i18n="form.required">필수</span></label>
-                  <input id="us-city" name="us-city" type="text" autocomplete="address-level2" placeholder="City">
+                  <input id="us-city" name="us-city" type="text" autocomplete="shipping address-level2" placeholder="City">
                   <p class="error" id="err-us-city" hidden></p>
                 </div>
                 <div class="field">
                   <label for="us-state"><span data-i18n="form.usState">주 (State)</span> <span class="req" data-i18n="form.required">필수</span></label>
-                  <select id="us-state" name="us-state" autocomplete="address-level1">
+                  <select id="us-state" name="us-state" autocomplete="shipping address-level1">
                     <option value="" data-i18n="form.usStatePh">주 선택</option>
                     <option value="AL">AL — Alabama</option>
                     <option value="AK">AK — Alaska</option>
@@ -405,9 +475,25 @@
                 <span class="pay-brand">
                   <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
                     <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
+                    <text class="mark-glyph" x="14" y="19">Z</text>
+                  </svg>
+                  <span class="pay-brand-name">Zelle</span>
+                </span>
+                <span class="pay-brand-div" aria-hidden="true"></span>
+                <span class="pay-brand">
+                  <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                    <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
                     <path class="mark-stroke" d="M9.4 9.6 14 19.1 18.6 9.6"/>
                   </svg>
                   <span class="pay-brand-name">Venmo</span>
+                </span>
+                <span class="pay-brand-div" aria-hidden="true"></span>
+                <span class="pay-brand">
+                  <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                    <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
+                    <text class="mark-glyph" x="14" y="19">P</text>
+                  </svg>
+                  <span class="pay-brand-name">PayPal</span>
                 </span>
                 <span class="pay-brand-div" aria-hidden="true"></span>
                 <span class="pay-brand">
@@ -459,14 +545,52 @@
                 <button type="button" class="copy-btn copy-btn-line" data-copy-target="pay-bank" data-i18n="form.copyAccount">계좌번호 복사</button>
               </div>
 
-              <!-- USD — Venmo -->
-              <div class="pay-bank pay-bank-method" data-pay-show="USD" hidden>
-                <span class="pay-method-chip pay-method-chip-light">
-                  <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/><path class="mark-stroke" d="M9.4 9.6 14 19.1 18.6 9.6"/></svg>
-                  <span>Venmo</span>
-                </span>
-                <span class="pay-bank-name pay-bank-id" id="pay-venmo-id" data-pay-venmo>hannah.yoo.hy@gmail.com</span>
-                <button type="button" class="copy-btn copy-btn-line" data-copy-target="pay-venmo-id" data-i18n="ui.copy">복사</button>
+              <!-- USD — Zelle · Venmo · PayPal QR + Stripe 카드 결제 -->
+              <div class="pay-usd" data-pay-show="USD" hidden>
+                <div class="pay-usd-head">
+                  <span class="pay-usd-label" data-i18n="pay.usdGroupLabel">Zelle · Venmo · PayPal</span>
+                  <span class="pay-usd-hint" data-i18n="pay.usdGroupNote">QR을 스캔해 보내 주세요. 보내신 뒤 아래 입금자명·보낸 날을 적고 주문서를 보내요.</span>
+                </div>
+                <div class="pay-qr-grid">
+                  <button type="button" class="pay-qr-card pay-qr-card-zelle" data-qr-zoom="zelle" aria-label="Zelle QR 코드 크게 보기" data-i18n-aria="pay.zoomZelleAria">
+                    <span class="pay-qr-card-top"><span class="pay-qr-card-name">Zelle</span></span>
+                    <img class="pay-qr-card-img" src="assets/pay/zelle-qr.webp" alt="Zelle 송금 QR 코드" data-i18n-alt="pay.zelleQrAlt" loading="lazy" decoding="async">
+                    <span class="pay-qr-card-foot">
+                      <span class="pay-qr-card-id" data-i18n="pay.zelleName">HANNAH YOO</span>
+                      <span class="pay-qr-card-zoom" data-i18n="pay.zoom">탭해서 크게 보기</span>
+                    </span>
+                  </button>
+                  <button type="button" class="pay-qr-card pay-qr-card-venmo" data-qr-zoom="venmo" aria-label="Venmo QR 코드 크게 보기" data-i18n-aria="pay.zoomVenmoAria">
+                    <span class="pay-qr-card-top"><span class="pay-qr-card-name">Venmo</span></span>
+                    <img class="pay-qr-card-img" src="assets/pay/venmo-qr.webp" alt="Venmo 송금 QR 코드" data-i18n-alt="pay.venmoQrAlt" loading="lazy" decoding="async">
+                    <span class="pay-qr-card-foot">
+                      <span class="pay-qr-card-id" data-pay-venmo-handle>@hannah_yoo_hy</span>
+                      <span class="pay-qr-card-zoom" data-i18n="pay.zoom">탭해서 크게 보기</span>
+                    </span>
+                  </button>
+                  <button type="button" class="pay-qr-card pay-qr-card-paypal" data-qr-zoom="paypal" aria-label="PayPal QR 코드 크게 보기" data-i18n-aria="pay.zoomPaypalAria">
+                    <span class="pay-qr-card-top"><span class="pay-qr-card-name">PayPal</span></span>
+                    <img class="pay-qr-card-img" src="assets/pay/paypal-qr.webp" alt="PayPal 송금 QR 코드" data-i18n-alt="pay.paypalQrAlt" loading="lazy" decoding="async">
+                    <span class="pay-qr-card-foot">
+                      <span class="pay-qr-card-id" data-i18n="pay.paypalName">Hannah Yoo</span>
+                      <span class="pay-qr-card-zoom" data-i18n="pay.zoom">탭해서 크게 보기</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="pay-stripe">
+                  <div class="pay-stripe-head">
+                    <span class="pay-stripe-title" data-i18n="pay.stripeTitle">카드 결제 (Stripe)</span>
+                    <span class="pay-stripe-mark" aria-hidden="true">Stripe</span>
+                  </div>
+                  <p class="pay-stripe-note" data-i18n="pay.stripeNote">Visa · Mastercard · Amex 등 카드로 바로 결제해요. Stripe 결제 페이지로 이동해요.</p>
+                  <button type="button" class="btn btn-ink pay-stripe-btn" id="stripe-btn">
+                    <span class="pay-stripe-btn-label" data-i18n="pay.stripeButton">카드로 결제하기</span>
+                    <span class="pay-stripe-btn-amount" id="stripe-total">$0.00</span>
+                  </button>
+                  <p class="error" id="err-stripe" hidden role="alert"></p>
+                  <p class="pay-stripe-note pay-stripe-secure" data-i18n="pay.stripeSecure">카드 정보는 Stripe에서만 처리되고 사이트에 저장되지 않아요.</p>
+                </div>
               </div>
 
               <!-- RMB — 支付宝 QR -->
@@ -479,7 +603,7 @@
                   <span class="pay-bank-name" data-pay-alipay-name>Hannah Yoo</span>
                 </div>
                 <figure class="pay-qr pay-qr-pay">
-                  <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+                  <img class="pay-qr-img" data-qr-kind="alipay" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
                   <div class="pay-qr-empty" data-qr-empty hidden>
                     <span class="pay-qr-mark" aria-hidden="true">▦</span>
                     <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
@@ -490,7 +614,7 @@
 
               <p class="currency-note currency-note-pay" data-currency-note data-i18n="currency.note" hidden>기준: KRW · 참고용 환산 금액 · 실제 해외 결제 시 최종 금액 안내</p>
               <p class="pay-note" data-pay-show="KRW" data-i18n-html="form.payNote"><strong>위 계좌로 먼저 입금</strong>한 뒤 주문서를 보내 주세요.</p>
-              <p class="pay-note" data-pay-show="USD" data-i18n-html="form.payNoteVenmo" hidden><strong>위 Venmo 계정으로 먼저 보내</strong> 주신 뒤 주문서를 보내 주세요.</p>
+              <p class="pay-note" data-pay-show="USD" data-i18n-html="form.payNoteUsd" hidden><strong>Zelle · Venmo · PayPal</strong>로 먼저 보내 주신 뒤 주문서를 보내 주세요. 또는 아래에서 <strong>카드 결제(Stripe)</strong>를 바로 할 수 있어요.</p>
               <p class="pay-note" data-pay-show="RMB" data-i18n-html="form.payNoteAlipay" hidden><strong>위 支付宝 QR로 먼저 보내</strong> 주신 뒤 주문서를 보내 주세요.</p>
             </div>
 
@@ -607,16 +731,30 @@
           <p class="guide-hint" data-pay-show="USD" data-i18n="bank.venmoHint" hidden>보내실 때 주문자명을 메모에 적어 주세요.</p>
           <p class="guide-hint" data-pay-show="RMB" data-i18n="bank.alipayHint" hidden>支付宝 앱에서 QR을 스캔해 보내 주세요.</p>
 
-          <!-- 해외 결제 — Venmo · 支付宝 (누르면 상세가 열립니다) -->
+          <!-- 해외 결제 — Zelle · Venmo · PayPal · 支付宝 (+ 카드 Stripe) — 누르면 상세가 열립니다 -->
           <div class="pay-methods" data-pay-methods>
             <p class="pay-methods-label" data-i18n="pay.label">해외 결제</p>
             <div class="pay-methods-row">
+              <button type="button" class="pay-btn" data-pay-toggle="zelle" aria-expanded="false" aria-controls="pay-zelle">
+                <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                  <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
+                  <text class="mark-glyph" x="14" y="19">Z</text>
+                </svg>
+                <span class="pay-btn-name">Zelle</span>
+              </button>
               <button type="button" class="pay-btn" data-pay-toggle="venmo" aria-expanded="false" aria-controls="pay-venmo">
                 <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
                   <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
                   <path class="mark-stroke" d="M9.4 9.6 14 19.1 18.6 9.6"/>
                 </svg>
                 <span class="pay-btn-name">Venmo</span>
+              </button>
+              <button type="button" class="pay-btn" data-pay-toggle="paypal" aria-expanded="false" aria-controls="pay-paypal">
+                <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+                  <rect class="mark-frame" x="1.2" y="1.2" width="25.6" height="25.6" rx="8"/>
+                  <text class="mark-glyph" x="14" y="19">P</text>
+                </svg>
+                <span class="pay-btn-name">PayPal</span>
               </button>
               <button type="button" class="pay-btn" data-pay-toggle="alipay" aria-expanded="false" aria-controls="pay-alipay">
                 <svg class="pay-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
@@ -627,19 +765,41 @@
               </button>
             </div>
 
+            <div class="pay-panel" id="pay-zelle" data-pay-panel="zelle" hidden>
+              <p class="pay-panel-label" data-i18n="pay.zelleLabel">Zelle QR</p>
+              <p class="pay-id"><span class="pay-id-value" data-i18n="pay.zelleName">HANNAH YOO</span></p>
+              <figure class="pay-qr">
+                <img class="pay-qr-img" src="assets/pay/zelle-qr.webp" alt="Zelle 송금 QR 코드" data-i18n-alt="pay.zelleQrAlt" loading="lazy" decoding="async">
+              </figure>
+              <p class="pay-panel-note" data-i18n="pay.zelleNote">Zelle 앱에서 QR을 스캔해 보내 주세요.</p>
+            </div>
+
             <div class="pay-panel" id="pay-venmo" data-pay-panel="venmo" hidden>
               <p class="pay-panel-label" data-i18n="pay.venmoId">Venmo 아이디</p>
               <p class="pay-id">
-                <span class="pay-id-value" id="venmo-id">hannah.yoo.hy@gmail.com</span>
-                <button type="button" class="copy-btn" data-copy-target="venmo-id" data-i18n="ui.copy">복사</button>
+                <span class="pay-id-value" id="venmo-handle-id" data-pay-venmo-handle>@hannah_yoo_hy</span>
+                <button type="button" class="copy-btn" data-copy-target="venmo-handle-id" data-i18n="ui.copy">복사</button>
               </p>
-              <p class="pay-panel-note" data-i18n="pay.venmoNote">Venmo로 보내실 때는 금액과 주문자명을 메모에 적어 주세요. 해외 배송은 받으실 주소도 이메일로 함께 알려 주세요.</p>
+              <p class="pay-id-email" data-pay-venmo>hannah.yoo.hy@gmail.com</p>
+              <figure class="pay-qr">
+                <img class="pay-qr-img" src="assets/pay/venmo-qr.webp" alt="Venmo 송금 QR 코드" data-i18n-alt="pay.venmoQrAlt" loading="lazy" decoding="async">
+              </figure>
+              <p class="pay-panel-note" data-i18n="pay.venmoQrNote">Venmo 앱에서 QR을 스캔하거나 아이디로 보내 주세요.</p>
+            </div>
+
+            <div class="pay-panel" id="pay-paypal" data-pay-panel="paypal" hidden>
+              <p class="pay-panel-label" data-i18n="pay.paypalQr">PayPal QR</p>
+              <p class="pay-id"><span class="pay-id-value" data-i18n="pay.paypalName">Hannah Yoo</span></p>
+              <figure class="pay-qr">
+                <img class="pay-qr-img" src="assets/pay/paypal-qr.webp" alt="PayPal 송금 QR 코드" data-i18n-alt="pay.paypalQrAlt" loading="lazy" decoding="async">
+              </figure>
+              <p class="pay-panel-note" data-i18n="pay.paypalNote">PayPal 앱에서 QR을 스캔해 보내 주세요.</p>
             </div>
 
             <div class="pay-panel" id="pay-alipay" data-pay-panel="alipay" hidden>
               <p class="pay-panel-label" data-i18n="pay.alipayQr">支付宝 QR</p>
               <figure class="pay-qr">
-                <img class="pay-qr-img" id="alipay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+                <img class="pay-qr-img" id="alipay-qr-img" data-qr-kind="alipay" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
                 <div class="pay-qr-empty" data-qr-empty hidden>
                   <span class="pay-qr-mark" aria-hidden="true">▦</span>
                   <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
@@ -647,6 +807,7 @@
               </figure>
               <p class="pay-panel-note" data-i18n="pay.alipayNote">支付宝 앱에서 QR을 스캔해 보내 주세요. 보내신 뒤 주문자명을 메모로 알려 주시면 확인이 빨라요.</p>
             </div>
+            <p class="pay-panel-note pay-stripe-guide" data-i18n="guide.stripeGuide">카드 결제는 주문서에서 USD를 고르면 Stripe로 바로 할 수 있어요.</p>
           </div>
         </div>
         <div class="guide-card">
@@ -719,7 +880,8 @@
       </div>
       <div class="confirm-block confirm-bank" data-pay-show="USD" hidden>
         <p class="confirm-label" data-i18n="confirm.payMethod">결제 수단</p>
-        <p class="confirm-bank-line"><span class="confirm-method-name">Venmo</span> <span class="confirm-pay-id" id="confirm-venmo" data-pay-venmo>hannah.yoo.hy@gmail.com</span> <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-venmo" data-i18n="ui.copy">복사</button></p>
+        <p class="confirm-bank-line"><span class="confirm-method-name" data-i18n="pay.usdGroupLabel">Zelle · Venmo · PayPal</span></p>
+        <p class="confirm-sub confirm-pay-sub"><span>Venmo</span> <span class="confirm-pay-id" id="confirm-venmo" data-pay-venmo>hannah.yoo.hy@gmail.com</span> <button type="button" class="copy-btn copy-btn-line" data-copy-target="confirm-venmo" data-i18n="ui.copy">복사</button></p>
         <p class="confirm-sub" data-pay-sent-line>보낸 사람 — · 보낸 날 —</p>
       </div>
       <div class="confirm-block confirm-bank" data-pay-show="RMB" hidden>
@@ -730,13 +892,19 @@
             <p class="confirm-sub" data-pay-sent-line>보낸 사람 — · 보낸 날 —</p>
           </div>
           <figure class="pay-qr pay-qr-confirm">
-            <img class="pay-qr-img" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
+            <img class="pay-qr-img" data-qr-kind="alipay" data-qr-src="assets/pay/alipay-qr.png" alt="支付宝 송금 QR 코드" data-i18n-alt="pay.qrAlt" hidden>
             <div class="pay-qr-empty" data-qr-empty hidden>
               <span class="pay-qr-mark" aria-hidden="true">▦</span>
               <span data-i18n="pay.qrPending">QR 이미지 준비 중</span>
             </div>
           </figure>
         </div>
+      </div>
+      <!-- Stripe 카드 결제 — 확인 중·완료·재확인 안내 -->
+      <div class="confirm-block confirm-bank" id="confirm-stripe-block" hidden>
+        <p class="confirm-label" data-i18n="confirm.payMethod">결제 수단</p>
+        <p class="confirm-bank-line"><span class="confirm-method-name" data-i18n="confirm.stripeMethod">Stripe · 카드 결제</span></p>
+        <p class="confirm-sub confirm-stripe-state" id="confirm-stripe-state"></p>
       </div>
     </div>
 
@@ -752,6 +920,7 @@
 
     <div class="confirm-actions">
       <button type="button" class="btn btn-ink" id="copy-order-btn" data-i18n="confirm.copyOrder">주문 내용 복사</button>
+      <button type="button" class="btn btn-line" id="stripe-retry-btn" hidden data-i18n="confirm.stripeRetry">다시 확인</button>
       <a class="btn btn-line" href="#shop" id="new-order-btn" data-i18n="confirm.newOrder">새 주문서 작성</a>
       <a class="btn btn-line" href="#lookup" id="confirm-lookup-btn" data-i18n="confirm.lookup">내 주문·문의 조회</a>
     </div>
@@ -814,6 +983,20 @@
     <div class="pay-prompt-actions">
       <button type="button" class="pay-prompt-btn pay-prompt-switch" data-ship-mix-close data-i18n="shipMix.ok">확인</button>
     </div>
+  </div>
+</dialog>
+
+<dialog id="qr-modal" class="pay-prompt qr-modal" aria-labelledby="qr-modal-title">
+  <div class="pay-prompt-inner qr-modal-inner">
+    <button type="button" class="pay-prompt-close" data-qr-modal-close aria-label="닫기" data-i18n-aria="pay.zoomClose">×</button>
+    <p class="eyebrow">SCAN TO PAY</p>
+    <h2 id="qr-modal-title" class="qr-modal-title">Zelle</h2>
+    <figure class="qr-modal-figure">
+      <img id="qr-modal-img" class="qr-modal-img" alt="" decoding="async">
+    </figure>
+    <p class="qr-modal-id" id="qr-modal-id" hidden></p>
+    <button type="button" class="copy-btn copy-btn-line qr-modal-copy" id="qr-modal-copy" hidden data-i18n="ui.copy">복사</button>
+    <p class="qr-modal-note" id="qr-modal-note"></p>
   </div>
 </dialog>
 

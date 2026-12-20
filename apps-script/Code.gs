@@ -107,10 +107,12 @@ function doPost(e) {
       return json_({ ok: false, error: 'bad_request' });
     }
 
-    /* 문의 · 조회 · 관리자 요청은 type 으로 구분합니다. 주문은 지금처럼 type 없이 옵니다. */
+    /* 문의 · 조회 · 관리자 · Stripe 요청은 type 으로 구분합니다. 주문은 지금처럼 type 없이 옵니다. */
     if (data.type === 'inquiry') return appendInquiry_(data);
     if (data.type === 'lookup') return lookup_(data);
     if (data.type === 'admin') return adminOrders_(data);
+    if (data.type === 'createStripeCheckout') return createStripeCheckout_(data);
+    if (data.type === 'verifyStripeCheckout') return verifyStripeCheckout_(data);
     if (data.type && data.type !== 'order') return json_({ ok: false, error: 'unknown_type' });
 
     return appendOrder_(data);
@@ -159,6 +161,329 @@ function appendOrder_(data) {
   }
 }
 
+/* ===== Stripe 카드 결제 (USD) =====
+ * · createStripeCheckout_ : 주문을 서버에서 다시 계산·검증해 판매내역에 적고
+ *                            Stripe Checkout 세션을 만들어 그 주소를 돌려줍니다.
+ * · verifyStripeCheckout_ : 결제를 마치고 돌아온 주문의 세션을 Stripe에 물어
+ *                            결제 완료(paid)면 판매내역 입금확인을 '확인완료'로 바꿉니다.
+ *
+ * Stripe 비밀 키는 스크립트 속성 STRIPE_SECRET_KEY 에만 둡니다. (저장소에 넣지 않습니다)
+ * 화면의 금액은 1 USD = 1,450원 — config.js CURRENCY_RATES.USD 와 같은 값입니다. */
+var STRIPE_API = 'https://api.stripe.com/v1';
+var USD_KRW_RATE = 1450;
+var USD_MIN_CENTS = 50;
+var STORE_URL = 'https://hannah-yoo.github.io/Editor-H/';
+
+/* 판매 중인 상품 가격 (원) — data/items.js 와 같게 둡니다.
+ * Stripe 금액은 클라이언트가 보낸 금액을 믿지 않고 여기서 다시 계산합니다. */
+var PRODUCT_PRICES = {
+  'jang-1': 6000,
+  'jang-2': 6000,
+  'jang-3': 6000,
+  'jang-4': 6000,
+  'blue-things': 5000
+};
+var BUNDLE_PRICE_IDS = { 'jang-1': true, 'jang-2': true, 'jang-3': true, 'jang-4': true };
+var BUNDLE_RULES = [{ qty: 5, off: 3000 }, { qty: 3, off: 2000 }];
+
+/* 배송 방식 — app.js SHIPPING 과 같게 둡니다 */
+var SHIPPING_RULES = {
+  post: { fee: 1200, maxQty: 1 },
+  registered: { fee: 2000, maxQty: 3 },
+  cu: { fee: 2000, maxQty: Infinity },
+  parcel: { fee: 3500, maxQty: Infinity },
+  us: { fee: 0, maxQty: 14 },
+  intl: { fee: 0, maxQty: Infinity }
+};
+/* 미국 K-Packet 요금 (우체국 고시, 원) — 100g 구간 20단계 (100g~2,000g) */
+var KPACKET_RATES = [8090, 8980, 11060, 13170, 15280, 16910, 18530, 20160, 21780, 23430,
+  25780, 28130, 30480, 32810, 35160, 37270, 39350, 41440, 43530, 45690];
+
+function kpacketFee_(qty) {
+  var weight = qty * 130 + 100;            /* 권당 130g + 포장 100g */
+  if (weight > 2000) return 0;
+  var tier = Math.ceil(weight / 100) * 100;
+  return KPACKET_RATES[Math.round(tier / 100) - 1] || 0;
+}
+
+function bundleDiscount_(qty, gross) {
+  if (qty < 3) return 0;
+  var best = [0];
+  for (var n = 1; n <= qty; n++) {
+    var value = best[n - 1] || 0;
+    for (var i = 0; i < BUNDLE_RULES.length; i++) {
+      var rule = BUNDLE_RULES[i];
+      if (n >= rule.qty) value = Math.max(value, (best[n - rule.qty] || 0) + rule.off);
+    }
+    best[n] = value;
+  }
+  return Math.min(best[qty], gross);
+}
+
+/* 클라이언트 주문서를 서버에서 다시 계산합니다. 알 수 없는 상품·방식이면 null */
+function computeOrderTotals_(data) {
+  if (!data || !Array.isArray(data.items) || !data.items.length || data.items.length > 30) return null;
+  var gross = 0, bundleQty = 0, count = 0;
+  for (var i = 0; i < data.items.length; i++) {
+    var it = data.items[i] || {};
+    var id = String(it.id || '').trim();
+    var price = PRODUCT_PRICES[id];
+    var qty = Number(it.qty);
+    if (price === undefined) return null;
+    if (!(qty >= 1) || Math.floor(qty) !== qty || qty > 99) return null;
+    if (it.unitPrice !== undefined && Number(it.unitPrice) !== price) return null;
+    gross += price * qty;
+    count += qty;
+    if (BUNDLE_PRICE_IDS[id]) bundleQty += qty;
+  }
+  var discount = bundleDiscount_(bundleQty, gross);
+  var shipId = String(data.shippingId || '');
+  var rule = SHIPPING_RULES[shipId];
+  if (!rule) return null;
+  if (count < 1 || count > rule.maxQty) return null;
+  var shipFee = shipId === 'us' ? kpacketFee_(count) : rule.fee;
+  if (shipId === 'us' && !shipFee) return null;
+  var total = gross - discount + shipFee;
+  if (!(total > 0)) return null;
+  return { gross: gross, discount: discount, shipFee: shipFee, total: total, qty: count };
+}
+
+/* 판매내역에서 주문번호가 같은 줄 찾기 — { index: 0부터 시작하는 데이터 행 번호, row: 값 } */
+function findOrderRow_(sheet, orderNo) {
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return null;
+  var values = sheet.getRange(2, 1, lastRow - 1, ORDER_HEADERS.length).getValues();
+  var target = normOrderNo_(orderNo);
+  for (var i = 0; i < values.length; i++) {
+    if (normOrderNo_(values[i][O.orderNo]) === target) return { index: i, row: values[i] };
+  }
+  return null;
+}
+
+function createStripeCheckout_(data) {
+  var secret = stripeSecret_();
+  if (!secret) return json_({ ok: false, error: 'stripe_not_configured' });
+
+  var calc = computeOrderTotals_(data);
+  if (!calc) return json_({ ok: false, error: 'invalid_order' });
+
+  /* 클라이언트가 보여 준 금액과 서버 계산이 다르면 결제를 만들지 않습니다 */
+  if (Number(data.total) !== calc.total ||
+      Number(data.shippingFee) !== calc.shipFee ||
+      Number(data.subtotal) !== (calc.gross - calc.discount)) {
+    return json_({ ok: false, error: 'total_mismatch' });
+  }
+
+  var name = cell_(data.name, 60);
+  var phone = cell_(data.phone, 30);
+  var orderNo = cell_(data.orderNo, 40);
+  if (!name || !phone || !/^EH-\d{8}-\d{4}$/.test(orderNo)) {
+    return json_({ ok: false, error: 'invalid_order' });
+  }
+
+  var sheet = getSheet_(ORDER_SHEET);
+  ensureHeader_(sheet, ORDER_HEADERS);
+
+  /* 이미 결제가 끝난 주문번호라면 다시 결제하지 않습니다 */
+  var existing = findOrderRow_(sheet, orderNo);
+  if (existing && String(existing.row[O.depositStatus] || '').indexOf('확인완료') !== -1) {
+    return json_({ ok: false, error: 'already_paid', orderNo: orderNo });
+  }
+
+  var cents = Math.max(USD_MIN_CENTS, Math.round(calc.total / USD_KRW_RATE * 100));
+  var itemsText = cell_(data.itemsText || itemsToText_(data.items), 300);
+  var productName = 'Editor H — ' + itemsText;
+  if (productName.length > 220) productName = productName.slice(0, 217) + '…';
+
+  var successUrl = STORE_URL + '?lang=en&stripe_status=success&order_id=' +
+    encodeURIComponent(orderNo) + '&session_id={CHECKOUT_SESSION_ID}';
+  var cancelUrl = STORE_URL + '?lang=en&stripe_status=cancel';
+
+  var params = {
+    mode: 'payment',
+    'payment_method_types[0]': 'card',
+    'line_items[0][quantity]': '1',
+    'line_items[0][price_data][currency]': 'usd',
+    'line_items[0][price_data][unit_amount]': String(cents),
+    'line_items[0][price_data][product_data][name]': productName,
+    'line_items[0][price_data][product_data][description]': 'Order ' + orderNo + ' · ' + itemsText,
+    success_url: successUrl,
+    cancel_url: cancelUrl,
+    client_reference_id: orderNo,
+    'metadata[order_id]': orderNo,
+    'metadata[total_krw]': String(calc.total)
+  };
+  var email = String(data.email || '').trim();
+  if (email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) params.customer_email = email;
+
+  var res = stripeRequest_(secret, 'POST', '/checkout/sessions', params);
+  if (!res.ok || !res.body || !res.body.url) {
+    return json_({ ok: false, error: 'stripe_error' });
+  }
+
+  /* 세션이 만들어졌을 때만 주문을 판매내역에 적습니다 (Stripe 실패 시 빈 주문을 남기지 않음) */
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var again = findOrderRow_(sheet, orderNo);
+    var row = [];
+    row[O.orderedAt] = cell_(data.orderedAt || formatNow_(), 40);
+    row[O.orderNo] = orderNo;
+    row[O.name] = name;
+    row[O.phone] = phone;
+    row[O.depositor] = cell_(data.depositor || name, 60);
+    row[O.items] = itemsText;
+    row[O.qty] = calc.qty;
+    row[O.subtotal] = calc.gross - calc.discount;
+    row[O.shippingMethod] = cell_(data.shippingMethod, 30);
+    row[O.shippingFee] = calc.shipFee;
+    row[O.total] = calc.total;
+    row[O.dropoff] = cell_(data.dropoff, 300);
+    row[O.email] = cell_(email, 120);
+    row[O.depositDate] = cell_(data.depositDate || formatNow_().slice(0, 10), 20);
+    row[O.memo] = cell_(data.memo || 'Stripe Checkout', 1000);
+    row[O.discount] = calc.discount;
+    row[O.depositStatus] = '확인요청';
+    row[O.shippingStatus] = '접수';
+    row[O.tracking] = '';
+    row[O.emailNotify] = data.emailNotify === 'Y' ? 'Y' : 'N';
+
+    if (again) {
+      /* 같은 주문번호로 다시 시도(예: 결제 페이지를 닫고 다시) — 새 줄을 만들지 않고 갱신 */
+      sheet.getRange(again.index + 2, 1, 1, ORDER_HEADERS.length).setValues([row]);
+    } else {
+      sheet.appendRow(row);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+
+  return json_({
+    ok: true,
+    orderId: orderNo,
+    checkoutUrl: res.body.url,
+    sessionId: res.body.id,
+    amountUsd: cents / 100
+  });
+}
+
+function verifyStripeCheckout_(data) {
+  var secret = stripeSecret_();
+  if (!secret) return json_({ ok: false, error: 'stripe_not_configured' });
+
+  var orderNo = cell_(data && data.orderId, 40);
+  var sessionId = String((data && data.sessionId) || '').trim();
+  if (!/^EH-\d{8}-\d{4}$/.test(orderNo) || !/^cs_[A-Za-z0-9_]+$/.test(sessionId)) {
+    return json_({ ok: false, error: 'invalid_request' });
+  }
+
+  var res = stripeRequest_(secret, 'GET', '/checkout/sessions/' + encodeURIComponent(sessionId), null);
+  if (!res.ok || !res.body) return json_({ ok: false, error: 'stripe_error' });
+  var session = res.body;
+
+  /* 이 세션이 이 주문의 세션인지 확인합니다 (다른 주문번호로 남의 결제를 쓸 수 없게) */
+  var metaOrder = String((session.metadata && session.metadata.order_id) || '').trim();
+  if (metaOrder !== orderNo || String(session.client_reference_id || '') !== orderNo) {
+    return json_({ ok: false, error: 'session_mismatch' });
+  }
+
+  var sheet = getSheet_(ORDER_SHEET, true);
+  if (!sheet) return json_({ ok: false, error: 'order_not_found' });
+  var found = findOrderRow_(sheet, orderNo);
+  if (!found) return json_({ ok: false, error: 'order_not_found' });
+
+  var orderOut = {
+    orderNo: String(found.row[O.orderNo] || ''),
+    orderedAt: String(found.row[O.orderedAt] || ''),
+    itemsText: String(found.row[O.items] || ''),
+    totalQty: Number(found.row[O.qty] || 0),
+    total: Number(found.row[O.total] || 0),
+    shippingMethod: String(found.row[O.shippingMethod] || ''),
+    shippingFee: Number(found.row[O.shippingFee] || 0),
+    dropoff: String(found.row[O.dropoff] || ''),
+    name: String(found.row[O.name] || ''),
+    email: String(found.row[O.email] || ''),
+    depositStatus: String(found.row[O.depositStatus] || ''),
+    stripeSessionId: sessionId
+  };
+
+  var paid = session.status === 'complete' && session.payment_status === 'paid';
+  if (!paid) {
+    return json_({
+      ok: true, paid: false,
+      status: String(session.payment_status || session.status || ''),
+      order: orderOut
+    });
+  }
+
+  /* Stripe가 받은 금액이 이 주문의 달러 환산 금액과 같은지 확인 */
+  var expected = Math.max(USD_MIN_CENTS, Math.round(Number(found.row[O.total]) / USD_KRW_RATE * 100));
+  if (Number(session.amount_total) !== expected) {
+    return json_({ ok: false, error: 'amount_mismatch' });
+  }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var fresh = findOrderRow_(sheet, orderNo);
+    if (fresh) {
+      sheet.getRange(fresh.index + 2, O.depositStatus + 1).setValue('확인완료');
+    }
+  } finally {
+    lock.releaseLock();
+  }
+
+  orderOut.depositStatus = '확인완료';
+  return json_({
+    ok: true, paid: true,
+    amountPaidCents: Number(session.amount_total),
+    currency: String(session.currency || 'usd'),
+    order: orderOut
+  });
+}
+
+function stripeSecret_() {
+  try {
+    return String(PropertiesService.getScriptProperties().getProperty('STRIPE_SECRET_KEY') || '').trim();
+  } catch (e) {
+    return '';
+  }
+}
+
+/* Stripe API 호출 — JSON 본문을 돌려줍니다. 오류 응답에도 비밀 키는 담지 않습니다 */
+function stripeRequest_(secret, method, path, params) {
+  var options = {
+    method: method === 'GET' ? 'get' : 'post',
+    headers: { Authorization: 'Bearer ' + secret },
+    muteHttpExceptions: true
+  };
+  if (options.method === 'post') {
+    options.contentType = 'application/x-www-form-urlencoded';
+    options.payload = formEncode_(params || {});
+  }
+  try {
+    var response = UrlFetchApp.fetch(STRIPE_API + path, options);
+    var code = response.getResponseCode();
+    var text = response.getContentText();
+    var body = null;
+    try { body = JSON.parse(text); } catch (e) { body = null; }
+    if (code < 200 || code >= 300) return { ok: false, code: code, body: body };
+    return { ok: true, code: code, body: body };
+  } catch (err) {
+    return { ok: false, code: 0, body: null };
+  }
+}
+
+/* a[b][c]=value 형태의 form-urlencoded 문자열 */
+function formEncode_(params) {
+  var parts = [];
+  Object.keys(params).forEach(function (key) {
+    if (params[key] === undefined || params[key] === null) return;
+    parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(String(params[key])));
+  });
+  return parts.join('&');
+}
+
 function appendInquiry_(data) {
   var sheet = getSheet_(INQUIRY_SHEET);
   ensureHeader_(sheet, INQUIRY_HEADERS);
@@ -201,7 +526,7 @@ function appendInquiry_(data) {
  * 사이트는 이제 POST(type: 'lookup') 로 물어봅니다 — 이름·연락처가 주소창에 남지 않게.
  * 위 GET 주소는 예전 링크와 직접 확인용으로 그대로 둡니다.
  * 조회 응답에는 주소·연락처를 넣지 않습니다. */
-var API_VERSION = 3;
+var API_VERSION = 4;
 
 function doGet(e) {
   try {

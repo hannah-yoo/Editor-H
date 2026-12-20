@@ -36,17 +36,39 @@
   function bankLine() { return bankName() + ' ' + BANK.account; }
 
   /* ---------------------------------------------------------------------
-     통화에 따른 결제 수단 — KRW 우리은행 · USD Venmo · RMB 支付宝 QR
+     통화에 따른 결제 수단 — KRW 우리은행 · USD Zelle/Venmo/PayPal QR + Stripe 카드 · RMB 支付宝 QR
      화면의 [data-pay-show] / [data-pay-key] 자리를 현재 통화에 맞춥니다.
      --------------------------------------------------------------------- */
   function currencyCode() { return (I18N.currency && I18N.currency()) || 'KRW'; }
   function venmoId() { return String(PAY.VENMO || 'hannah.yoo.hy@gmail.com').trim(); }
+  function venmoHandle() { return String(PAY.VENMO_HANDLE || '@hannah_yoo_hy').trim(); }
+  function zelleName() { return String(PAY.ZELLE_NAME || 'HANNAH YOO').trim(); }
+  function paypalName() { return String(PAY.PAYPAL_NAME || 'Hannah Yoo').trim(); }
   function alipayName() { return String(PAY.ALIPAY_NAME || 'Hannah Yoo').trim(); }
   function qrSrc() { return String(PAY.ALIPAY_QR || 'assets/pay/alipay-qr.png').trim(); }
 
+  /* USD QR 3종 — 카드를 누르면 크게 보여 주는 모달([data-qr-zoom])의 정보 */
+  var QR_BRANDS = {
+    zelle: {
+      name: 'Zelle',
+      img: String(PAY.ZELLE_QR || 'assets/pay/zelle-qr.webp').trim(),
+      altKey: 'pay.zelleQrAlt', noteKey: 'pay.zelleNote', id: zelleName, copy: false
+    },
+    venmo: {
+      name: 'Venmo',
+      img: String(PAY.VENMO_QR || 'assets/pay/venmo-qr.webp').trim(),
+      altKey: 'pay.venmoQrAlt', noteKey: 'pay.venmoQrNote', id: venmoHandle, copy: true
+    },
+    paypal: {
+      name: 'PayPal',
+      img: String(PAY.PAYPAL_QR || 'assets/pay/paypal-qr.webp').trim(),
+      altKey: 'pay.paypalQrAlt', noteKey: 'pay.paypalNote', id: paypalName, copy: false
+    }
+  };
+
   function payLine() {
     var cur = currencyCode();
-    if (cur === 'USD') return 'Venmo ' + venmoId();
+    if (cur === 'USD') return t('pay.usdGroupLabel') + ' · Stripe';
     if (cur === 'RMB') return t('pay.alipayName') + ' · ' + alipayName();
     return bankLine() + ' (' + t('bank.holder') + ' ' + bankHolder() + ')';
   }
@@ -79,16 +101,17 @@
       }
     });
 
-    /* 주문 요약 옆 패널 제목 — 무통장입금 / Venmo / 支付宝 */
+    /* 주문 요약 옆 패널 제목 — 무통장입금 / USD 결제 / 支付宝 */
     var title = document.getElementById('bank-panel-title');
     if (title) {
-      var titleKey = krw ? 'bank.title' : (cur === 'USD' ? 'bank.titleVenmo' : 'bank.titleAlipay');
+      var titleKey = krw ? 'bank.title' : (cur === 'USD' ? 'bank.titleUsd' : 'bank.titleAlipay');
       title.setAttribute('data-i18n', titleKey);
       title.textContent = t(titleKey);
     }
 
-    /* Venmo 아이디 · 支付宝 계정 이름 */
+    /* Venmo 아이디·핸들 · 支付宝 계정 이름 */
     $$('[data-pay-venmo]').forEach(function (el) { el.textContent = venmoId(); });
+    $$('[data-pay-venmo-handle]').forEach(function (el) { el.textContent = venmoHandle(); });
     $$('[data-pay-alipay-name]').forEach(function (el) { el.textContent = alipayName(); });
 
     /* 支付宝 QR 은 필요할 때 한 번만 불러옵니다 */
@@ -154,6 +177,21 @@
   var SHIP_IDS = ['post', 'registered', 'cu', 'parcel', 'us', 'intl'];
   /* 우편번호·주소·상세주소를 받는 방식 (미국 K-Packet은 별도 영문 주소 칸을 씁니다) */
   var SHIP_POSTAL_IDS = ['post', 'registered', 'parcel'];
+
+  /* 배송 국가 — 1단계 선택(기본: 한국). 나라마다 쓸 수 있는 배송 방식이 다릅니다.
+     한국: 한국 내 주소만 · 미국: 미국 주소만 · 그 외 국가: 해외우편(이메일 문의) */
+  var SHIP_COUNTRY_METHODS = {
+    kr: ['post', 'registered', 'cu', 'parcel'],
+    us: ['us'],
+    other: ['intl']
+  };
+  /* 국가를 바꿨을 때 자동으로 고를 기본 방식 (앞에서부터 쓸 수 있는 것) */
+  var SHIP_COUNTRY_DEFAULT = {
+    kr: ['registered', 'post', 'cu', 'parcel'],
+    us: ['us'],
+    other: ['intl']
+  };
+  var shipCountry = 'kr';
 
   /* 미국 K-Packet (우체국) — 무게 기준 요금
      무게 = 권당 130g + 포장 100g, 최대 2,000g(14권)
@@ -555,9 +593,14 @@
     var picked = productById(id);
     if (!picked || picked.comingSoon) return;  /* 발간 예정 권호는 담기지 않습니다 */
     var hadMixed = cartDistinctSchedules().length > 1;
+    var hadShipping = !!selectedShippingId();
     var next = Math.max(0, Math.min(99, qty));
     if (next === 0) delete cart[id]; else cart[id] = next;
     updateAll();
+    /* 처음 담아 배송 방식이 비어 있었다면 지금 국가의 기본 방식으로 채워 요약 금액을 바로 맞춥니다 */
+    if (!hadShipping && !selectedShippingId() && totalQty() > 0) {
+      if (selectDefaultShippingForCountry()) updateAll();
+    }
     var nowSchedules = cartDistinctSchedules();
     if (!hadMixed && nowSchedules.length > 1) {
       openShipMixModal(nowSchedules);
@@ -626,6 +669,51 @@
       if (now) now.textContent = won(p.price);
       if (was) was.textContent = won(p.originalPrice);
     });
+  }
+
+  /* ------------------------- 배송 국가 ------------------------- */
+  function methodAvailable(id) {
+    var ship = SHIPPING[id];
+    if (!ship) return false;
+    var qty = totalQty();
+    return qty >= 1 && qty <= ship.maxQty;
+  }
+
+  function setShipCountry(country, options) {
+    var code = SHIP_COUNTRY_METHODS[country] ? country : 'kr';
+    var opts = options || {};
+    shipCountry = code;
+    $$('[data-ship-group]').forEach(function (group) {
+      group.hidden = group.getAttribute('data-ship-group') !== code;
+    });
+    $$('input[name="ship-country"]').forEach(function (input) {
+      input.checked = input.value === code;
+      var option = input.closest('.country-option');
+      if (option) option.classList.toggle('is-selected', input.value === code);
+    });
+    document.documentElement.setAttribute('data-ship-country', code);
+    if (opts.select !== false) selectDefaultShippingForCountry();
+    if (opts.update !== false) updateAll();
+  }
+
+  /* 지금 국가에서 쓸 수 있는 기본 배송 방식을 고릅니다.
+     이미 그 국가의 쓸 수 있는 방식을 골랐다면 그대로 둡니다. */
+  function selectDefaultShippingForCountry() {
+    var allowed = SHIP_COUNTRY_METHODS[shipCountry] || [];
+    var current = selectedShippingId();
+    if (current && allowed.indexOf(current) !== -1 && methodAvailable(current)) return true;
+    var order = SHIP_COUNTRY_DEFAULT[shipCountry] || [];
+    for (var i = 0; i < order.length; i++) {
+      if (!methodAvailable(order[i])) continue;
+      var input = $('input[name="shipping"][value="' + order[i] + '"]');
+      if (input) { input.checked = true; return true; }
+    }
+    /* 쓸 수 있는 방식이 없으면 이 국가의 선택을 모두 풉니다 */
+    allowed.forEach(function (id) {
+      var input = $('input[name="shipping"][value="' + id + '"]');
+      if (input) input.checked = false;
+    });
+    return false;
   }
 
   function updateShippingState() {
@@ -899,6 +987,73 @@
     setError('Address', '');
   }
 
+  /* ---------------------------------------------------------------------
+     4-2. 미국 ZIP 자동 채우기 — 5자리 ZIP을 넣으면 Zippopotam.us(무료, 키 없음)로
+     도시(City)와 주(State)를 채웁니다. 실패하면 직접 고를 수 있게 그대로 둡니다.
+     --------------------------------------------------------------------- */
+  var US_ZIP_API = 'https://api.zippopotam.us/us/';
+  var usZipLookup = { seq: 0, lastZip: '', controller: null };
+
+  function setUsZipStatus(message, isError) {
+    var node = els.usZipStatus;
+    if (!node) return;
+    node.textContent = message || '';
+    node.hidden = !message;
+    node.classList.toggle('is-error', !!isError);
+  }
+
+  function lookupUsZip() {
+    if (!els.usZip) return;
+    var zip = String(els.usZip.value || '').replace(/[^0-9]/g, '').slice(0, 5);
+    if (zip.length !== 5) {
+      if (usZipLookup.lastZip) { usZipLookup.lastZip = ''; setUsZipStatus('', false); }
+      return;
+    }
+    if (zip === usZipLookup.lastZip) return;
+    usZipLookup.lastZip = zip;
+    var seq = ++usZipLookup.seq;
+    if (usZipLookup.controller) { try { usZipLookup.controller.abort(); } catch (e) { /* 무시 */ } }
+    var controller = null;
+    try { controller = new AbortController(); usZipLookup.controller = controller; } catch (e) { controller = null; }
+
+    setUsZipStatus(t('form.usZipLooking'), false);
+
+    fetch(US_ZIP_API + encodeURIComponent(zip), {
+      method: 'GET',
+      mode: 'cors',
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('zip_not_found');
+        return res.json();
+      })
+      .then(function (data) {
+        if (seq !== usZipLookup.seq) return;
+        var place = data && data.places && data.places[0];
+        if (!place) throw new Error('zip_not_found');
+        var city = String(place['place name'] || '').trim();
+        var state = String(place['state abbreviation'] || '').trim().toUpperCase();
+        if (city && els.usCity) {
+          els.usCity.value = city;
+          setError('UsCity', '');
+        }
+        if (state && els.usState) {
+          var exists = $$('option', els.usState).some(function (opt) { return opt.value === state; });
+          if (exists) {
+            els.usState.value = state;
+            setError('UsState', '');
+          }
+        }
+        if (seq !== usZipLookup.seq) return;
+        setUsZipStatus(t('form.usZipFilled'), false);
+      })
+      .catch(function (err) {
+        if (seq !== usZipLookup.seq) return;
+        if (err && err.name === 'AbortError') return;
+        setUsZipStatus(t('form.usZipNotFound'), true);
+      });
+  }
+
   /* 해외우편: 국내 주소·무통장입금 주문서를 감추고 이메일 안내 상자를 보여 줍니다 */
   function updateIntlState(on) {
     if (els.intlGuide) els.intlGuide.hidden = !on;
@@ -991,6 +1146,7 @@
       }
     }
     if (els.agreeAmount) els.agreeAmount.textContent = won(grandTotal());
+    if (els.stripeTotal) els.stripeTotal.textContent = won(grandTotal());
   }
 
   function updateCartBar() {
@@ -1029,7 +1185,9 @@
 
   function digits(str) { return String(str || '').replace(/[^0-9]/g, ''); }
 
-  function validate() {
+  function validate(options) {
+    var opts = options || {};
+    var stripePay = opts.stripe === true;   /* Stripe 카드 결제 — 입금자명·보낸 날·'보냈어요' 체크는 받지 않습니다 */
     var ok = true;
     var firstBad = null;
 
@@ -1131,22 +1289,24 @@
       }
     }
 
-    if (!els.depositor.value.trim()) {
-      if (els.errDepositor) { els.errDepositor.textContent = t('errors.depositor'); els.errDepositor.hidden = false; }
-      var dw2 = els.depositor.closest('.field'); if (dw2) dw2.classList.add('has-error');
-      ok = false; firstBad = firstBad || els.depositor;
-    }
+    if (!stripePay) {
+      if (!els.depositor.value.trim()) {
+        if (els.errDepositor) { els.errDepositor.textContent = t('errors.depositor'); els.errDepositor.hidden = false; }
+        var dw2 = els.depositor.closest('.field'); if (dw2) dw2.classList.add('has-error');
+        ok = false; firstBad = firstBad || els.depositor;
+      }
 
-    if (!els.depositDate.value) {
-      if (els.errDeposit) { els.errDeposit.textContent = t('errors.depositDate'); els.errDeposit.hidden = false; }
-      var ddw2 = els.depositDate.closest('.field'); if (ddw2) ddw2.classList.add('has-error');
-      ok = false; firstBad = firstBad || els.depositDate;
-    }
+      if (!els.depositDate.value) {
+        if (els.errDeposit) { els.errDeposit.textContent = t('errors.depositDate'); els.errDeposit.hidden = false; }
+        var ddw2 = els.depositDate.closest('.field'); if (ddw2) ddw2.classList.add('has-error');
+        ok = false; firstBad = firstBad || els.depositDate;
+      }
 
-    if (!els.agree.checked) {
-      setError('Form', t('errors.agree'));
-      ok = false;
-      firstBad = firstBad || els.agree;
+      if (!els.agree.checked) {
+        setError('Form', t('errors.agree'));
+        ok = false;
+        firstBad = firstBad || els.agree;
+      }
     }
 
     if (firstBad && firstBad.scrollIntoView) {
@@ -1242,6 +1402,7 @@
     var shipId = selectedShippingId();
     var items = intlItems().map(function (p) {
       return {
+        id: p.id,
         name: productLabel(p),
         qty: cart[p.id],
         unitPrice: p.price,
@@ -1341,6 +1502,217 @@
       .catch(function () { finish('error'); });
   }
 
+  /* ---------------------------------------------------------------------
+     5-1. Stripe 카드 결제 (USD)
+       · 카드 결제하기 → Apps Script(createStripeCheckout)가 주문을 판매내역에
+         적고 Stripe Checkout 주소를 돌려주면 그리로 이동합니다.
+       · 결제를 마치면 ?stripe_status=success&order_id=…&session_id=… 로 돌아와
+         verifyStripeCheckout 으로 결제 완료를 확인합니다.
+     --------------------------------------------------------------------- */
+  var stripeBusy = false;
+
+  function setStripeError(message) {
+    var node = els.errStripe;
+    if (!node) return;
+    node.textContent = message || '';
+    node.hidden = !message;
+  }
+
+  function startStripeCheckout() {
+    if (stripeBusy) return;
+    setStripeError('');
+    if (els.stripeCancelNotice) els.stripeCancelNotice.hidden = true;
+    if (currencyCode() !== 'USD') return;
+
+    if (totalQty() < 1) {
+      setError('Shipping', t('errors.itemFirst'));
+      var shop = document.getElementById('shop');
+      if (shop) shop.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    if (selectedShippingId() === 'intl') {
+      setError('Shipping', t('intl.blocked'));
+      return;
+    }
+
+    /* 카드 결제는 입금자명·보낸 날·'보냈어요' 체크 없이 진행합니다 */
+    if (!validate({ stripe: true })) return;
+
+    var payload = buildPayload();
+    payload.type = 'createStripeCheckout';
+    payload.paymentMethod = 'stripe';
+    payload.currency = 'USD';
+    payload.lang = I18N.lang();
+    if (!payload.depositor) payload.depositor = payload.name;
+    payload.depositDate = todayISO();
+    payload.memo = ('Stripe Checkout' + (payload.memo ? ' · ' + payload.memo : '')).trim();
+
+    if (!APPS_SCRIPT_URL) {
+      setStripeError(t('pay.stripeError'));
+      return;
+    }
+
+    var btn = els.stripeBtn;
+    var label = btn ? btn.querySelector('.pay-stripe-btn-label') : null;
+    var originalLabel = label ? label.textContent : '';
+    stripeBusy = true;
+    if (btn) btn.disabled = true;
+    if (label) label.textContent = t('pay.stripeSending');
+
+    function restore() {
+      stripeBusy = false;
+      if (btn) btn.disabled = false;
+      if (label) label.textContent = originalLabel;
+    }
+
+    postOrder(payload, function (status, json) {
+      if (status === 'ok' && json && json.ok && json.checkoutUrl) {
+        /* Stripe로 떠나기 전에 이 브라우저에도 주문번호를 남겨 둡니다 */
+        try { saveLocalOrder(payload); } catch (e) { /* 무시 */ }
+        window.location.assign(json.checkoutUrl);
+        return;
+      }
+      restore();
+      setStripeError(t('pay.stripeError'));
+    });
+  }
+
+  function stripeParam(name) {
+    try { return new URLSearchParams(window.location.search).get(name) || ''; }
+    catch (e) { return ''; }
+  }
+
+  function clearStripeParams() {
+    try {
+      var url = new URL(window.location.href);
+      ['stripe_status', 'order_id', 'session_id'].forEach(function (k) { url.searchParams.delete(k); });
+      window.history.replaceState(null, '', url.toString());
+    } catch (e) { /* 무시 */ }
+  }
+
+  function stripePayloadFromOrder(orderNo, order, paidCents) {
+    order = order || {};
+    return {
+      stripe: true,
+      orderNo: order.orderNo || orderNo || '—',
+      orderedAt: order.orderedAt || '',
+      name: order.name || '',
+      email: order.email || '',
+      items: [],
+      itemsText: order.itemsText || '',
+      totalQty: Number(order.totalQty) || 0,
+      subtotal: Number(order.total) || 0,
+      discount: 0,
+      shippingFee: Number(order.shippingFee) || 0,
+      shippingMethod: order.shippingMethod || '',
+      total: Number(order.total) || 0,
+      dropoff: order.dropoff || '',
+      usdPaidCents: (typeof paidCents === 'number' && isFinite(paidCents)) ? paidCents : null,
+      stripeSessionId: order.stripeSessionId || ''
+    };
+  }
+
+  var stripeVerifySeq = 0;
+
+  function verifyStripePayment(orderId, sessionId) {
+    var seq = ++stripeVerifySeq;
+    if (!orderId || !sessionId) {
+      lastStatus = 'error';
+      renderConfirm();
+      return;
+    }
+    if (!lastOrder || !lastOrder.stripe) lastOrder = stripePayloadFromOrder(orderId, null, null);
+    lastOrder.stripeSessionId = sessionId;
+    lastStatus = 'checking';
+    renderConfirm();
+
+    postOrder({ type: 'verifyStripeCheckout', orderId: orderId, sessionId: sessionId }, function (status, json) {
+      if (seq !== stripeVerifySeq) return;
+      if (status === 'ok' && json && json.ok) {
+        var order = json.order || null;
+        if (order) {
+          var merged = stripePayloadFromOrder(orderId, order, json.paid ? json.amountPaidCents : null);
+          merged.stripeSessionId = sessionId;
+          lastOrder = merged;
+        }
+        lastStatus = json.paid ? 'ok' : 'pending';
+        if (json.paid) {
+          saveLocalStripeOrder(lastOrder);
+          clearStripeParams();
+        }
+      } else if (status === 'ok' && json && json.error === 'order_not_found') {
+        lastStatus = 'notfound';
+      } else {
+        lastStatus = 'error';
+      }
+      renderConfirm();
+    });
+  }
+
+  function saveLocalStripeOrder(payload) {
+    if (!payload) return;
+    saveLocal(LS_KEY, {
+      orderNo: payload.orderNo,
+      orderedAt: payload.orderedAt,
+      depositDate: payload.orderedAt ? payload.orderedAt.slice(0, 10) : '',
+      name: payload.name,
+      depositor: payload.name,
+      instagram: '',
+      phone: '',
+      email: payload.email || '',
+      emailNotify: 'N',
+      itemsText: payload.itemsText,
+      totalQty: payload.totalQty,
+      total: payload.total,
+      shippingMethod: payload.shippingMethod,
+      depositStatus: '확인완료',
+      shippingStatus: '접수',
+      tracking: ''
+    }, 'orderNo');
+  }
+
+  /* Stripe 결제를 마치고 돌아온 주소(?stripe_status=…)를 처리합니다. */
+  function handleStripeReturn() {
+    var status = stripeParam('stripe_status');
+    if (!status) return false;
+    var orderId = stripeParam('order_id');
+    var sessionId = stripeParam('session_id');
+
+    if (status === 'cancel') {
+      clearStripeParams();
+      if (els.stripeCancelNotice) els.stripeCancelNotice.hidden = false;
+      setTimeout(function () {
+        var order = document.getElementById('order');
+        if (order && order.scrollIntoView) {
+          order.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }, 60);
+      return true;
+    }
+
+    if (status === 'success') {
+      lastOrder = stripePayloadFromOrder(orderId, null, null);
+      lastOrder.stripeSessionId = sessionId;
+      lastStatus = 'checking';
+      els.confirmVisible = true;
+      els.main.hidden = true;
+      els.footer.hidden = true;
+      els.confirm.hidden = false;
+      if (els.lookupResults) {
+        els.lookupResults.innerHTML = '<p class="lookup-empty">' + esc(t('lookup.initial')) + '</p>';
+        lastLookup = null;
+      }
+      updateCartBar();
+      renderConfirm();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      verifyStripePayment(orderId, sessionId);
+      return true;
+    }
+
+    clearStripeParams();
+    return false;
+  }
+
   function submitOrder(event) {
     event.preventDefault();
 
@@ -1422,6 +1794,16 @@
   /* 완료 화면의 문구 — 언어를 바꿔도 현재 언어로 다시 그립니다 */
   function renderConfirm() {
     if (!lastOrder) return;
+    if (lastOrder.stripe) { renderStripeConfirm(); return; }
+    var titleNode = document.getElementById('confirm-title');
+    if (titleNode) {
+      titleNode.setAttribute('data-pay-key', 'confirm.title');
+      titleNode.setAttribute('data-pay-key-intl', 'confirm.titlePay');
+    }
+    applyPayMethod();
+    if (els.confirmStripeBlock) els.confirmStripeBlock.hidden = true;
+    if (els.copyOrderBtn) els.copyOrderBtn.hidden = false;
+    if (els.stripeRetryBtn) els.stripeRetryBtn.hidden = true;
     var payload = lastOrder;
     var status = lastStatus;
     var sentLine = t('confirm.sentLine', {
@@ -1477,9 +1859,83 @@
       : t(payMode ? 'confirm.ledeCheck' : 'confirm.ledeCheckPay');
   }
 
+  /* Stripe 결제 확인 화면 — 확인 중 / 완료 / 확인 대기 / 오류를 완료 화면에 그립니다 */
+  function renderStripeConfirm() {
+    var payload = lastOrder;
+    var status = lastStatus;
+
+    $$('.confirm-bank[data-pay-show]').forEach(function (node) { node.hidden = true; });
+    if (els.confirmStripeBlock) els.confirmStripeBlock.hidden = false;
+
+    var titleKey = status === 'ok' ? 'confirm.stripeTitle'
+      : status === 'pending' ? 'confirm.stripePendingTitle'
+      : status === 'notfound' ? 'confirm.stripeErrorTitle'
+      : status === 'error' ? 'confirm.stripeErrorTitle'
+      : 'confirm.stripeCheckingTitle';
+    var ledeKey = status === 'ok' ? 'confirm.stripeLede'
+      : status === 'pending' ? 'confirm.stripePendingLede'
+      : status === 'notfound' ? 'confirm.stripeErrorLede'
+      : status === 'error' ? 'confirm.stripeErrorLede'
+      : 'confirm.stripeCheckingLede';
+    var titleNode = document.getElementById('confirm-title');
+    if (titleNode) {
+      titleNode.setAttribute('data-i18n', titleKey);
+      titleNode.textContent = t(titleKey);
+    }
+    if (els.confirmLede) els.confirmLede.textContent = t(ledeKey);
+
+    els.confirmOrderNo.textContent = payload.orderNo || '—';
+
+    var usdText = (payload.usdPaidCents !== null && payload.usdPaidCents !== undefined)
+      ? '$' + (Number(payload.usdPaidCents) / 100).toFixed(2)
+      : '';
+    if (status === 'ok') {
+      els.confirmAmount.textContent = usdText || won(payload.total);
+      els.confirmBreakdown.textContent = usdText ? t('confirm.stripePaidLine', { amount: usdText }) : '';
+    } else if (payload.total > 0) {
+      els.confirmAmount.textContent = won(payload.total);
+      els.confirmBreakdown.textContent = t('confirm.stripePaidLine', { amount: won(payload.total) });
+    } else {
+      els.confirmAmount.textContent = '—';
+      els.confirmBreakdown.textContent = '';
+    }
+
+    var stateNode = els.confirmStripeState;
+    if (stateNode) {
+      stateNode.textContent = status === 'ok'
+        ? t('confirm.stripePaidLine', { amount: usdText || won(payload.total) })
+        : (status === 'checking' ? t('confirm.stripeCheckingLine') : '');
+      stateNode.hidden = !stateNode.textContent;
+    }
+
+    var lines = String(payload.itemsText || '').split(' / ').filter(function (line) { return !!line; });
+    els.confirmItemsList.innerHTML = lines.length
+      ? lines.map(function (line) { return '<li><span>' + esc(line) + '</span></li>'; }).join('')
+      : '<li><span>—</span></li>';
+
+    els.confirmShippingLine.textContent = payload.shippingMethod
+      ? t('confirm.shipLine', { method: payload.shippingMethod, fee: won(payload.shippingFee), dropoff: payload.dropoff || '—' })
+      : '';
+
+    if (els.confirmNotice) { els.confirmNotice.hidden = true; els.confirmNotice.textContent = ''; }
+
+    if (els.stripeRetryBtn) {
+      els.stripeRetryBtn.hidden = !(status === 'pending' || status === 'error' || status === 'notfound') || !payload.stripeSessionId;
+    }
+    if (els.copyOrderBtn) els.copyOrderBtn.hidden = status !== 'ok';
+  }
+
   function orderText() {
     if (!lastOrder) return '';
     var o = lastOrder;
+    if (o.stripe) {
+      return [
+        '[' + t('brand.name') + '] ' + t('confirm.orderNo') + ': ' + (o.orderNo || '—'),
+        t('confirm.items') + ': ' + (o.itemsText || '—'),
+        t('confirm.total') + ': ' + won(o.total),
+        t('confirm.payMethod') + ': ' + t('confirm.stripeMethod')
+      ].join('\n');
+    }
     var lines = [
       '[' + t('brand.name') + '] ' + t('confirm.orderNo') + ': ' + o.orderNo,
       t('meta.orderedAt') + ': ' + o.orderedAt,
@@ -2145,7 +2601,7 @@
      --------------------------------------------------------------------- */
   function applyPay() {
     var src = qrSrc();
-    if (src) $$('img[data-qr-src]').forEach(function (img) { img.setAttribute('data-qr-src', src); });
+    if (src) $$('img[data-qr-kind="alipay"]').forEach(function (img) { img.setAttribute('data-qr-src', src); });
   }
 
   /* 支付宝 QR — [data-qr-src] 가 붙은 이미지를 한 번만 불러오고, 실패하면 자리 표시를 보입니다. */
@@ -2194,6 +2650,61 @@
         setOpen(isOpen ? null : name);   /* 다시 누르면 접히고, 다른 로고를 누르면 그쪽으로 바뀝니다 */
       });
     });
+  }
+
+  /* ---------------------------------------------------------------------
+     7-1-2. USD QR 크게 보기 — [data-qr-zoom="zelle|venmo|paypal"] 카드를 누르면
+     큰 QR과 안내를 보여 줍니다. (모바일에서 화면을 아끼려고 카드는 작게 둡니다)
+     --------------------------------------------------------------------- */
+  function bindQrZoom() {
+    var dlg = document.getElementById('qr-modal');
+    if (!dlg) return;
+    var title = document.getElementById('qr-modal-title');
+    var img = document.getElementById('qr-modal-img');
+    var idNode = document.getElementById('qr-modal-id');
+    var note = document.getElementById('qr-modal-note');
+    var copyBtn = document.getElementById('qr-modal-copy');
+    var copyValue = '';
+
+    function close() {
+      if (typeof dlg.close === 'function') { if (dlg.open) dlg.close(); }
+      else dlg.removeAttribute('open');
+    }
+
+    function open(brand) {
+      var info = QR_BRANDS[brand];
+      if (!info) return;
+      if (title) title.textContent = info.name;
+      if (img) {
+        img.src = info.img;
+        img.alt = t(info.altKey);
+      }
+      var idText = typeof info.id === 'function' ? info.id() : String(info.id || '');
+      if (idNode) { idNode.textContent = idText; idNode.hidden = !idText; }
+      if (note) note.textContent = t(info.noteKey);
+      copyValue = info.copy ? idText : '';
+      if (copyBtn) copyBtn.hidden = !copyValue;
+      if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+      else dlg.setAttribute('open', '');
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var trigger = e.target.closest('[data-qr-zoom]');
+      if (trigger) {
+        e.preventDefault();
+        open(trigger.getAttribute('data-qr-zoom'));
+        return;
+      }
+      if (e.target.closest('[data-qr-modal-close]')) { e.preventDefault(); close(); return; }
+      if (e.target === dlg) close();
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        if (copyValue) copyText(copyValue, copyBtn);
+      });
+    }
   }
 
   /* ---------------------------------------------------------------------
@@ -2316,6 +2827,15 @@
     els.payBreakdown = document.getElementById('pay-breakdown');
     els.payBank = document.getElementById('pay-bank');
     els.agreeAmount = document.getElementById('agree-amount');
+    els.stripeBtn = document.getElementById('stripe-btn');
+    els.stripeTotal = document.getElementById('stripe-total');
+    els.errStripe = document.getElementById('err-stripe');
+    els.stripeCancelNotice = document.getElementById('stripe-cancel-notice');
+    els.usZipStatus = document.getElementById('us-zip-status');
+    els.confirmStripeBlock = document.getElementById('confirm-stripe-block');
+    els.confirmStripeState = document.getElementById('confirm-stripe-state');
+    els.stripeRetryBtn = document.getElementById('stripe-retry-btn');
+    els.copyOrderBtn = document.getElementById('copy-order-btn');
     els.lookupForm = document.getElementById('lookup-form');
     els.lookupName = document.getElementById('lookup-name');
     els.lookupOrder = document.getElementById('lookup-order');
@@ -2364,6 +2884,25 @@
         setError('Shipping', '');
         updateAll();
       });
+    });
+
+    /* 배송 국가 변경 — 그 나라에서 쓸 수 있는 배송 방식만 보여 주고, 기본 방식을 자동으로 고릅니다 */
+    $$('input[name="ship-country"]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        if (!input.checked) return;
+        setError('Shipping', '');
+        setShipCountry(input.value);
+      });
+    });
+
+    /* 미국 ZIP(5자리) → 도시·주 자동 채우기 */
+    if (els.usZip) els.usZip.addEventListener('input', lookupUsZip);
+
+    /* Stripe 카드 결제 · 결제 확인 다시 시도 */
+    if (els.stripeBtn) els.stripeBtn.addEventListener('click', startStripeCheckout);
+    if (els.stripeRetryBtn) els.stripeRetryBtn.addEventListener('click', function () {
+      if (!lastOrder || !lastOrder.stripe || !lastOrder.stripeSessionId) return;
+      verifyStripePayment(lastOrder.orderNo, lastOrder.stripeSessionId);
     });
 
     /* 입력 시 오류 지우기 */
@@ -2487,8 +3026,11 @@
     applyPay();
     bindCopyButtons();
     bindPayMethods();
+    bindQrZoom();
     bindInquiry();
+    setShipCountry('kr', { select: false, update: false });
     updateAll();
+    handleStripeReturn();
 
     /* 통화가 바뀌면 금액을 그 통화로 다시 그립니다. */
     I18N.onCurrency(function () {

@@ -29,14 +29,27 @@ window.STORE_CONFIG = {
     RMB: 200
   },
 
-  /* 해외 결제 안내 — Venmo 아이디(이메일)와 支付宝 QR 이미지 경로.
-     QR 은 assets/pay/alipay-qr.png 에 이미지를 넣으면 자동으로 나타납니다. */
+  /* 해외 결제 안내 — USD(Zelle · Venmo · PayPal QR + Stripe 카드), RMB(支付宝 QR)
+     QR 이미지는 assets/pay/ 아래에 있고, 여기 경로를 바꾸면 사이트에 바로 반영됩니다.
+     Stripe 공개(publishable) 키는 공개해도 안전한 값입니다. 비밀 키(STRIPE_SECRET_KEY)는
+     Apps Script 스크립트 속성에만 두고, 이 저장소에는 절대 넣지 않습니다. */
   PAY: {
     VENMO: 'hannah.yoo.hy@gmail.com',
+    VENMO_HANDLE: '@hannah_yoo_hy',
+    ZELLE_NAME: 'HANNAH YOO',
+    ZELLE_QR: 'assets/pay/zelle-qr.webp',
+    VENMO_QR: 'assets/pay/venmo-qr.webp',
+    PAYPAL_NAME: 'Hannah Yoo',
+    PAYPAL_QR: 'assets/pay/paypal-qr.webp',
     ALIPAY_QR: 'assets/pay/alipay-qr.png',
     /* 支付宝 화면에 보이는 계정 이름 — QR 에 찍힌 이름과 같게 둡니다 */
     ALIPAY_NAME: 'Hannah Yoo'
   },
+
+  /* Stripe 공개 키 — Stripe 대시보드 → 개발자 → API 키의 Publishable key.
+     Checkout 세션은 Apps Script(createStripeCheckout)가 서버에서 만들고,
+     사이트는 돌려받은 Checkout 주소로 이동합니다. */
+  STRIPE_PUBLISHABLE_KEY: 'pk_live_51T9OwNR3NNvwf9nhoRsLsZ8r10NZ1vzIC0Qq7rGmapGVyi4QrYlASurhw3Ysj8yCPBugwRMaOXp28zxX40jHqbGw00E8WPpIf9',
 
   /* 문의처 */
   CONTACT: {

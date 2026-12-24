@@ -38,7 +38,7 @@ window.STORE_ITEMS = [
     title: '제1권호',
     description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
     price: 6000,
-    originalPrice: 8000,
+    originalPrice: 8500,
     bundle: true,
     schedule: 'jan1',
     images: [
@@ -71,7 +71,7 @@ window.STORE_ITEMS = [
     title: '제2권호',
     description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
     price: 6000,
-    originalPrice: 8000,
+    originalPrice: 8500,
     bundle: true,
     schedule: 'jan1',
     images: [
@@ -104,7 +104,7 @@ window.STORE_ITEMS = [
     title: '제3권호',
     description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
     price: 6000,
-    originalPrice: 8000,
+    originalPrice: 8500,
     bundle: true,
     schedule: 'jan1',
     images: [
@@ -137,7 +137,7 @@ window.STORE_ITEMS = [
     title: '제4권호',
     description: '2027년 발간 예정.',
     price: 6000,
-    originalPrice: 8000,
+    originalPrice: 8500,
     bundle: true,
     schedule: 'jan17',
     /* 이미지가 준비되면 assets/items/jang-4/ 에 넣고 아래처럼 채우세요.

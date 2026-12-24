@@ -49,7 +49,7 @@ assets/items/새-아이디/
   title: '제5권호',                // 없으면 빈 문자열
   description: '미리보기 2장.',
   price: 6000,                    // 오픈 기념 가격
-  originalPrice: 8000,            // 정가 (취소선)
+  originalPrice: 8500,            // 정가 (취소선)
   images: ['assets/items/새-아이디/01.webp', 'assets/items/새-아이디/02.webp'],
   en: {                           // 영문 페이지에서 쓸 값 (비워 두면 한글 값이 그대로 나옵니다)
     series: '《Magazine Name》',

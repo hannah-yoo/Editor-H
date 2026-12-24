@@ -294,7 +294,7 @@
         : (isGallery
           ? '<span class="badge">' + esc(t('card.badge')) + '</span>'
           : '<span class="badge badge-quiet">' + esc(t('card.badge')) + '</span>');
-      var off = Math.round((1 - p.price / p.originalPrice) * 1000) / 10;
+      var off = Math.round((1 - p.price / p.originalPrice) * 100);
       var label = productLabel(p);
 
       var dots = gallery.map(function (_, i) {

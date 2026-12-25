@@ -40,7 +40,7 @@ window.STORE_ITEMS = [
     price: 6000,
     originalPrice: 8500,
     bundle: true,
-    schedule: 'jan1',
+    schedule: 'jan17',
     images: [
       'assets/items/jang-1/01.webp',
       'assets/items/jang-1/02.webp',
@@ -73,7 +73,7 @@ window.STORE_ITEMS = [
     price: 6000,
     originalPrice: 8500,
     bundle: true,
-    schedule: 'jan1',
+    schedule: 'jan17',
     images: [
       'assets/items/jang-2/01.webp',
       'assets/items/jang-2/02.webp',
@@ -106,7 +106,7 @@ window.STORE_ITEMS = [
     price: 6000,
     originalPrice: 8500,
     bundle: true,
-    schedule: 'jan1',
+    schedule: 'jan17',
     images: [
       'assets/items/jang-3/01.webp',
       'assets/items/jang-3/02.webp',

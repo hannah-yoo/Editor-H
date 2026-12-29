@@ -13,13 +13,13 @@
      series        시리즈 이름 — 카드 위 작은 글씨
      title         권호/제목 — 카드 큰 제목 (없으면 series가 제목이 됩니다)
      description   카드에 보이는 한 줄 설명
-     price         스토어 오픈 기념 가격 (원)
-     originalPrice 정가 (원, 취소선으로 표시)
+     price         판매 가격 (원)
+     originalPrice 정가 (원). price 보다 클 때만 취소선·할인율이 보입니다
      images        미리보기 이미지 경로 목록 (2초마다 자동으로 넘어갑니다)
      cover         이미지가 없을 때 보여 줄 글자 표지 (images가 비어 있을 때만 사용)
                    theme: 'paper'(모눈 종이) · 'white'(흰 바탕) · 'blue'(푸른 표지)
                    cover.big: true → 표지 제목을 크게 (신간 예고용)
-     bundle        true → 묶음 할인(3권 2,000원 · 5권 3,000원)에 포함
+     bundle        true → 여러 권 할인 대상 (지금은 할인 규칙이 비어 있어 적용 안 됨)
      comingSoon    true → 주문 불가 (수량 버튼 대신 발간 예정 안내)
      schedule      카드에 붙는 예약판매 표시 — 'jan1' → 1월 1일 발송 예정
                    'jan17' → 1월 17일 발송 예정
@@ -37,8 +37,8 @@ window.STORE_ITEMS = [
     series: '장, 장, 장.',
     title: '제1권호',
     description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
-    price: 6000,
-    originalPrice: 8500,
+    price: 9000,
+    originalPrice: 9000,
     bundle: true,
     schedule: 'jan17',
     images: [
@@ -70,8 +70,8 @@ window.STORE_ITEMS = [
     series: '장, 장, 장.',
     title: '제2권호',
     description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
-    price: 6000,
-    originalPrice: 8500,
+    price: 9000,
+    originalPrice: 9000,
     bundle: true,
     schedule: 'jan17',
     images: [
@@ -103,8 +103,8 @@ window.STORE_ITEMS = [
     series: '장, 장, 장.',
     title: '제3권호',
     description: '실물 내지는 저작권 문제상 아직 볼 수 없어요.',
-    price: 6000,
-    originalPrice: 8500,
+    price: 9000,
+    originalPrice: 9000,
     bundle: true,
     schedule: 'jan17',
     images: [
@@ -136,8 +136,8 @@ window.STORE_ITEMS = [
     series: '장, 장, 장.',
     title: '제4권호',
     description: '2027년 발간 예정.',
-    price: 6000,
-    originalPrice: 8500,
+    price: 9000,
+    originalPrice: 9000,
     bundle: true,
     schedule: 'jan17',
     /* 이미지가 준비되면 assets/items/jang-4/ 에 넣고 아래처럼 채우세요.

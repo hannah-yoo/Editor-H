@@ -48,8 +48,8 @@ assets/items/새-아이디/
   series: '《잡지 이름》',
   title: '제5권호',                // 없으면 빈 문자열
   description: '미리보기 2장.',
-  price: 6000,                    // 오픈 기념 가격
-  originalPrice: 8500,            // 정가 (취소선)
+  price: 9000,                    // 판매 가격
+  originalPrice: 9000,            // 정가 (price 보다 클 때만 취소선·할인율 표시)
   images: ['assets/items/새-아이디/01.webp', 'assets/items/새-아이디/02.webp'],
   en: {                           // 영문 페이지에서 쓸 값 (비워 두면 한글 값이 그대로 나옵니다)
     series: '《Magazine Name》',
@@ -126,7 +126,9 @@ var SHIPPING = {
 - 안내 카드의 일반우편 칸에는 `분실·파손 시 책임 불가` 를 함께 적었습니다. (`i18n.js` 의 `guide.postD`)
 - 문구는 네 언어로 `ship.post.agree` · `errors.postAgree` 에 있습니다.
 
-## 여러 권 할인 (3권 2,000원 · 5권 3,000원)
+## 여러 권 할인 (현재 꺼져 있음)
+
+2026-12-30부터 할인 없이 정가 9,000원으로 판매합니다. `app.js`·`apps-script/Code.gs`의 `BUNDLE_RULES`가 비어 있어 할인이 적용되지 않습니다. 다시 켤 때 아래 표를 참고하세요.
 
 **장, 장, 장.** 여러 권을 담으면 자동으로 깎입니다. 가장 유리한 조합으로 계산합니다.
 

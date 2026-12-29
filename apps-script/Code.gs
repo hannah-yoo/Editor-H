@@ -177,14 +177,14 @@ var STORE_URL = 'https://hannah-yoo.github.io/Editor-H/';
 /* 판매 중인 상품 가격 (원) — data/items.js 와 같게 둡니다.
  * Stripe 금액은 클라이언트가 보낸 금액을 믿지 않고 여기서 다시 계산합니다. */
 var PRODUCT_PRICES = {
-  'jang-1': 6000,
-  'jang-2': 6000,
-  'jang-3': 6000,
-  'jang-4': 6000,
+  'jang-1': 9000,
+  'jang-2': 9000,
+  'jang-3': 9000,
+  'jang-4': 9000,
   'blue-things': 5000
 };
 var BUNDLE_PRICE_IDS = { 'jang-1': true, 'jang-2': true, 'jang-3': true, 'jang-4': true };
-var BUNDLE_RULES = [{ qty: 5, off: 3000 }, { qty: 3, off: 2000 }];
+var BUNDLE_RULES = []; // 여러 권 할인 없음
 
 /* 배송 방식 — app.js SHIPPING 과 같게 둡니다 */
 var SHIPPING_RULES = {

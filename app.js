@@ -226,7 +226,8 @@
   }
 
   /* 여러 권 할인 — 3권마다 2,000원 · 5권마다 3,000원, 가장 유리한 조합으로 계산 */
-  var BUNDLE_RULES = [{ qty: 5, off: 3000 }, { qty: 3, off: 2000 }];
+  /* 지금은 여러 권 할인 없음. 다시 켜려면 예: [{ qty: 5, off: 3000 }, { qty: 3, off: 2000 }] */
+  var BUNDLE_RULES = [];
 
   function shipName(id) { return t('ship.' + id + '.name'); }
   function shipDesc(id) { return t('ship.' + id + '.desc'); }
@@ -353,8 +354,8 @@
             scheduleTag(p) +
             '<div class="card-price">' +
               '<span class="price-now">' + won(p.price) + '</span>' +
-              '<span class="price-was">' + won(p.originalPrice) + '</span>' +
-              (p.comingSoon ? '' : '<span class="price-off">' + esc(t('card.off', { n: off })) + '</span>') +
+              (off > 0 ? '<span class="price-was">' + won(p.originalPrice) + '</span>' : '') +
+              (p.comingSoon || off <= 0 ? '' : '<span class="price-off">' + esc(t('card.off', { n: off })) + '</span>') +
             '</div>' +
             (p.comingSoon
               ? '<div class="card-buy card-buy-soon"><p class="card-soon">' + esc(t('card.comingSoonNote')) + '</p></div>'

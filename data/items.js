@@ -22,7 +22,7 @@
      bundle        true → 여러 권 할인 대상 (지금은 할인 규칙이 비어 있어 적용 안 됨)
      comingSoon    true → 주문 불가 (수량 버튼 대신 발간 예정 안내)
      schedule      카드에 붙는 예약판매 표시 — 'jan1' → 1월 1일 발송 예정
-                   'jan17' → 1월 17일 발송 예정
+                   'jan17' → 1월 17일 발송 예정 · 'jan31' → 1월 31일 발송 예정
                    (앞의 '예약판매 중'과 날짜 문구는 i18n.js 의 card.preorderState ·
                     card.shipJan1 · card.shipJan17 에서 네 개 언어로 고칩니다)
      en            영문 페이지(?lang=en)에서 쓸 값. 비워 두면 위 한글 값이 그대로 쓰입니다.
@@ -135,11 +135,11 @@ window.STORE_ITEMS = [
     id: 'jang-4',
     series: '장, 장, 장.',
     title: '제4권호',
-    description: '2027년 발간 예정.',
+    description: '2027년 1월 31일 발매 예정.',
     price: 9000,
     originalPrice: 9000,
     bundle: true,
-    schedule: 'jan17',
+    schedule: 'jan31',
     /* 이미지가 준비되면 assets/items/jang-4/ 에 넣고 아래처럼 채우세요.
        images: ['assets/items/jang-4/01.webp']  */
     images: [],
@@ -154,7 +154,7 @@ window.STORE_ITEMS = [
     en: {
       series: 'Wardrobes, Yards, Records',
       title: 'Issue 04',
-      description: 'Publishing in 2027.',
+      description: 'Releasing January 31, 2027.',
       cover: {
         kicker: 'ISSUE 04',
         title: '홈마로 살아남기',
@@ -165,7 +165,7 @@ window.STORE_ITEMS = [
     zh: {
       series: '藏, 场, 状.',
       title: '第4期',
-      description: '预定2027年出版。',
+      description: '预定2027年1月31日发售。',
       cover: {
         kicker: 'ISSUE 04',
         title: '홈마로 살아남기',
@@ -176,7 +176,7 @@ window.STORE_ITEMS = [
     ja: {
       series: '蔵, 場, 状.',
       title: '第4号',
-      description: '2027年発刊予定。',
+      description: '2027年1月31日発売予定。',
       cover: {
         kicker: 'ISSUE 04',
         title: '홈마로 살아남기',

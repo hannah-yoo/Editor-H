@@ -265,6 +265,7 @@
   function scheduleTag(p) {
     var detail = p.schedule === 'jan1' ? t('card.shipJan1')
       : p.schedule === 'jan17' ? t('card.shipJan17')
+      : p.schedule === 'jan31' ? t('card.shipJan31')
       : '';
     if (!detail) return '';
     return '<p class="card-schedule">' +
@@ -292,9 +293,7 @@
       var isGallery = gallery.length > 1;
       var badge = p.comingSoon
         ? '<span class="badge badge-soon">' + esc(t('card.comingSoon')) + '</span>'
-        : (isGallery
-          ? '<span class="badge">' + esc(t('card.badge')) + '</span>'
-          : '<span class="badge badge-quiet">' + esc(t('card.badge')) + '</span>');
+        : '';
       var off = Math.round((1 - p.price / p.originalPrice) * 100);
       var label = productLabel(p);
 
@@ -355,7 +354,6 @@
             '<div class="card-price">' +
               '<span class="price-now">' + won(p.price) + '</span>' +
               (off > 0 ? '<span class="price-was">' + won(p.originalPrice) + '</span>' : '') +
-              (p.comingSoon || off <= 0 ? '' : '<span class="price-off">' + esc(t('card.off', { n: off })) + '</span>') +
             '</div>' +
             (p.comingSoon
               ? '<div class="card-buy card-buy-soon"><p class="card-soon">' + esc(t('card.comingSoonNote')) + '</p></div>'
@@ -552,11 +550,12 @@
   }
 
   function latestScheduleDateLabel(schedules) {
-    var order = { jan1: 1, jan17: 2 };
+    var order = { jan1: 1, jan17: 2, jan31: 3 };
     var latest = schedules[0] || '';
     schedules.forEach(function (s) {
       if ((order[s] || 0) >= (order[latest] || 0)) latest = s;
     });
+    if (latest === 'jan31') return t('shipMix.dateJan31');
     if (latest === 'jan17') return t('shipMix.dateJan17');
     if (latest === 'jan1') return t('shipMix.dateJan1');
     return latest;

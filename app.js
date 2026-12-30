@@ -1738,7 +1738,7 @@
     portoneBusy = false;
     if (els.portoneBtn) {
       els.portoneBtn.disabled = false;
-      els.portoneBtn.textContent = t('pay.portoneButton');
+      els.portoneBtn.innerHTML = '<span class="pay-opt" data-i18n="pay.opt2">' + esc(t('pay.opt2')) + '</span> <span data-i18n="pay.portoneButton">' + esc(t('pay.portoneButton')) + '</span>';
     }
   }
 

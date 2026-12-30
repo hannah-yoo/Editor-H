@@ -3324,4 +3324,7 @@ body.inquiry-open { overflow: hidden; }
 .pay-or[hidden] { display: none; }
 
 /* ②를 카드·간편결제 버튼 안으로 */
-.pay-portone-btn::before { content: '②'; margin-right: 6px; font-weight: 500; opacity: 0.6; }
+.pay-portone-btn .pay-opt { margin-right: 2px; }
+
+/* 방법 1·2 — 작은 라벨 */
+.pay-opt { font-size: 0.82em; letter-spacing: -0.01em; white-space: nowrap; }

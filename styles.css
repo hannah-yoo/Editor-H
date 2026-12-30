@@ -3299,3 +3299,26 @@ body.inquiry-open { overflow: hidden; }
 .pay-stripe-btn:hover { background: var(--paper); border-color: var(--muted); color: var(--ink); }
 .pay-stripe-mark { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); font-weight: 700; }
 .pay-stripe-fee { color: var(--muted); }
+
+/* 결제 방법 ①·② — 둘 중 하나만 고르면 된다는 표시. 튀지 않게 */
+.pay-opt {
+  display: inline-block;
+  margin-right: 6px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.6;
+}
+.pay-opt-block { display: block; margin: 0 0 6px; font-size: 14px; color: var(--muted); opacity: 1; }
+.pay-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.pay-or::before, .pay-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.pay-or[hidden] { display: none; }

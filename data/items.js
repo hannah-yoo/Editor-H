@@ -42,8 +42,8 @@ window.STORE_ITEMS = [
       'assets/items/jang-1/02.webp',
       'assets/items/jang-1/03.webp',
       'assets/items/jang-1/04.webp',
-      'assets/items/jang-1/05.webp',
-      'assets/items/jang-1/06.webp'
+      'assets/items/jang-1/05.webp'
+      /* 06.webp — '온라인 예약판매 바로가기' 문구·QR이 박혀 있어 임시 제외 (2026-12-31) */
     ],
     en: {
       series: 'Wardrobes, Yards, Records',
@@ -74,8 +74,8 @@ window.STORE_ITEMS = [
       'assets/items/jang-2/02.webp',
       'assets/items/jang-2/03.webp',
       'assets/items/jang-2/04.webp',
-      'assets/items/jang-2/05.webp',
-      'assets/items/jang-2/06.webp'
+      'assets/items/jang-2/05.webp'
+      /* 06.webp — '온라인 예약판매 바로가기' 문구·QR이 박혀 있어 임시 제외 (2026-12-31) */
     ],
     en: {
       series: 'Wardrobes, Yards, Records',
@@ -106,8 +106,8 @@ window.STORE_ITEMS = [
       'assets/items/jang-3/02.webp',
       'assets/items/jang-3/03.webp',
       'assets/items/jang-3/04.webp',
-      'assets/items/jang-3/05.webp',
-      'assets/items/jang-3/06.webp'
+      'assets/items/jang-3/05.webp'
+      /* 06.webp — '온라인 예약판매 바로가기' 문구·QR이 박혀 있어 임시 제외 (2026-12-31) */
     ],
     en: {
       series: 'Wardrobes, Yards, Records',
@@ -140,8 +140,8 @@ window.STORE_ITEMS = [
       'assets/items/jang-4/03.webp',
       'assets/items/jang-4/04.webp',
       'assets/items/jang-4/05.webp',
-      'assets/items/jang-4/06.webp',
-      'assets/items/jang-4/07.webp'
+      'assets/items/jang-4/06.webp'
+      /* 07.webp — '온라인 예약판매 바로가기' 문구·QR이 박혀 있어 임시 제외 (2026-12-31) */
     ],
     cover: {
       theme: 'white',

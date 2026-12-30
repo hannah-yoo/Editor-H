@@ -86,9 +86,11 @@
 
     /* 통화에 따라 문구가 달라지는 자리 (라벨·플레이스홀더·안내문) */
     $$('[data-pay-key]').forEach(function (el) {
+      var curKey = cur === 'USD' ? el.getAttribute('data-pay-key-usd')
+        : (cur === 'RMB' ? el.getAttribute('data-pay-key-rmb') : null);
       var key = krw
         ? el.getAttribute('data-pay-key')
-        : (el.getAttribute('data-pay-key-intl') || el.getAttribute('data-pay-key'));
+        : (curKey || el.getAttribute('data-pay-key-intl') || el.getAttribute('data-pay-key'));
       if (!key) return;
       if (el.hasAttribute('data-i18n-html')) {
         el.setAttribute('data-i18n-html', key);
@@ -1135,6 +1137,8 @@
     }
     setError('Form', '');
     if (els.errPostAgree) { els.errPostAgree.textContent = ''; els.errPostAgree.hidden = true; }
+    if (els.errConsent) { els.errConsent.textContent = ''; els.errConsent.hidden = true; }
+    if (els.consentWrap) els.consentWrap.classList.remove('is-error');
     if (els.errDepositor) { els.errDepositor.textContent = ''; els.errDepositor.hidden = true; }
     if (els.errDeposit) { els.errDeposit.textContent = ''; els.errDeposit.hidden = true; }
     if (els.depositor) { var dw = els.depositor.closest('.field'); if (dw) dw.classList.remove('has-error'); }
@@ -1217,6 +1221,14 @@
       } else if (!/^\d{5}(-\d{4})?$/.test(usZip)) {
         setError('UsZip', t('errors.usZipFormat')); ok = false; firstBad = firstBad || els.usZip;
       }
+    }
+
+    /* 제작·교환·환불·변경/취소 안내 동의 — KRW·USD·RMB 모든 결제 방식에서 필수 */
+    if (els.consent && !els.consent.checked) {
+      if (els.errConsent) { els.errConsent.textContent = t('errors.consent'); els.errConsent.hidden = false; }
+      if (els.consentWrap) els.consentWrap.classList.add('is-error');
+      ok = false;
+      firstBad = firstBad || els.consent;
     }
 
     if (!stripePay && !pgPay) {
@@ -2828,6 +2840,32 @@
   }
 
   /* ---------------------------------------------------------------------
+     7-1-3. 통신판매업 신고 면제 안내 — 푸터의 '신고 면제 대상'을 누르면
+     왜 면제 대상인지와 근거 법령을 보여 줍니다.
+     --------------------------------------------------------------------- */
+  function bindReportModal() {
+    var dlg = document.getElementById('report-modal');
+    if (!dlg) return;
+
+    function close() {
+      if (typeof dlg.close === 'function') { if (dlg.open) dlg.close(); }
+      else dlg.removeAttribute('open');
+    }
+
+    function open() {
+      if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+      else dlg.setAttribute('open', '');
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      if (e.target.closest('[data-report-open]')) { e.preventDefault(); open(); return; }
+      if (e.target.closest('[data-report-close]')) { e.preventDefault(); close(); return; }
+      if (e.target === dlg) close();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      7-2. 문의하기 모달
      --------------------------------------------------------------------- */
   function bindInquiry() {
@@ -2927,6 +2965,9 @@
     els.cuStore = document.getElementById('cu-store');
     els.memo = document.getElementById('memo');
     els.agree = document.getElementById('agree');
+    els.consentWrap = document.getElementById('consent-wrap');
+    els.consent = document.getElementById('consent-notice');
+    els.errConsent = document.getElementById('err-consent');
     els.emailNotify = document.getElementById('email-notify');
     els.postAgreeWrap = document.querySelector('[data-post-agree]');
     els.postAgree = document.getElementById('post-agree');
@@ -3097,6 +3138,16 @@
       });
     }
 
+    /* 안내 동의를 체크하면 동의 오류를 바로 지웁니다 */
+    if (els.consent) {
+      els.consent.addEventListener('change', function () {
+        if (els.consent.checked) {
+          if (els.errConsent) { els.errConsent.textContent = ''; els.errConsent.hidden = true; }
+          if (els.consentWrap) els.consentWrap.classList.remove('is-error');
+        }
+      });
+    }
+
     /* 입금 예정일 기본값: 오늘 (필요하면 바꿀 수 있음) */
     if (els.depositDate && !els.depositDate.value) els.depositDate.value = todayISO();
 
@@ -3119,6 +3170,8 @@
         els.footer.hidden = false;
         els.confirmVisible = false;
         document.getElementById('order-form').reset();
+        if (els.errConsent) { els.errConsent.textContent = ''; els.errConsent.hidden = true; }
+        if (els.consentWrap) els.consentWrap.classList.remove('is-error');
         if (els.depositDate) els.depositDate.value = todayISO();
         updateAll();
         var shop = document.getElementById('shop');
@@ -3142,6 +3195,7 @@
     bindCopyButtons();
     bindPayMethods();
     bindQrZoom();
+    bindReportModal();
     bindInquiry();
     setShipCountry('kr', { select: false, update: false });
     updateAll();

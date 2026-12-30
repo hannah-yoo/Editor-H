@@ -490,6 +490,63 @@ h1, h2, h3, h4 {
 }
 html[lang="zh-Hans"] .pay-prompt h2 { letter-spacing: 0; }
 
+/* ---------- 통신판매업 신고 면제 안내 팝업 (푸터 '신고 면제 대상' 클릭) ---------- */
+.report-modal-inner { gap: 12px; }
+.report-laws { display: grid; gap: 6px; }
+.report-laws-label {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.report-law-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.report-law {
+  display: grid;
+  gap: 2px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 2px;
+}
+.report-law-name {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.report-law-note {
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.report-next {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+.report-actions { margin-top: 2px; }
+.report-actions .pay-prompt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+.report-source { background: var(--ink); color: var(--paper); }
+.report-source:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
+.report-close-btn { border-color: var(--line-strong); color: var(--ink-soft); }
+.report-close-btn:hover { background: var(--paper-2); border-color: var(--ink-soft); color: var(--ink); }
+html[lang="zh-Hans"] .report-modal h2,
+html[lang="zh-Hans"] .report-laws-label { letter-spacing: 0; }
+
 /* ---------- 히어로 ---------- */
 
 .hero {
@@ -2087,6 +2144,16 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
   color: var(--ink-soft);
   font-weight: 600;
 }
+/* 제작·교환·환불·변경/취소 안내 동의 — 모든 통화 공통 필수 */
+.check-consent {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.check-consent input { width: 18px; height: 18px; min-height: 18px; }
+.check-consent.is-error { color: var(--accent); }
+#err-consent { margin-top: 6px; }
 .order-meta { display: grid; gap: 6px 18px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 620px) {
   .order-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2451,6 +2518,25 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
   border-bottom: 1px solid rgba(247, 245, 240, 0.32);
 }
 .biz-item dd a:hover { border-bottom-color: var(--paper); }
+/* 통신판매업 신고 면제 대상 — 누르면 근거 법령 안내 팝업이 열립니다 */
+.biz-report-btn {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(247, 245, 240, 0.32);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .15s ease, color .15s ease;
+}
+.biz-report-btn:hover,
+.biz-report-btn:focus-visible { border-bottom-color: var(--paper); color: var(--paper); }
 .biz-num { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 @media (min-width: 700px) {
   .footer-business { padding-top: 24px; }

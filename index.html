@@ -16,15 +16,15 @@
 <meta property="og:description" content="장, 장, 장. 제1–4권호 — 권당 9,000원">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231j">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20261231j">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261231j">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231j">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231k">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20261231k">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261231k">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231k">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261231j">
-<script src="i18n.js?v=20261231j"></script>
+<link rel="stylesheet" href="styles.css?v=20261231k">
+<script src="i18n.js?v=20261231k"></script>
 </head>
 <body>
 <a class="skip-link" href="#shop" data-i18n="a11y.skip">본문으로 바로 가기</a>
@@ -633,7 +633,7 @@
             <div class="field-grid">
               <div class="field">
                 <label for="depositor"><span data-pay-key="form.depositor" data-pay-key-intl="form.sender" data-i18n="form.depositor">입금자명</span> <span class="req" data-i18n="form.required">필수</span></label>
-                <input id="depositor" name="depositor" type="text" autocomplete="off" placeholder="통장에 찍히는 이름" data-pay-key="form.depositorPh" data-pay-key-intl="form.senderPh" data-i18n-ph="form.depositorPh">
+                <input id="depositor" name="depositor" type="text" autocomplete="off" placeholder="통장에 찍히는 이름" data-pay-key="form.depositorPh" data-pay-key-intl="form.senderPh" data-pay-key-usd="form.senderPhUsd" data-pay-key-rmb="form.senderPhRmb" data-i18n-ph="form.depositorPh">
                 <p class="error" id="err-depositor" hidden></p>
               </div>
               <div class="field">
@@ -648,6 +648,11 @@
               <span><span data-pay-key="form.agreePrefix" data-pay-key-intl="form.agreePrefixPay" data-i18n="form.agreePrefix">위 계좌로 총 결제 금액</span> <strong id="agree-amount">0원</strong><span class="agree-suffix" data-pay-key="form.agreeSuffix" data-pay-key-intl="form.agreeSuffixPay" data-i18n="form.agreeSuffix">입금을 완료했어요.</span></span>
             </label>
             <p class="field-hint field-hint-refund" data-i18n="form.noRefundNote">수작업으로 제작되는 독립출판물 특성상 권호마다 미세한 차이나 공정상의 자연스러운 어긋남이 있을 수 있으며, 이로 인한 교환·환불은 어렵습니다. 권호 추가 등 주문 수정은 입금확인 단계까지만 가능하며, 포장중 단계부터는 변경·취소가 불가능합니다.</p>
+            <label class="check check-consent" id="consent-wrap">
+              <input type="checkbox" id="consent-notice" name="consent-notice">
+              <span><span data-i18n="form.consentNotice">위 안내를 확인했으며 이에 동의합니다.</span> <span class="req" data-i18n="form.required">필수</span></span>
+            </label>
+            <p class="error" id="err-consent" hidden role="alert"></p>
           </fieldset>
 
           <div class="submit-block" id="submit-block" data-domestic>
@@ -883,7 +888,7 @@
       </div>
       <div class="biz-item biz-item--full">
         <dt data-i18n="footer.bizReportK">통신판매업 신고</dt>
-        <dd data-i18n="footer.bizReport">전자상거래법 제12조 제1항에 따른 신고 면제 대상</dd>
+        <dd><button type="button" class="biz-report-btn" data-report-open aria-haspopup="dialog" data-i18n="footer.bizReport">전자상거래법 제12조 제1항에 따른 신고 면제 대상</button></dd>
       </div>
     </dl>
   </div>
@@ -983,9 +988,9 @@
 
 <!-- 포트원 V2 브라우저 SDK — 국내 카드·간편결제 테스트 연동 (cdn.portone.io) -->
 <script src="https://cdn.portone.io/v2/browser-sdk.js" async></script>
-<script src="config.js?v=20261231j"></script>
-<script src="data/items.js?v=20261231j"></script>
-<script src="app.js?v=20261231j"></script>
+<script src="config.js?v=20261231k"></script>
+<script src="data/items.js?v=20261231k"></script>
+<script src="app.js?v=20261231k"></script>
 
 <!-- 주소 검색 — 다음/카카오 우편번호 서비스를 에디터 H 톤의 모달 안에 넣어 보여 줍니다 -->
 <dialog class="postcode-modal" id="postcode-modal" aria-labelledby="postcode-modal-title">
@@ -1091,6 +1096,33 @@
         <button type="button" class="btn btn-line" data-inquiry-reset data-i18n="inquiry.reset">새 문의 남기기</button>
         <button type="button" class="btn btn-ink" data-inquiry-close data-i18n="inquiry.close">닫기</button>
       </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- 푸터 '통신판매업 신고 면제 대상' → 왜 면제 대상인지와 근거 법령 안내 -->
+<dialog id="report-modal" class="pay-prompt report-modal" aria-labelledby="report-modal-title" aria-describedby="report-modal-lede">
+  <div class="pay-prompt-inner report-modal-inner">
+    <button type="button" class="pay-prompt-close" data-report-close aria-label="닫기" data-i18n-aria="reportModal.close">×</button>
+    <p class="eyebrow">LEGAL · REPORTING</p>
+    <h2 id="report-modal-title" data-i18n="reportModal.title">통신판매업 신고 면제 안내</h2>
+    <p class="pay-prompt-lede" id="report-modal-lede" data-i18n="reportModal.lede">에디터 에이치 (Editor H)는 1인 독립출판사 면세사업자로, 직전년도 온라인 통신판매 거래횟수가 50회 미만이라 통신판매업 신고 면제 대상에 해당해요.</p>
+    <div class="report-laws">
+      <p class="report-laws-label" data-i18n="reportModal.lawsLabel">관련 법령</p>
+      <ul class="report-law-list">
+        <li class="report-law">
+          <span class="report-law-name" data-i18n="reportModal.law1">전자상거래 등에서의 소비자보호에 관한 법률 제12조 제1항 단서</span>
+        </li>
+        <li class="report-law">
+          <span class="report-law-name" data-i18n="reportModal.law2">공정거래위원회고시 제2022-4호 (통신판매업 신고 면제 기준에 대한 고시) 제2조 제1항 제1호</span>
+          <span class="report-law-note" data-i18n="reportModal.law2Note">직전년도 통신판매 거래횟수 50회 미만</span>
+        </li>
+      </ul>
+    </div>
+    <p class="report-next" data-i18n="reportModal.nextNote">거래횟수가 50회 이상이 되면 다음 해부터 통신판매업 신고 후 신고번호를 표기합니다.</p>
+    <div class="pay-prompt-actions report-actions">
+      <a class="pay-prompt-btn report-source" href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000210384&amp;chrClsCd=010201" target="_blank" rel="noopener noreferrer" data-i18n="reportModal.source">국가법령정보센터에서 원문 보기</a>
+      <button type="button" class="pay-prompt-btn report-close-btn" data-report-close data-i18n="reportModal.close">닫기</button>
     </div>
   </div>
 </dialog>

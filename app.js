@@ -170,20 +170,20 @@
   var SHIPPING = {
     post: { id: 'post', fee: 1500, maxQty: 1 },
     registered: { id: 'registered', fee: 2500, maxQty: 3 },
-    cu: { id: 'cu', fee: 2500, maxQty: Infinity },
+    cu: { id: 'cu', fee: 2000, maxQty: Infinity },
     parcel: { id: 'parcel', fee: 4000, maxQty: Infinity },
     us: { id: 'us', fee: 0, maxQty: 14 },
     intl: { id: 'intl', fee: 0, maxQty: Infinity }
   };
   /* 화면과 같은 순서 — 낮은 요금부터 (미국 K-Packet은 해외우편 문의 바로 위) */
-  var SHIP_IDS = ['post', 'registered', 'cu', 'parcel', 'us', 'intl'];
+  var SHIP_IDS = ['post', 'cu', 'registered', 'parcel', 'us', 'intl'];
   /* 우편번호·주소·상세주소를 받는 방식 (미국 K-Packet은 별도 영문 주소 칸을 씁니다) */
   var SHIP_POSTAL_IDS = ['post', 'registered', 'parcel'];
 
   /* 배송 국가 — 1단계 선택(기본: 한국). 나라마다 쓸 수 있는 배송 방식이 다릅니다.
      한국: 한국 내 주소만 · 미국: 미국 주소만 · 그 외 국가: 해외우편(이메일 문의) */
   var SHIP_COUNTRY_METHODS = {
-    kr: ['post', 'registered', 'cu', 'parcel'],
+    kr: ['post', 'cu', 'registered', 'parcel'],
     us: ['us'],
     other: ['intl']
   };

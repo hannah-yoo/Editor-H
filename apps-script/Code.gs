@@ -193,7 +193,7 @@ var BUNDLE_RULES = []; // 여러 권 할인 없음
 var SHIPPING_RULES = {
   post: { fee: 1500, maxQty: 1 },
   registered: { fee: 2500, maxQty: 3 },
-  cu: { fee: 2500, maxQty: Infinity },
+  cu: { fee: 2000, maxQty: Infinity },
   parcel: { fee: 4000, maxQty: Infinity },
   us: { fee: 0, maxQty: 14 },
   intl: { fee: 0, maxQty: Infinity }

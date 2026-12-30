@@ -1918,7 +1918,7 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
 #err-post-agree { margin-top: 6px; }
 
 /* 입금 확인 블록 */
-.fieldset-pay { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 2px; padding: 16px !important; margin-top: 4px; }
+.fieldset-pay { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 2px; padding: 16px 16px 20px !important; margin-top: 4px; }
 .pay-box {
   display: grid;
   gap: 6px;
@@ -1957,8 +1957,23 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
 .pay-bank .copy-btn { margin-left: auto; border-color: rgba(247, 245, 240, 0.55); color: var(--paper); }
 .pay-bank .copy-btn:hover { background: var(--paper); color: var(--ink); }
 .pay-note { font-size: 12px; color: var(--ink-soft); line-height: 1.6; margin-top: 2px; }
-.check-pay { margin-top: 12px; font-size: 13px; }
+/* 결제 확인 체크박스 2개(입금 완료 / 안내 동의) — 크기·굵기·색·행간·박스 크기를 동일하게 */
+.check-pay,
+.check-consent {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.check-pay { margin-top: 12px; }
 .check-pay strong { font-weight: 800; }
+.check-pay input,
+.check-consent input {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin-top: calc((1.5em - 20px) / 2);
+}
 
 .submit-block {
   display: grid;
@@ -2139,19 +2154,20 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
   color: var(--ink);
   font-weight: 800;
 }
+/* 제작·교환·환불 안내 — 체크박스보다 1px 작고 한 톤 차분하게, 위 체크박스와 구분선으로 분리 */
 .field-hint-refund {
-  margin-top: 8px;
-  color: var(--ink-soft);
-  font-weight: 600;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--muted);
 }
 /* 제작·교환·환불·변경/취소 안내 동의 — 모든 통화 공통 필수 */
 .check-consent {
-  margin-top: 8px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
+  margin-top: 12px;
 }
-.check-consent input { width: 18px; height: 18px; min-height: 18px; }
 .check-consent.is-error { color: var(--accent); }
 #err-consent { margin-top: 6px; }
 .order-meta { display: grid; gap: 6px 18px; grid-template-columns: minmax(0, 1fr); }

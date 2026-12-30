@@ -286,6 +286,7 @@
       'footer.bizAddr': '서울특별시 관악구 신림로3길 40',
       'footer.bizEmailK': '문의',
       'footer.bizEmail': 'editor.h.books@gmail.com',
+      'footer.bizPhoneK': '연락처',
       'footer.bizReportK': '통신판매업 신고',
       'footer.bizReport': '전자상거래법 제12조 제1항에 따른 신고 면제 대상',
 
@@ -789,6 +790,7 @@
       'footer.bizAddr': '40 Sillim-ro 3-gil, Gwanak-gu, Seoul',
       'footer.bizEmailK': 'Contact',
       'footer.bizEmail': 'editor.h.books@gmail.com',
+      'footer.bizPhoneK': 'Phone',
       'footer.bizReportK': 'Telecommunications sales report',
       'footer.bizReport': 'Exempt from reporting under Article 12(1) of the Act on Consumer Protection in Electronic Commerce (small-scale seller)',
 
@@ -1289,6 +1291,7 @@
       'footer.bizAddr': '首尔特别市 冠岳区 新林路3街 40（40 Sillim-ro 3-gil, Gwanak-gu, Seoul）',
       'footer.bizEmailK': '联系',
       'footer.bizEmail': 'editor.h.books@gmail.com',
+      'footer.bizPhoneK': '联系电话',
       'footer.bizReportK': '通信销售业申报',
       'footer.bizReport': '根据韩国《电子商务法》第12条第1款属于申报豁免对象',
 
@@ -1789,6 +1792,7 @@
       'footer.bizAddr': 'ソウル特別市 冠岳区 新林路3キル 40（서울특별시 관악구 신림로3길 40）',
       'footer.bizEmailK': 'お問い合わせ',
       'footer.bizEmail': 'editor.h.books@gmail.com',
+      'footer.bizPhoneK': '連絡先',
       'footer.bizReportK': '通信販売業の届出',
       'footer.bizReport': '電子商取引法第12条第1項に基づく届出免除対象',
 

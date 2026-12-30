@@ -1074,7 +1074,8 @@
       }
     }
     if (els.agreeAmount) els.agreeAmount.textContent = won(grandTotal());
-    if (els.stripeTotal) els.stripeTotal.textContent = won(grandTotal());
+    /* 카드 결제는 카드 수수료 3%를 더한 금액 (서버 STRIPE_FEE_RATE 와 같게) */
+    if (els.stripeTotal) els.stripeTotal.textContent = won(Math.round(grandTotal() * 1.03));
   }
 
   function updateCartBar() {

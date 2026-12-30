@@ -3288,3 +3288,14 @@ body.inquiry-open { overflow: hidden; }
   opacity: 0.68;
   white-space: nowrap;
 }
+
+/* 카드 결제 — Zelle·Venmo·PayPal보다 앞서 보이지 않게 대비를 낮춤 */
+.pay-stripe-btn {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.pay-stripe-btn:hover { background: var(--paper); border-color: var(--muted); color: var(--ink); }
+.pay-stripe-mark { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); font-weight: 700; }
+.pay-stripe-fee { color: var(--muted); }

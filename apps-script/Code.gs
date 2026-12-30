@@ -172,6 +172,9 @@ function appendOrder_(data) {
 var STRIPE_API = 'https://api.stripe.com/v1';
 var USD_KRW_RATE = 1450;
 var USD_MIN_CENTS = 50;
+/* 카드(Stripe) 결제 수수료 — 손님 부담. Visa 상한 3% 이하로 둡니다 */
+var STRIPE_FEE_RATE = 0.03;
+function stripeFeeCents_(baseCents) { return Math.round(baseCents * STRIPE_FEE_RATE); }
 var STORE_URL = 'https://hannah-yoo.github.io/Editor-H/';
 
 /* 판매 중인 상품 가격 (원) — data/items.js 와 같게 둡니다.
@@ -291,6 +294,7 @@ function createStripeCheckout_(data) {
   }
 
   var cents = Math.max(USD_MIN_CENTS, Math.round(calc.total / USD_KRW_RATE * 100));
+  var feeCents = stripeFeeCents_(cents);
   var itemsText = cell_(data.itemsText || itemsToText_(data.items), 300);
   var productName = 'Editor H — ' + itemsText;
   if (productName.length > 220) productName = productName.slice(0, 217) + '…';
@@ -307,11 +311,16 @@ function createStripeCheckout_(data) {
     'line_items[0][price_data][unit_amount]': String(cents),
     'line_items[0][price_data][product_data][name]': productName,
     'line_items[0][price_data][product_data][description]': 'Order ' + orderNo + ' · ' + itemsText,
+    'line_items[1][quantity]': '1',
+    'line_items[1][price_data][currency]': 'usd',
+    'line_items[1][price_data][unit_amount]': String(feeCents),
+    'line_items[1][price_data][product_data][name]': 'Card processing fee (3%)',
     success_url: successUrl,
     cancel_url: cancelUrl,
     client_reference_id: orderNo,
     'metadata[order_id]': orderNo,
-    'metadata[total_krw]': String(calc.total)
+    'metadata[total_krw]': String(calc.total),
+    'metadata[card_fee_cents]': String(feeCents)
   };
   var email = String(data.email || '').trim();
   if (email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) params.customer_email = email;
@@ -418,7 +427,9 @@ function verifyStripeCheckout_(data) {
 
   /* Stripe가 받은 금액이 이 주문의 달러 환산 금액과 같은지 확인 */
   var expected = Math.max(USD_MIN_CENTS, Math.round(Number(found.row[O.total]) / USD_KRW_RATE * 100));
-  if (Number(session.amount_total) !== expected) {
+  /* 카드 수수료(3%)를 더한 금액, 또는 수수료 도입 전 세션의 원래 금액 */
+  var paidCents = Number(session.amount_total);
+  if (paidCents !== expected + stripeFeeCents_(expected) && paidCents !== expected) {
     return json_({ ok: false, error: 'amount_mismatch' });
   }
 

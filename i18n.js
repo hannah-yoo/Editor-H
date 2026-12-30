@@ -481,7 +481,7 @@
 
       /* USD 결제 — Zelle · Venmo · PayPal QR + Stripe 카드 */
       'bank.titleUsd': 'USD 결제',
-      'bank.usdHint': 'QR을 누르면 크게 볼 수 있어요. 카드 결제(Stripe)는 주문서 04 결제 확인에서 할 수 있어요.',
+      'bank.usdHint': 'QR을 누르면 크게 볼 수 있어요.',
       'pay.usdGroupLabel': 'Zelle · Venmo · PayPal',
       'pay.usdGroupNote': 'QR을 스캔해 보내 주세요. 보내신 뒤 아래 보내는 분 이름·보낸 날을 적고 주문서를 보내요.',
       'pay.zelleLabel': 'Zelle QR',
@@ -1004,7 +1004,7 @@
 
       /* USD payment — Zelle · Venmo · PayPal QR + Stripe card */
       'bank.titleUsd': 'Pay in USD',
-      'bank.usdHint': 'Tap a QR to enlarge it. Card payment (Stripe) is in section 04 Payment of the order form.',
+      'bank.usdHint': 'Tap a QR to enlarge it.',
       'pay.usdGroupLabel': 'Zelle · Venmo · PayPal',
       'pay.usdGroupNote': 'Scan a QR to send. After sending, add your sender name and date below and send the order form.',
       'pay.zelleLabel': 'Zelle QR',
@@ -1524,7 +1524,7 @@
 
       /* USD 支付 — Zelle · Venmo · PayPal QR + Stripe 银行卡 */
       'bank.titleUsd': '美元支付',
-      'bank.usdHint': '点击二维码可放大查看。银行卡支付（Stripe）请在订单第 04 项“支付确认”中使用。',
+      'bank.usdHint': '点击二维码可放大查看。',
       'pay.usdGroupLabel': 'Zelle · Venmo · PayPal',
       'pay.usdGroupNote': '扫码付款后，在下方填写付款人姓名和付款日期并提交订单。',
       'pay.zelleLabel': 'Zelle QR',
@@ -2044,7 +2044,7 @@
 
       /* USD のお支払い — Zelle · Venmo · PayPal QR + Stripe カード */
       'bank.titleUsd': 'USD でのお支払い',
-      'bank.usdHint': 'QRをタップすると拡大できます。カード決済（Stripe）は注文フォーム 04「お支払い確認」からご利用ください。',
+      'bank.usdHint': 'QRをタップすると拡大できます。',
       'pay.usdGroupLabel': 'Zelle · Venmo · PayPal',
       'pay.usdGroupNote': 'QRを読み取ってお送りください。送金後、下の送金者名・送金日をご記入のうえ注文フォームを送信してください。',
       'pay.zelleLabel': 'Zelle QR',

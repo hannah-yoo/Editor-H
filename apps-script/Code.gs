@@ -191,10 +191,10 @@ var BUNDLE_RULES = []; // 여러 권 할인 없음
 
 /* 배송 방식 — app.js SHIPPING 과 같게 둡니다 */
 var SHIPPING_RULES = {
-  post: { fee: 1200, maxQty: 1 },
-  registered: { fee: 2000, maxQty: 3 },
-  cu: { fee: 2000, maxQty: Infinity },
-  parcel: { fee: 3500, maxQty: Infinity },
+  post: { fee: 1500, maxQty: 1 },
+  registered: { fee: 2500, maxQty: 3 },
+  cu: { fee: 2500, maxQty: Infinity },
+  parcel: { fee: 4000, maxQty: Infinity },
   us: { fee: 0, maxQty: 14 },
   intl: { fee: 0, maxQty: Infinity }
 };

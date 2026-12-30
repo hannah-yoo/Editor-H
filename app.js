@@ -168,10 +168,10 @@
 
   /* 배송 방식 — 국내 4종 + 미국 K-Packet + 해외우편(이메일 문의) */
   var SHIPPING = {
-    post: { id: 'post', fee: 1200, maxQty: 1 },
-    registered: { id: 'registered', fee: 2000, maxQty: 3 },
-    cu: { id: 'cu', fee: 2000, maxQty: Infinity },
-    parcel: { id: 'parcel', fee: 3500, maxQty: Infinity },
+    post: { id: 'post', fee: 1500, maxQty: 1 },
+    registered: { id: 'registered', fee: 2500, maxQty: 3 },
+    cu: { id: 'cu', fee: 2500, maxQty: Infinity },
+    parcel: { id: 'parcel', fee: 4000, maxQty: Infinity },
     us: { id: 'us', fee: 0, maxQty: 14 },
     intl: { id: 'intl', fee: 0, maxQty: Infinity }
   };

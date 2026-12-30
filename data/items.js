@@ -140,9 +140,15 @@ window.STORE_ITEMS = [
     originalPrice: 9000,
     bundle: true,
     schedule: 'jan31',
-    /* 이미지가 준비되면 assets/items/jang-4/ 에 넣고 아래처럼 채우세요.
-       images: ['assets/items/jang-4/01.webp']  */
-    images: [],
+    images: [
+      'assets/items/jang-4/01.webp',
+      'assets/items/jang-4/02.webp',
+      'assets/items/jang-4/03.webp',
+      'assets/items/jang-4/04.webp',
+      'assets/items/jang-4/05.webp',
+      'assets/items/jang-4/06.webp',
+      'assets/items/jang-4/07.webp'
+    ],
     cover: {
       theme: 'white',
       big: true,

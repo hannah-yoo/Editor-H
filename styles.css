@@ -632,6 +632,9 @@ html[lang="zh-Hans"] .report-laws-label { letter-spacing: 0; }
   font-weight: 900;
   letter-spacing: -0.04em;
 }
+/* 매거진 섹션 제목의 책 이름(장, 장, 장. · 藏, 场, 状. · 蔵, 場, 状.) —
+   쉼표 뒤 공백만 좁혀 독립출판물과 같은 밀도로 묶는다. 앞의 낱말 사이 공백은 그대로. */
+.section-title .title-series { word-spacing: -0.16em; }
 .section-note {
   font-size: 14px;
   color: var(--muted);

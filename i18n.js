@@ -25,9 +25,10 @@
       'a11y.skip': '본문으로 바로 가기',
       'a11y.nav': '주요 메뉴',
       'a11y.lang': '언어 선택',
-      'a11y.brand': '장, 장, 장. 홈으로',
+      'a11y.brand': '에디터 H 출판 홈으로',
 
       'brand.name': '장, 장, 장.',
+      'brand.header': '에디터 H 출판',
 
       'nav.magazine': '독립출판물',
       'nav.order': '주문서',
@@ -47,7 +48,7 @@
       'hero.payLabel': '결제 수단',
       'hero.bank': '우리은행 1002-758-265291 (예금주 유해나)',
 
-      'shop.title': '독립출판물',
+      'shop.title': '독립출판물 장, 장, 장.',
       'shop.note': '권호별로 수량을 담아 주세요. 담은 수량에 따라 고를 수 있는 배송 방식이 달라져요.',
       'shop.noscript': '주문서를 사용하려면 브라우저에서 자바스크립트를 켜 주세요. 문의: <a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
@@ -545,9 +546,10 @@
       'a11y.skip': 'Skip to content',
       'a11y.nav': 'Main menu',
       'a11y.lang': 'Language',
-      'a11y.brand': 'Wardrobes, Yards, Records, back to top',
+      'a11y.brand': 'Editor H Publishing, back to top',
 
       'brand.name': 'Wardrobes, Yards, Records',
+      'brand.header': 'Editor H Publishing',
 
       'nav.magazine': 'Magazine',
       'nav.order': 'Order',
@@ -567,7 +569,7 @@
       'hero.payLabel': 'Payment method',
       'hero.bank': 'Woori Bank 1002-758-265291 (account holder 유해나)',
 
-      'shop.title': 'Magazine',
+      'shop.title': 'Independent Publication Wardrobes, Yards, Records',
       'shop.note': 'Add copies issue by issue. The shipping methods you can choose depend on how many copies you add.',
       'shop.noscript': 'Please turn on JavaScript in your browser to use the order form. Contact: <a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
@@ -1068,9 +1070,10 @@
       'a11y.skip': '跳到正文',
       'a11y.nav': '主菜单',
       'a11y.lang': '语言选择',
-      'a11y.brand': '藏, 场, 状. 返回首页',
+      'a11y.brand': '编辑 H 出版 返回首页',
 
       'brand.name': '藏, 场, 状.',
+      'brand.header': '编辑 H 出版',
 
       'nav.magazine': '杂志',
       'nav.order': '订单',
@@ -1090,7 +1093,7 @@
       'hero.payLabel': '支付方式',
       'hero.bank': '友利银行 1002-758-265291（户名 유해나）',
 
-      'shop.title': '杂志',
+      'shop.title': '独立出版物 藏, 场, 状.',
       'shop.note': '请按期刊选择数量。可选的配送方式会随加入的数量而变化。',
       'shop.noscript': '请开启浏览器 JavaScript 以使用订单。咨询：<a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
@@ -1588,9 +1591,10 @@
       'a11y.skip': '本文へスキップ',
       'a11y.nav': 'メインメニュー',
       'a11y.lang': '言語選択',
-      'a11y.brand': '蔵, 場, 状. ホームへ',
+      'a11y.brand': 'エディター H 出版 ホームへ',
 
       'brand.name': '蔵, 場, 状.',
+      'brand.header': 'エディター H 出版',
 
       'nav.magazine': 'マガジン',
       'nav.order': '注文',
@@ -1610,7 +1614,7 @@
       'hero.payLabel': 'お支払い方法',
       'hero.bank': 'ウリ銀行 1002-758-265291（口座名義 유해나）',
 
-      'shop.title': 'マガジン',
+      'shop.title': '独立出版物 蔵, 場, 状.',
       'shop.note': '号ごとに数量を入れてください。入れた冊数によって選べる配送方法が変わります。',
       'shop.noscript': '注文フォームを使うには、ブラウザのJavaScriptを有効にしてください。お問い合わせ：<a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 

@@ -17,7 +17,7 @@
   var STRINGS = {
     /* ======================= 한국어 ======================= */
     ko: {
-      'meta.title': '에디터 H (Editor H)',
+      'meta.title': '에디터 H',
       'meta.description': '독립 매거진 장, 장, 장. 제1–4권호를 권당 9,000원에 보내드려요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
       'meta.ogTitle': '에디터 H (Editor H)',
       'meta.ogDescription': '장, 장, 장. 제1–4권호 — 권당 9,000원',
@@ -519,7 +519,7 @@
 
     /* ======================= English ======================= */
     en: {
-      'meta.title': 'Editor H (에디터 H)',
+      'meta.title': 'Editor H',
       'meta.description': 'Issues 01–04 of the independent magazine Wardrobes, Yards, Records, ₩9,000 each. Bank transfer in Korea, email inquiry for international orders.',
       'meta.ogTitle': 'Editor H (에디터 H)',
       'meta.ogDescription': 'Wardrobes, Yards, Records — Issues 01–04, ₩9,000 each',
@@ -1023,7 +1023,7 @@
 
     /* ======================= 简体中文 ======================= */
     zh: {
-      'meta.title': 'Editor H（에디터 H）',
+      'meta.title': '编辑 H',
       'meta.description': '独立杂志“藏, 场, 状.”第1–4期，每本₩9,000。韩国国内使用银行转账，海外请通过邮件咨询下单。',
       'meta.ogTitle': 'Editor H（에디터 H）',
       'meta.ogDescription': '藏, 场, 状. — 第1–4期 每本 ₩9,000',
@@ -1524,7 +1524,7 @@
 
     /* ======================= 日本語 ======================= */
     ja: {
-      'meta.title': 'Editor H（에디터 H）',
+      'meta.title': 'エディター H',
       'meta.description': '独立系マガジン「蔵, 場, 状.」第1–4号を1冊₩9,000でお届けします。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
       'meta.ogTitle': 'Editor H（에디터 H）',
       'meta.ogDescription': '蔵, 場, 状. — 第1–4号 1冊 ₩9,000',

@@ -2402,8 +2402,39 @@ html[lang="ja"] .agree-suffix { margin-left: 0; }
 .footer-contact p { font-size: 14px; line-height: 1.9; }
 .footer-contact a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(247, 245, 240, 0.45); }
 .footer-contact a:hover { border-bottom-color: var(--paper); }
-.footer-bottom { padding-top: 18px; }
-.footer-bottom p { font-size: 11px; color: rgba(247, 245, 240, 0.66); }
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+}
+.footer-bottom p { font-size: 11px; line-height: 1.6; color: rgba(247, 245, 240, 0.66); }
+/* 푸터 하단 법적 링크 — 이용약관 · 개인정보처리방침 · 교환·환불 정책 */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.footer-legal a {
+  color: rgba(247, 245, 240, 0.78);
+  text-decoration: none;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+}
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+  color: var(--paper);
+  border-bottom-color: rgba(247, 245, 240, 0.6);
+}
+.footer-legal .footer-legal-strong { font-weight: 700; color: var(--paper); }
+.footer-legal .legal-sep { font-size: 10px; color: rgba(247, 245, 240, 0.36); }
+@media (min-width: 700px) {
+  .footer-bottom { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
+}
 
 /* ---------- 사업자 정보 ---------- */
 .footer-business { padding-top: 20px; }

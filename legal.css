@@ -1,0 +1,414 @@
+/* ==========================================================================
+   에디터 H (Editor H) 이용약관 · 개인정보처리방침 페이지
+   스토어(styles.css)와 같은 팔레트와 본고딕(Noto Sans KR)을 씁니다.
+   소프트 화이트 바탕 · 소프트 블랙 글자 · 왼쪽 정렬 · 넉넉한 여백.
+   ========================================================================== */
+
+:root {
+  --paper: #F7F5F0;
+  --paper-2: #EFE9DE;
+  --card: #FAF8F4;
+  --ink: #1C1B19;
+  --ink-soft: #3C372F;
+  --muted: #5A544C;
+  --line: #E3DACB;
+  --line-strong: #C9BCA7;
+  --accent: #A8321F;
+  --max: 760px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --font: 'Noto Sans KR', 'Noto Sans', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont,
+          'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.legal-wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ---------- 상단: 스토어로 돌아가기 ---------- */
+
+.legal-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-header .legal-wrap {
+  padding-top: 22px;
+  padding-bottom: 18px;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+}
+
+.legal-back:hover,
+.legal-back:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ---------- 본문 ---------- */
+
+.legal-main {
+  padding-top: clamp(36px, 6vw, 64px);
+  padding-bottom: clamp(56px, 8vw, 88px);
+}
+
+.legal-main .legal-eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.legal-main h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.legal-main .legal-meta {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.legal-main .legal-lead {
+  margin: 28px 0 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+/* 목차 */
+
+.legal-main .legal-toc {
+  margin: 32px 0 8px;
+  padding: 20px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.legal-main .legal-toc-title {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.legal-main .legal-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px 24px;
+}
+
+@media (min-width: 640px) {
+  .legal-main .legal-toc ol { grid-template-columns: 1fr 1fr; }
+}
+
+.legal-main .legal-toc a {
+  display: block;
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.legal-main .legal-toc a:hover,
+.legal-main .legal-toc a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 조문 */
+
+.legal-main section {
+  margin-top: 40px;
+  scroll-margin-top: 24px;
+}
+
+.legal-main h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.legal-main h3 {
+  margin: 22px 0 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.legal-main p {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+.legal-main p:first-of-type { margin-top: 0; }
+
+.legal-main ol,
+.legal-main ul {
+  margin: 10px 0 0;
+  padding: 0 0 0 1.35em;
+}
+
+.legal-main li {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+.legal-main li > ul,
+.legal-main li > ol { margin-top: 4px; }
+
+.legal-main li::marker { color: var(--muted); }
+
+.legal-main a.legal-link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.legal-main a.legal-link:hover { text-decoration-color: var(--ink); }
+
+/* 강조 상자 (교환·환불 안내 등) */
+
+.legal-note {
+  margin: 18px 0 0;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.legal-note p { margin: 0; font-size: 14px; }
+.legal-note p + p { margin-top: 8px; }
+
+/* 표 */
+
+.legal-table-wrap {
+  margin: 14px 0 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.legal-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12.5px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.legal-table .col-entrustee { width: 27%; }
+.legal-table .col-task { width: 22%; }
+.legal-table .col-items { width: 27%; }
+.legal-table .col-period { width: 24%; }
+
+.legal-table th,
+.legal-table td {
+  padding: 11px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-table thead th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--paper-2);
+}
+
+.legal-table tbody th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legal-table .table-sub {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--paper-2);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.legal-table td { color: var(--ink-soft); }
+.legal-table tbody tr:last-child th,
+.legal-table tbody tr:last-child td { border-bottom: 0; }
+
+/* 사업자 정보 */
+
+.legal-main .legal-biz {
+  margin-top: 40px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.legal-main .legal-biz h2 { margin-bottom: 12px; }
+
+.legal-main .legal-biz dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 24px;
+}
+
+@media (min-width: 640px) {
+  .legal-main .legal-biz dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .legal-main .legal-biz .biz-row--full { grid-column: 1 / -1; }
+}
+
+.legal-main .legal-biz dt {
+  margin: 0 0 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.legal-main .legal-biz dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.legal-main .legal-biz dd a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.legal-main .legal-biz dd a:hover { text-decoration-color: var(--ink); }
+
+/* 시행일 */
+
+.legal-main .legal-effective {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- 하단 ---------- */
+
+.legal-footer {
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+  padding: 26px 0 36px;
+}
+
+.legal-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-bottom: 14px;
+}
+
+.legal-footer-nav a {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+
+.legal-footer-nav a:hover,
+.legal-footer-nav a:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+
+.legal-footer-biz {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.legal-footer-biz span { white-space: nowrap; }
+.legal-footer-biz a { text-decoration: underline; text-underline-offset: 2px; }
+
+.legal-footer-copy {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+@media print {
+  .legal-header, .legal-footer, .legal-toc { display: none; }
+  body { background: #fff; }
+  .legal-main { padding-top: 0; }
+}

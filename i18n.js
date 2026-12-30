@@ -17,9 +17,9 @@
   var STRINGS = {
     /* ======================= 한국어 ======================= */
     ko: {
-      'meta.title': '장, 장, 장. — 독립 매거진',
+      'meta.title': '에디터 H (Editor H)',
       'meta.description': '독립 매거진 장, 장, 장. 제1–4권호를 권당 9,000원에 보내드려요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
-      'meta.ogTitle': '장, 장, 장.',
+      'meta.ogTitle': '에디터 H (Editor H)',
       'meta.ogDescription': '장, 장, 장. 제1–4권호 — 권당 9,000원',
 
       'a11y.skip': '본문으로 바로 가기',
@@ -269,6 +269,10 @@
       'footer.inquire': '문의하기',
       'footer.copy': '© {year} 에디터 H 스토어. 모든 이미지와 글의 저작권은 작가에게 있어요.',
       'footer.instagram': 'Instagram @hannah.yoo.hy',
+      'footer.terms': '이용약관',
+      'footer.privacy': '개인정보처리방침',
+      'footer.refund': '교환·환불 정책',
+      'a11y.legal': '약관 및 정책',
       'footer.bizLabel': '사업자 정보',
       'footer.bizNameK': '상호',
       'footer.bizName': '에디터 에이치 (Editor H)',
@@ -515,9 +519,9 @@
 
     /* ======================= English ======================= */
     en: {
-      'meta.title': 'Wardrobes, Yards, Records — Independent Magazine',
+      'meta.title': 'Editor H (에디터 H)',
       'meta.description': 'Issues 01–04 of the independent magazine Wardrobes, Yards, Records, ₩9,000 each. Bank transfer in Korea, email inquiry for international orders.',
-      'meta.ogTitle': 'Wardrobes, Yards, Records',
+      'meta.ogTitle': 'Editor H (에디터 H)',
       'meta.ogDescription': 'Wardrobes, Yards, Records — Issues 01–04, ₩9,000 each',
 
       'a11y.skip': 'Skip to content',
@@ -770,6 +774,10 @@
       'footer.inquire': 'Inquire',
       'footer.copy': '© {year} Editor H Store. All images and text belong to the artist.',
       'footer.instagram': 'Instagram @hannah.yoo.hy',
+      'footer.terms': 'Terms of Service',
+      'footer.privacy': 'Privacy Policy',
+      'footer.refund': 'Returns & Refunds',
+      'a11y.legal': 'Terms and policies',
       'footer.bizLabel': 'Business info',
       'footer.bizNameK': 'Business name',
       'footer.bizName': 'Editor H (에디터 에이치)',
@@ -1015,9 +1023,9 @@
 
     /* ======================= 简体中文 ======================= */
     zh: {
-      'meta.title': '藏, 场, 状. — 独立杂志',
+      'meta.title': 'Editor H（에디터 H）',
       'meta.description': '独立杂志“藏, 场, 状.”第1–4期，每本₩9,000。韩国国内使用银行转账，海外请通过邮件咨询下单。',
-      'meta.ogTitle': '藏, 场, 状.',
+      'meta.ogTitle': 'Editor H（에디터 H）',
       'meta.ogDescription': '藏, 场, 状. — 第1–4期 每本 ₩9,000',
 
       'a11y.skip': '跳到正文',
@@ -1267,6 +1275,10 @@
       'footer.inquire': '联系我们',
       'footer.copy': '© {year} Editor H 商店。所有图片与文字的著作权归作者所有。',
       'footer.instagram': 'Instagram @hannah.yoo.hy',
+      'footer.terms': '使用条款',
+      'footer.privacy': '隐私政策',
+      'footer.refund': '退换货·退款政策',
+      'a11y.legal': '条款与政策',
       'footer.bizLabel': '商户信息',
       'footer.bizNameK': '商号',
       'footer.bizName': 'Editor H（에디터 에이치）',
@@ -1512,9 +1524,9 @@
 
     /* ======================= 日本語 ======================= */
     ja: {
-      'meta.title': '蔵, 場, 状. — 独立系マガジン',
+      'meta.title': 'Editor H（에디터 H）',
       'meta.description': '独立系マガジン「蔵, 場, 状.」第1–4号を1冊₩9,000でお届けします。韓国内は銀行振込、海外はメールでのお問い合わせでご注文ください。',
-      'meta.ogTitle': '蔵, 場, 状.',
+      'meta.ogTitle': 'Editor H（에디터 H）',
       'meta.ogDescription': '蔵, 場, 状. — 第1–4号 1冊 ₩9,000',
 
       'a11y.skip': '本文へスキップ',
@@ -1764,6 +1776,10 @@
       'footer.inquire': 'お問い合わせ',
       'footer.copy': '© {year} Editor H ストア。すべての画像と文章の著作権は作家にあります。',
       'footer.instagram': 'Instagram @hannah.yoo.hy',
+      'footer.terms': '利用規約',
+      'footer.privacy': 'プライバシーポリシー',
+      'footer.refund': '返品・返金ポリシー',
+      'a11y.legal': '規約とポリシー',
       'footer.bizLabel': '事業者情報',
       'footer.bizNameK': '商号',
       'footer.bizName': 'Editor H（에디터 에이치）',

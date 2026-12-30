@@ -903,22 +903,6 @@ html[lang="zh-Hans"] .pay-prompt h2 { letter-spacing: 0; }
   border-top: 1px solid var(--line);
 }
 
-/* 일정 표시 — 예약판매 중 · 발송 예정일 */
-.card-schedule {
-  align-self: flex-start;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.5;
-  padding: 4px 8px;
-  border: 1px solid var(--kraft-3);
-  background: var(--kraft);
-  color: var(--accent);
-  word-break: keep-all;
-}
-.card-schedule .cs-sep { margin: 0 4px; opacity: 0.55; font-weight: 600; }
-.card-schedule .cs-detail { font-weight: 600; }
-
 /* 수량 조절 */
 .qty {
   display: inline-flex;
@@ -2961,16 +2945,6 @@ html[lang="ja"] .lang-notice-text { letter-spacing: 0.01em; }
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  /* 2단 카드에서는 '예약판매 중'과 '발송 예정일'을 두 줄로 또박또박 */
-  .card-schedule {
-    font-size: 9.5px;
-    line-height: 1.4;
-    letter-spacing: 0;
-    padding: 3px 6px;
-  }
-  .card-schedule .cs-state,
-  .card-schedule .cs-detail { display: block; }
-  .card-schedule .cs-sep { display: none; }
   .card-price { gap: 5px; padding-top: 2px; flex-wrap: wrap; }
   .price-now { font-size: 15px; }
   .price-was { font-size: 10.5px; }

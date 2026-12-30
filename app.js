@@ -154,8 +154,9 @@
     return {
       id: item.id,
       bundle: item.bundle === true,
-      comingSoon: item.comingSoon === true,
-      schedule: item.schedule || '',
+      /* 주문할 수 없는 상품 — restockSoon(입고 예정) 또는 comingSoon(오픈 예정) */
+      comingSoon: item.comingSoon === true || item.restockSoon === true,
+      restockSoon: item.restockSoon === true,
       price: Number(item.price) || 0,
       originalPrice: Number(item.originalPrice) || Number(item.price) || 0,
       slides: images,
@@ -261,20 +262,6 @@
     return title ? productSeries(p) + ' ' + title : productSeries(p);
   }
 
-  /* 카드 일정 표시 — 예약판매 중 / 발송 예정일 */
-  function scheduleTag(p) {
-    var detail = p.schedule === 'jan1' ? t('card.shipJan1')
-      : p.schedule === 'jan17' ? t('card.shipJan17')
-      : p.schedule === 'jan31' ? t('card.shipJan31')
-      : '';
-    if (!detail) return '';
-    return '<p class="card-schedule">' +
-      '<span class="cs-state">' + esc(t('card.preorderState')) + '</span>' +
-      '<span class="cs-sep" aria-hidden="true">·</span>' +
-      '<span class="cs-detail">' + esc(detail) + '</span>' +
-    '</p>';
-  }
-
   function scrollToEl(node) {
     if (!node || !node.scrollIntoView) return;
     node.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: node === els.intlGuide ? 'start' : 'center' });
@@ -291,8 +278,9 @@
       var cover = productCover(p);
       var hasCoverArt = !gallery.length && !!cover;
       var isGallery = gallery.length > 1;
-      var badge = p.comingSoon
-        ? '<span class="badge badge-soon">' + esc(t('card.comingSoon')) + '</span>'
+      var badgeKey = p.restockSoon ? 'card.restockSoon' : (p.comingSoon ? 'card.soon' : '');
+      var badge = badgeKey
+        ? '<span class="badge badge-soon">' + esc(t(badgeKey)) + '</span>'
         : '';
       var off = Math.round((1 - p.price / p.originalPrice) * 100);
       var label = productLabel(p);
@@ -350,13 +338,12 @@
             (productTitle(p) ? '<p class="card-series">' + esc(productSeries(p)) + '</p>' : '') +
             '<h3 class="card-title">' + esc(productTitle(p) || productSeries(p)) + '</h3>' +
             '<p class="card-desc">' + esc(productDesc(p)) + '</p>' +
-            scheduleTag(p) +
             '<div class="card-price">' +
               '<span class="price-now">' + won(p.price) + '</span>' +
               (off > 0 ? '<span class="price-was">' + won(p.originalPrice) + '</span>' : '') +
             '</div>' +
             (p.comingSoon
-              ? '<div class="card-buy card-buy-soon"><p class="card-soon">' + esc(t('card.comingSoonNote')) + '</p></div>'
+              ? '<div class="card-buy card-buy-soon"><p class="card-soon">' + esc(t(p.restockSoon ? 'card.restockSoonNote' : 'card.soonNote')) + '</p></div>'
               : '<div class="card-buy">' +
                   '<div class="qty">' +
                     '<button type="button" class="qty-btn qty-minus" data-id="' + esc(p.id) + '" aria-label="' + esc(t('card.ariaMinus', { name: label })) + '" disabled>−</button>' +
@@ -535,64 +522,9 @@
 
   function grandTotal() { return payableItems() + shippingFee(); }
 
-  function cartDistinctSchedules() {
-    var seen = {};
-    var list = [];
-    Object.keys(cart).forEach(function (id) {
-      if ((cart[id] || 0) <= 0) return;
-      var p = productById(id);
-      if (p && p.schedule && !seen[p.schedule]) {
-        seen[p.schedule] = true;
-        list.push(p.schedule);
-      }
-    });
-    return list;
-  }
-
-  function latestScheduleDateLabel(schedules) {
-    var order = { jan1: 1, jan17: 2, jan31: 3 };
-    var latest = schedules[0] || '';
-    schedules.forEach(function (s) {
-      if ((order[s] || 0) >= (order[latest] || 0)) latest = s;
-    });
-    if (latest === 'jan31') return t('shipMix.dateJan31');
-    if (latest === 'jan17') return t('shipMix.dateJan17');
-    if (latest === 'jan1') return t('shipMix.dateJan1');
-    return latest;
-  }
-
-  function openShipMixModal(schedules) {
-    var dlg = els.shipMixModal;
-    if (!dlg) return;
-    if (els.shipMixLede) {
-      els.shipMixLede.textContent = t('shipMix.lede', { date: latestScheduleDateLabel(schedules) });
-    }
-    try {
-      if (typeof dlg.showModal === 'function') {
-        if (!dlg.open) dlg.showModal();
-      } else {
-        dlg.setAttribute('open', '');
-      }
-    } catch (e) {
-      dlg.setAttribute('open', '');
-    }
-  }
-
-  function closeShipMixModal() {
-    var dlg = els.shipMixModal;
-    if (!dlg) return;
-    try {
-      if (typeof dlg.close === 'function' && dlg.open) dlg.close();
-      else dlg.removeAttribute('open');
-    } catch (e) {
-      dlg.removeAttribute('open');
-    }
-  }
-
   function setQty(id, qty) {
     var picked = productById(id);
-    if (!picked || picked.comingSoon) return;  /* 발간 예정 권호는 담기지 않습니다 */
-    var hadMixed = cartDistinctSchedules().length > 1;
+    if (!picked || picked.comingSoon) return;  /* 입고 예정·오픈 예정 권호는 담기지 않습니다 */
     var hadShipping = !!selectedShippingId();
     var next = Math.max(0, Math.min(99, qty));
     if (next === 0) delete cart[id]; else cart[id] = next;
@@ -600,10 +532,6 @@
     /* 처음 담아 배송 방식이 비어 있었다면 지금 국가의 기본 방식으로 채워 요약 금액을 바로 맞춥니다 */
     if (!hadShipping && !selectedShippingId() && totalQty() > 0) {
       if (selectDefaultShippingForCountry()) updateAll();
-    }
-    var nowSchedules = cartDistinctSchedules();
-    if (!hadMixed && nowSchedules.length > 1) {
-      openShipMixModal(nowSchedules);
     }
   }
 
@@ -2804,8 +2732,6 @@
     els.postcodeModal = document.getElementById('postcode-modal');
     els.postcodeLayer = document.getElementById('postcode-layer');
     els.postcodeModalNote = document.getElementById('postcode-modal-note');
-    els.shipMixModal = document.getElementById('ship-mix-modal');
-    els.shipMixLede = document.getElementById('ship-mix-lede');
     els.cuStore = document.getElementById('cu-store');
     els.memo = document.getElementById('memo');
     els.agree = document.getElementById('agree');
@@ -2937,14 +2863,6 @@
       });
       els.postcodeModal.addEventListener('click', function (event) {
         if (event.target === els.postcodeModal) closeAddressSearch();
-      });
-    }
-    $$('[data-ship-mix-close]').forEach(function (node) {
-      node.addEventListener('click', closeShipMixModal);
-    });
-    if (els.shipMixModal) {
-      els.shipMixModal.addEventListener('click', function (event) {
-        if (event.target === els.shipMixModal) closeShipMixModal();
       });
     }
     I18N.onChange(function () {

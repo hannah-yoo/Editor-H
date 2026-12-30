@@ -20,11 +20,10 @@
                    theme: 'paper'(모눈 종이) · 'white'(흰 바탕) · 'blue'(푸른 표지)
                    cover.big: true → 표지 제목을 크게 (신간 예고용)
      bundle        true → 여러 권 할인 대상 (지금은 할인 규칙이 비어 있어 적용 안 됨)
-     comingSoon    true → 주문 불가 (수량 버튼 대신 발간 예정 안내)
-     schedule      카드에 붙는 예약판매 표시 — 'jan1' → 1월 1일 발송 예정
-                   'jan17' → 1월 17일 발송 예정 · 'jan31' → 1월 31일 발송 예정
-                   (앞의 '예약판매 중'과 날짜 문구는 i18n.js 의 card.preorderState ·
-                    card.shipJan1 · card.shipJan17 에서 네 개 언어로 고칩니다)
+     comingSoon    true → 주문 불가. 카드에 '오픈 예정' 배지와 안내 문구가 붙고 수량 버튼이 나오지 않습니다
+                   (문구는 i18n.js 의 card.soon · card.soonNote 에서 네 개 언어로 고칩니다)
+     restockSoon   true → 주문 불가. 카드에 '입고 예정' 배지와 안내 문구가 붙고 수량 버튼이 나오지 않습니다
+                   (문구는 i18n.js 의 card.restockSoon · card.restockSoonNote 에서 네 개 언어로 고칩니다)
      en            영문 페이지(?lang=en)에서 쓸 값. 비워 두면 위 한글 값이 그대로 쓰입니다.
                    en: { series, title, description, cover: { title, sub, note } }
      zh / ja       중국어(?lang=zh) · 일본어(?lang=ja) 페이지에서 쓸 값. 모양은 en 과 같고,
@@ -40,7 +39,7 @@ window.STORE_ITEMS = [
     price: 9000,
     originalPrice: 9000,
     bundle: true,
-    schedule: 'jan17',
+    restockSoon: true,
     images: [
       'assets/items/jang-1/01.webp',
       'assets/items/jang-1/02.webp',
@@ -73,7 +72,7 @@ window.STORE_ITEMS = [
     price: 9000,
     originalPrice: 9000,
     bundle: true,
-    schedule: 'jan17',
+    restockSoon: true,
     images: [
       'assets/items/jang-2/01.webp',
       'assets/items/jang-2/02.webp',
@@ -106,7 +105,7 @@ window.STORE_ITEMS = [
     price: 9000,
     originalPrice: 9000,
     bundle: true,
-    schedule: 'jan17',
+    restockSoon: true,
     images: [
       'assets/items/jang-3/01.webp',
       'assets/items/jang-3/02.webp',
@@ -139,7 +138,7 @@ window.STORE_ITEMS = [
     price: 9000,
     originalPrice: 9000,
     bundle: true,
-    schedule: 'jan31',
+    comingSoon: true,
     images: [
       'assets/items/jang-4/01.webp',
       'assets/items/jang-4/02.webp',

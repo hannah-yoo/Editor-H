@@ -3328,3 +3328,6 @@ body.inquiry-open { overflow: hidden; }
 
 /* 방법 1·2 — 작은 라벨 */
 .pay-opt { font-size: 0.82em; letter-spacing: -0.01em; white-space: nowrap; }
+
+/* 방법 ①·② — 어느 칸에 있든 같은 크기 */
+.pay-opt, .pay-portone-btn .pay-opt { font-size: 12px !important; line-height: 1.2; vertical-align: 1px; }

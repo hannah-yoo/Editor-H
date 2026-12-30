@@ -3322,3 +3322,6 @@ body.inquiry-open { overflow: hidden; }
 }
 .pay-or::before, .pay-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .pay-or[hidden] { display: none; }
+
+/* ②를 카드·간편결제 버튼 안으로 */
+.pay-portone-btn::before { content: '②'; margin-right: 6px; font-weight: 500; opacity: 0.6; }

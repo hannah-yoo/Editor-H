@@ -18,7 +18,7 @@
     /* ======================= 한국어 ======================= */
     ko: {
       'meta.title': '에디터 H',
-      'meta.description': '독립 매거진 장, 장, 장. 제1–4권호를 권당 9,000원에 보내드려요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
+      'meta.description': '독립출판물 장, 장, 장. 제1–4권호를 권당 9,000원에 보내드려요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
       'meta.ogTitle': '에디터 H (Editor H)',
       'meta.ogDescription': '장, 장, 장. 제1–4권호 — 권당 9,000원',
 
@@ -29,7 +29,7 @@
 
       'brand.name': '장, 장, 장.',
 
-      'nav.magazine': '매거진',
+      'nav.magazine': '독립출판물',
       'nav.order': '주문서',
       'nav.lookup': '주문•문의 조회',
       'nav.guide': '안내',
@@ -38,8 +38,8 @@
       'hero.eyebrow': 'INDEPENDENT MAGAZINE',
       'hero.title': '장, 장, 장.',
       'hero.tagline': '장롱 속 라이프스타일을, 마당으로.',
-      'hero.lede': '유별난 행동에도 저마다의 이야기가 있는 법. 장롱 장(欌), 마당 장(場), 문서 장(狀)을 쓰는 독립 매거진 <strong class="title-heavy">장, 장, 장.</strong> 매 권호마다 장롱처럼 깊숙한 곳에 숨어있는 독특한 라이프스타일을 발굴해 모두가 보는 마당으로 끌어낸 뒤 문서화합니다.',
-      'hero.cta1': '매거진 보기',
+      'hero.lede': '유별난 행동에도 저마다의 이야기가 있는 법. 장롱 장(欌), 마당 장(場), 문서 장(狀)을 쓰는 독립출판물 <strong class="title-heavy">장, 장, 장.</strong> 매 권호마다 장롱처럼 깊숙한 곳에 숨어있는 독특한 라이프스타일을 발굴해 모두가 보는 마당으로 끌어낸 뒤 문서화합니다.',
+      'hero.cta1': '독립출판물 보기',
       'hero.cta2': '배송·입금 안내',
       'hero.priceLabel': '가격',
       'hero.price': '<strong class="title-heavy">장, 장, 장.</strong> 제1–4권호 · 권당 <span class="money" data-krw="9000">9,000원</span>',
@@ -47,7 +47,7 @@
       'hero.payLabel': '결제 수단',
       'hero.bank': '우리은행 1002-758-265291 (예금주 유해나)',
 
-      'shop.title': '매거진',
+      'shop.title': '독립출판물',
       'shop.note': '권호별로 수량을 담아 주세요. 담은 수량에 따라 고를 수 있는 배송 방식이 달라져요.',
       'shop.noscript': '주문서를 사용하려면 브라우저에서 자바스크립트를 켜 주세요. 문의: <a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
@@ -56,7 +56,7 @@
       'order.notePay': '금액과 결제 수단을 확인해 <strong>먼저 결제</strong>한 뒤 주문서를 보내 주세요. 주문번호가 발급되고, 결제가 확인되면 발송해요.',
 
       'summary.title': '주문 요약',
-      'summary.empty': '아직 담은 매거진이 없어요.',
+      'summary.empty': '아직 담은 독립출판물이 없어요.',
       'summary.subtotal': '상품금액',
       'summary.shipping': '포장·배송비',
       'summary.total': '총 결제금액',
@@ -113,7 +113,7 @@
       'ship.us.off': '담은 권수가 {qtyText}이 되어 {name}을 쓸 수 없어요. 15권 이상은 해외우편 이메일로 문의해 주세요.',
       'ship.us.rateSummary': 'K-Packet 요금 기준 보기 (무게·요금표)',
       'ship.us.rateFormula': '무게는 권당 130g + 포장 100g으로 계산해요. 100g 단위로 올림한 구간의 요금을 매겨요.',
-      'ship.us.rateCurrentNone': '매거진을 담으면 지금 장바구니의 무게와 해당 구간을 여기서 바로 보여 드려요.',
+      'ship.us.rateCurrentNone': '독립출판물을 담으면 지금 장바구니의 무게와 해당 구간을 여기서 바로 보여 드려요.',
       'ship.us.rateCurrent': '{n}권 × 130g + 포장 100g = {weight}g → {tier}g 구간 · {fee}',
       'ship.us.rateCurrentOver': '담은 권수가 {qtyText}이라 미국 K-Packet(최대 14권·2,000g)을 쓸 수 없어요. 15권 이상은 해외우편 이메일로 문의해 주세요.',
       'ship.us.rateTableTitle': '미국 K-Packet 무게별 요금',
@@ -121,7 +121,7 @@
       'ship.us.thWeight': '무게 구간',
       'ship.us.rateNote': '원화는 우체국 고시 요금이고, 달러는 1 USD = 1,450원으로 환산한 참고 금액이에요.',
       'ship.us.rateMaxNote': 'K-Packet은 최대 2,000g(14권)까지 보낼 수 있어요. 15권 이상은 해외우편 이메일로 문의해 주세요.',
-      'ship.need': '매거진을 1권 이상 담으면 고를 수 있어요',
+      'ship.need': '독립출판물을 1권 이상 담으면 고를 수 있어요',
       'ship.max': '{name} — {maxText}까지만 고를 수 있어요 (지금 {qtyText})',
       'ship.off': '담은 권수가 {qtyText}이 되어 {name}을(를) 쓸 수 없어요. 다른 배송 방식을 골라 주세요.',
 
@@ -380,7 +380,7 @@
       'errors.email': '이메일 주소를 확인해 주세요.',
       'errors.emailNotify': '이메일 알림을 받으려면 이메일을 적어 주세요.',
       'errors.emailRequired': '이메일을 적어 주세요. 카드 결제 확인에 필요해요.',
-      'errors.itemFirst': '매거진을 1권 이상 담아 주세요.',
+      'errors.itemFirst': '독립출판물을 1권 이상 담아 주세요.',
       'errors.shipPick': '배송 방식을 골라 주세요.',
       'errors.shipMatch': '담은 권수에 맞는 배송 방식을 골라 주세요.',
       'errors.postcode': '우편번호를 입력해 주세요.',
@@ -419,14 +419,14 @@
       'intl.payLabel': '해외 결제',
       'intl.pay': 'Zelle · Venmo · PayPal · 支付宝 결제가 가능해요 — 메일로 배송지와 원하시는 결제 수단을 알려주시면 배송비 포함 금액을 안내해 드려요.',
       'intl.alipayAlias': 'Alipay',
-      'intl.cartLabel': '담은 매거진',
-      'intl.cartEmpty': '아직 담은 매거진이 없어요.',
+      'intl.cartLabel': '담은 독립출판물',
+      'intl.cartEmpty': '아직 담은 독립출판물이 없어요.',
       'intl.copyEmail': '이메일 복사',
       'intl.sendEmail': '메일 앱으로 열기',
       'intl.note': '메일 앱이 열리지 않으면 editor.h.books@gmail.com 으로 직접 보내 주세요.',
       'intl.blocked': '해외우편은 사이트 주문서 대신 이메일로 진행해요. 아래 안내를 확인해 주세요.',
       'intl.mailSubject': '해외우편 문의 — 장, 장, 장. ({items})',
-      'intl.mailBody': '안녕하세요,\n해외우편으로 장, 장, 장. 매거진을 받고 싶어요.\n\n[담은 매거진]\n{lines}\n{qty} · 상품금액 {subtotal}\n\n[배송 정보]\n받는 분 성함:\n배송 국가:\n주소 (영문):\n연락처:\n이메일:\n\n[결제]\n원하시는 결제 수단 (Zelle · Venmo · PayPal · 支付宝 · 카드):\n\n배송비까지 포함한 금액과 결제 방법을 안내해 주세요.\n감사해요.',
+      'intl.mailBody': '안녕하세요,\n해외우편으로 장, 장, 장. 독립출판물을 받고 싶어요.\n\n[담은 독립출판물]\n{lines}\n{qty} · 상품금액 {subtotal}\n\n[배송 정보]\n받는 분 성함:\n배송 국가:\n주소 (영문):\n연락처:\n이메일:\n\n[결제]\n원하시는 결제 수단 (Zelle · Venmo · PayPal · 支付宝 · 카드):\n\n배송비까지 포함한 금액과 결제 방법을 안내해 주세요.\n감사해요.',
       'intl.itemLine': '· {name} ×{qty}',
 
       'langNotice.aria': '언어 안내',

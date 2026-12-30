@@ -10,21 +10,21 @@
 <!-- 개인정보 보호: 다른 사이트로 주소·연락처가 담긴 페이지 주소(Referer)가 넘어가지 않게 합니다 -->
 <meta name="referrer" content="no-referrer">
 <!-- 허용한 곳(이 사이트·구글 폰트·주소 검색·Apps Script)만 불러오게 합니다 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'self' https://t1.kakaocdn.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.zippopotam.us; frame-src https://postcode.map.kakao.com https://postcode.map.daum.net https://*.kakao.com https://*.daum.net">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'self' https://t1.kakaocdn.net https://cdn.portone.io; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.zippopotam.us https://*.portone.io https://*.iamport.co https://*.iamport.kr; frame-src https://postcode.map.kakao.com https://postcode.map.daum.net https://*.kakao.com https://*.daum.net https://*.portone.io https://*.iamport.co https://*.iamport.kr https://*.inicis.com">
 <meta property="og:title" content="에디터 H (Editor H)">
 <meta property="og:site_name" content="에디터 H (Editor H)">
 <meta property="og:description" content="장, 장, 장. 제1–4권호 — 권당 9,000원">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231g">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20261231g">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261231g">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231g">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231h">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20261231h">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261231h">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231h">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261231g">
-<script src="i18n.js?v=20261231g"></script>
+<link rel="stylesheet" href="styles.css?v=20261231h">
+<script src="i18n.js?v=20261231h"></script>
 </head>
 <body>
 <a class="skip-link" href="#shop" data-i18n="a11y.skip">본문으로 바로 가기</a>
@@ -620,6 +620,14 @@
               <p class="pay-note" data-pay-show="KRW" data-i18n-html="form.payNote"><strong>위 계좌로 먼저 입금</strong>한 뒤 주문서를 보내 주세요.</p>
               <p class="pay-note" data-pay-show="USD" data-i18n-html="form.payNoteUsd" hidden><strong>Zelle · Venmo · PayPal</strong>로 먼저 보내 주신 뒤 주문서를 보내 주세요. 또는 아래에서 <strong>카드 결제(Stripe)</strong>를 바로 할 수 있어요.</p>
               <p class="pay-note" data-pay-show="RMB" data-i18n-html="form.payNoteAlipay" hidden><strong>위 支付宝 QR로 먼저 보내</strong> 주신 뒤 주문서를 보내 주세요.</p>
+
+              <!-- KRW — 포트원 V2 (KG이니시스) 카드·간편결제 테스트 연동 -->
+              <div class="pay-portone" data-pay-show="KRW">
+                <button type="button" class="btn btn-line pay-portone-btn" id="portone-btn" data-i18n="pay.portoneButton">신용카드 · 간편결제 (테스트)</button>
+                <p class="pay-portone-test" data-i18n="pay.portoneNote">PG 심사 연동 테스트 중 (실제 결제·출금되지 않음)</p>
+                <p class="error" id="err-portone" hidden role="alert"></p>
+                <p class="pay-portone-result" id="portone-result" role="status" hidden></p>
+              </div>
             </div>
 
             <div class="field-grid">
@@ -969,9 +977,11 @@
   </div>
 </section>
 
-<script src="config.js?v=20261231g"></script>
-<script src="data/items.js?v=20261231g"></script>
-<script src="app.js?v=20261231g"></script>
+<!-- 포트원 V2 브라우저 SDK — 국내 카드·간편결제 테스트 연동 (cdn.portone.io) -->
+<script src="https://cdn.portone.io/v2/browser-sdk.js" async></script>
+<script src="config.js?v=20261231h"></script>
+<script src="data/items.js?v=20261231h"></script>
+<script src="app.js?v=20261231h"></script>
 
 <!-- 주소 검색 — 다음/카카오 우편번호 서비스를 에디터 H 톤의 모달 안에 넣어 보여 줍니다 -->
 <dialog class="postcode-modal" id="postcode-modal" aria-labelledby="postcode-modal-title">

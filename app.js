@@ -12,6 +12,7 @@
   var CONTACT = CONFIG.CONTACT || { email: 'editor.h.books@gmail.com' };
   var CONTACT_EMAIL = CONTACT.email || 'editor.h.books@gmail.com';
   var PAY = CONFIG.PAY || {};
+  var PORTONE = CONFIG.PORTONE || null;
   var APPS_SCRIPT_URL = (CONFIG.APPS_SCRIPT_URL || '').trim();
 
   var I18N = window.EditorHI18n || {
@@ -1113,6 +1114,7 @@
   function validate(options) {
     var opts = options || {};
     var stripePay = opts.stripe === true;   /* Stripe 카드 결제 — 입금자명·보낸 날·'보냈어요' 체크는 받지 않습니다 */
+    var pgPay = opts.pg === true;           /* 포트원 카드 결제 — 입금자명·입금일·'입금했어요' 대신 이메일을 반드시 받습니다 */
     var ok = true;
     var firstBad = null;
 
@@ -1148,7 +1150,10 @@
     }
 
     var email = els.email.value.trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    if (!email && pgPay) {
+      /* KG이니시스 PC 결제는 구매자 이메일이 필수입니다 */
+      setError('Email', t('errors.emailRequired')); ok = false; firstBad = firstBad || els.email;
+    } else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       setError('Email', t('errors.email')); ok = false; firstBad = firstBad || els.email;
     } else if (els.emailNotify && els.emailNotify.checked && !email) {
       /* 이메일 알림을 고른 경우에는 이메일을 반드시 적어야 합니다 */
@@ -1214,7 +1219,7 @@
       }
     }
 
-    if (!stripePay) {
+    if (!stripePay && !pgPay) {
       if (!els.depositor.value.trim()) {
         if (els.errDepositor) { els.errDepositor.textContent = t('errors.depositor'); els.errDepositor.hidden = false; }
         var dw2 = els.depositor.closest('.field'); if (dw2) dw2.classList.add('has-error');
@@ -1636,6 +1641,196 @@
 
     clearStripeParams();
     return false;
+  }
+
+  /* ---------------------------------------------------------------------
+     5-2. 포트원 V2 (KG이니시스) — 국내 신용카드·간편결제 테스트 연동
+       · 지금은 KG이니시스 테스트 채널(INIpayTest)만 연결되어 실제 결제·출금되지 않습니다.
+       · 결제를 마쳐도 구글 시트(판매내역)로 주문을 보내지 않고 화면 안내만 띄웁니다.
+         정식 결제 오픈 전까지 주문 접수는 무통장입금 흐름을 그대로 씁니다.
+     --------------------------------------------------------------------- */
+  var portoneBusy = false;
+  var portoneNotice = null;     /* { key, kind, vars } — 언어를 바꾸면 다시 그립니다 */
+  var portoneErrorKey = '';
+
+  function portoneConfigured() {
+    return !!(PORTONE && String(PORTONE.storeId || '').trim() && String(PORTONE.channelKey || '').trim());
+  }
+
+  function setPortoneError(key) {
+    portoneErrorKey = key || '';
+    var node = els.errPortone;
+    if (!node) return;
+    node.textContent = portoneErrorKey ? t(portoneErrorKey) : '';
+    node.hidden = !portoneErrorKey;
+  }
+
+  function renderPortoneNotice() {
+    var node = els.portoneResult;
+    if (!node) return;
+    if (!portoneNotice) {
+      node.hidden = true;
+      node.textContent = '';
+      node.className = 'pay-portone-result';
+      return;
+    }
+    node.textContent = t(portoneNotice.key, portoneNotice.vars);
+    node.className = 'pay-portone-result is-' + portoneNotice.kind;
+    node.hidden = false;
+  }
+
+  function showPortoneNotice(key, kind, vars) {
+    portoneNotice = key ? { key: key, kind: kind || 'ok', vars: vars || null } : null;
+    renderPortoneNotice();
+  }
+
+  /* UTF-8 바이트 길이 — KG이니시스 orderName 은 40바이트까지입니다 */
+  function utf8Length(str) {
+    var s = String(str || '');
+    if (typeof TextEncoder !== 'undefined') {
+      try { return new TextEncoder().encode(s).length; } catch (e) { /* 아래로 */ }
+    }
+    return encodeURIComponent(s).replace(/%[0-9A-F]{2}|./g, 'x').length;
+  }
+
+  function cutUtf8(str, maxBytes) {
+    var s = String(str || '');
+    if (utf8Length(s) <= maxBytes) return s;
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (utf8Length(out + ch) > maxBytes) break;
+      out += ch;
+    }
+    return out.replace(/[\s,·.\-]+$/, '');
+  }
+
+  function portonePaymentId() {
+    var d = new Date();
+    var ymd = String(d.getFullYear()) + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    var rand = Math.random().toString(36).slice(2, 8).toUpperCase();
+    return 'test-EH-' + ymd + '-' + rand;
+  }
+
+  function portoneOrderName() {
+    var items = intlItems();
+    if (!items.length) return '';
+    var first = productLabel(items[0]);
+    var extra = totalQty() - 1;
+    var label = extra > 0 ? first + ' ' + t('pay.portoneMore', { n: extra }) : first;
+    return cutUtf8(label, 40);
+  }
+
+  function restorePortoneButton() {
+    portoneBusy = false;
+    if (els.portoneBtn) {
+      els.portoneBtn.disabled = false;
+      els.portoneBtn.textContent = t('pay.portoneButton');
+    }
+  }
+
+  function startPortonePayment() {
+    if (portoneBusy) return;
+    setPortoneError('');
+    if (currencyCode() !== 'KRW') return;
+
+    if (totalQty() < 1) {
+      setError('Shipping', t('errors.itemFirst'));
+      var shop = document.getElementById('shop');
+      if (shop && shop.scrollIntoView) {
+        shop.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+      return;
+    }
+    if (selectedShippingId() === 'intl') {
+      setError('Shipping', t('intl.blocked'));
+      return;
+    }
+
+    if (!portoneConfigured() || !window.PortOne || typeof window.PortOne.requestPayment !== 'function') {
+      setPortoneError('pay.portoneUnavailable');
+      return;
+    }
+
+    /* 입금자명·입금일·'입금했어요' 체크 대신 이메일을 반드시 받습니다 (KG이니시스 PC 결제 필수값) */
+    if (!validate({ pg: true })) return;
+
+    var amount = grandTotal();
+    if (!(amount > 0)) { setPortoneError('pay.portoneError'); return; }
+
+    var request = {
+      storeId: String(PORTONE.storeId).trim(),
+      channelKey: String(PORTONE.channelKey).trim(),
+      paymentId: portonePaymentId(),
+      orderName: portoneOrderName(),
+      totalAmount: amount,
+      currency: 'CURRENCY_KRW',
+      payMethod: 'CARD',
+      /* 도서 면세사업자 — 결제 금액 전액을 면세로 요청합니다.
+         (배송비 과세 분리는 KG이니시스 별도 계약 사항이라 테스트 채널에선 전액 면세로 보냅니다) */
+      taxFreeAmount: amount,
+      customer: {
+        fullName: els.name.value.trim(),
+        phoneNumber: els.phone.value.trim(),
+        email: els.email.value.trim()
+      },
+      /* 휴대폰에서는 결제 후 이 주소로 돌아옵니다 (PC 는 팝업에서 결과를 돌려받습니다) */
+      redirectUrl: window.location.origin + window.location.pathname
+    };
+
+    var btn = els.portoneBtn;
+    portoneBusy = true;
+    if (btn) { btn.disabled = true; btn.textContent = t('pay.portoneSending'); }
+
+    var pending;
+    try {
+      pending = window.PortOne.requestPayment(request);
+    } catch (err) {
+      restorePortoneButton();
+      setPortoneError('pay.portoneError');
+      return;
+    }
+
+    Promise.resolve(pending).then(function (response) {
+      restorePortoneButton();
+      if (!response || response.code || !response.paymentId) {
+        showPortoneNotice('pay.portoneCancel', 'error');
+        return;
+      }
+      /* 테스트 결제 — 구글 시트(판매내역)로 보내지 않고 화면 안내만 띄웁니다 */
+      showPortoneNotice('pay.portoneSuccess', 'ok');
+    }).catch(function () {
+      restorePortoneButton();
+      showPortoneNotice('pay.portoneError', 'error');
+    });
+  }
+
+  /* 휴대폰에서 포트원 결제를 마치고 돌아온 주소(?paymentId=test-EH-…)를 처리합니다. */
+  function handlePortoneReturn() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return false; }
+    var paymentId = params.get('paymentId') || '';
+    if (paymentId.indexOf('test-EH-') !== 0) return false;
+
+    var code = params.get('code') || '';
+    try {
+      var url = new URL(window.location.href);
+      ['paymentId', 'txId', 'code', 'message', 'pgCode', 'pgMessage', 'transactionType'].forEach(function (k) {
+        url.searchParams.delete(k);
+      });
+      window.history.replaceState(null, '', url.toString());
+    } catch (e) { /* 무시 */ }
+
+    if (code) showPortoneNotice('pay.portoneCancel', 'error');
+    else showPortoneNotice('pay.portoneSuccess', 'ok');
+
+    var order = document.getElementById('order');
+    if (order && order.scrollIntoView) {
+      setTimeout(function () {
+        order.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }, 80);
+    }
+    return true;
   }
 
   function submitOrder(event) {
@@ -2753,6 +2948,9 @@
     els.stripeBtn = document.getElementById('stripe-btn');
     els.stripeTotal = document.getElementById('stripe-total');
     els.errStripe = document.getElementById('err-stripe');
+    els.portoneBtn = document.getElementById('portone-btn');
+    els.errPortone = document.getElementById('err-portone');
+    els.portoneResult = document.getElementById('portone-result');
     els.stripeCancelNotice = document.getElementById('stripe-cancel-notice');
     els.usZipStatus = document.getElementById('us-zip-status');
     els.confirmStripeBlock = document.getElementById('confirm-stripe-block');
@@ -2823,6 +3021,8 @@
 
     /* Stripe 카드 결제 · 결제 확인 다시 시도 */
     if (els.stripeBtn) els.stripeBtn.addEventListener('click', startStripeCheckout);
+    /* 포트원 V2 (KG이니시스) 카드·간편결제 테스트 */
+    if (els.portoneBtn) els.portoneBtn.addEventListener('click', startPortonePayment);
     if (els.stripeRetryBtn) els.stripeRetryBtn.addEventListener('click', function () {
       if (!lastOrder || !lastOrder.stripe || !lastOrder.stripeSessionId) return;
       verifyStripePayment(lastOrder.orderNo, lastOrder.stripeSessionId);
@@ -2946,6 +3146,7 @@
     setShipCountry('kr', { select: false, update: false });
     updateAll();
     handleStripeReturn();
+    handlePortoneReturn();
 
     /* 통화가 바뀌면 금액을 그 통화로 다시 그립니다. */
     I18N.onCurrency(function () {
@@ -2965,6 +3166,8 @@
       }
       if (els.confirmVisible && lastOrder) renderConfirm();
       renderInquiryDone();
+      renderPortoneNotice();
+      if (portoneErrorKey) setPortoneError(portoneErrorKey);
     });
 
     /* 하단 바: 주문서 구간에서는 숨김 */

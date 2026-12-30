@@ -51,6 +51,16 @@ window.STORE_CONFIG = {
      사이트는 돌려받은 Checkout 주소로 이동합니다. */
   STRIPE_PUBLISHABLE_KEY: 'pk_live_51T9OwNR3NNvwf9nhoRsLsZ8r10NZ1vzIC0Qq7rGmapGVyi4QrYlASurhw3Ysj8yCPBugwRMaOXp28zxX40jHqbGw00E8WPpIf9',
 
+  /* 포트원 V2 (KG이니시스) — 국내 신용카드·간편결제 테스트 채널.
+     storeId·channelKey 는 공개 식별자이고, 비밀 키(API Secret)는 이 저장소에 넣지 않습니다.
+     지금은 KG이니시스 테스트 채널(INIpayTest)이라 실제 결제·출금되지 않습니다.
+     정식 결제 오픈 전에는 무통장입금 흐름을 그대로 씁니다. */
+  PORTONE: {
+    storeId: 'store-950d953e-ab37-4540-b619-126a482420a1',
+    channelKey: 'channel-key-f2e063cf-058a-4c15-b44d-decd7aaec9df',
+    testMode: true
+  },
+
   /* 문의처 */
   CONTACT: {
     instagram: '@hannah.yoo.hy',

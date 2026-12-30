@@ -61,12 +61,11 @@ assets/items/새-아이디/
 
 - 이미지가 없으면 `images: []` 로 두고 `cover: { ... }` 글자 표지를 쓰면 됩니다. (`cover.big: true` 면 제목을 크게)
 - 이미지가 2장 이상이면 카드에서 2초마다 자동으로 넘어갑니다.
-- 여러 권 할인에 넣으려면 `bundle: true`, 잠시 주문을 막으려면 `comingSoon: true`(오픈 예정) 또는
-  `restockSoon: true`(입고 예정)를 넣습니다. 두 경우 모두 카드에 수량 버튼 대신 안내 문구가 나오고 주문서에 담기지 않습니다.
-  - `comingSoon: true` → 카드에 `오픈 예정` 배지 (i18n.js `card.soon` · `card.soonNote`)
-  - `restockSoon: true` → 카드에 `입고 예정` 배지 (i18n.js `card.restockSoon` · `card.restockSoonNote`)
-  지금은 **장, 장, 장.** 제1–3권호가 `restockSoon: true`(입고 예정), 제4권호(`홈마로 살아남기`)가
-  `comingSoon: true`(오픈 예정)입니다. 제4권호는 흰 바탕 글자 표지(`cover.theme: 'white'`)입니다.
+- 여러 권 할인에 넣으려면 `bundle: true`, 발간 전이라 주문을 막으려면 `comingSoon: true` 를 넣습니다.
+  (`comingSoon: true` 이면 카드에 `오픈 예정` 배지와 안내 문구가 나오고 수량 버튼 대신 주문 불가 안내가 표시됩니다.
+   문구는 `i18n.js` 의 `card.soon` · `card.soonNote` 에서 네 개 언어로 고칩니다.)
+  지금은 **장, 장, 장.** 제1–3권호를 일반 판매하고, 제4권호(`홈마로 살아남기`)만 `comingSoon: true`(오픈 예정)이며
+  흰 바탕 글자 표지(`cover.theme: 'white'`)입니다.
 - 잠시 감추고 싶은 상품은 항목에 `visible: false` 를 넣으면 사이트에서 보이지 않습니다.
   (지금 《내가 믿지 못한 푸른 것들》이 이 상태입니다. 다시 판매하려면 `visible: false` 를 지우면 됩니다.)
 - 저장하고 `git push` 하면 1~2분 뒤 사이트에 나옵니다.

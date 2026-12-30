@@ -154,9 +154,7 @@
     return {
       id: item.id,
       bundle: item.bundle === true,
-      /* 주문할 수 없는 상품 — restockSoon(입고 예정) 또는 comingSoon(오픈 예정) */
-      comingSoon: item.comingSoon === true || item.restockSoon === true,
-      restockSoon: item.restockSoon === true,
+      comingSoon: item.comingSoon === true,
       price: Number(item.price) || 0,
       originalPrice: Number(item.originalPrice) || Number(item.price) || 0,
       slides: images,
@@ -278,9 +276,8 @@
       var cover = productCover(p);
       var hasCoverArt = !gallery.length && !!cover;
       var isGallery = gallery.length > 1;
-      var badgeKey = p.restockSoon ? 'card.restockSoon' : (p.comingSoon ? 'card.soon' : '');
-      var badge = badgeKey
-        ? '<span class="badge badge-soon">' + esc(t(badgeKey)) + '</span>'
+      var badge = p.comingSoon
+        ? '<span class="badge badge-soon">' + esc(t('card.soon')) + '</span>'
         : '';
       var off = Math.round((1 - p.price / p.originalPrice) * 100);
       var label = productLabel(p);
@@ -343,7 +340,7 @@
               (off > 0 ? '<span class="price-was">' + won(p.originalPrice) + '</span>' : '') +
             '</div>' +
             (p.comingSoon
-              ? '<div class="card-buy card-buy-soon"><p class="card-soon">' + esc(t(p.restockSoon ? 'card.restockSoonNote' : 'card.soonNote')) + '</p></div>'
+              ? '<div class="card-buy card-buy-soon"><p class="card-soon">' + esc(t('card.soonNote')) + '</p></div>'
               : '<div class="card-buy">' +
                   '<div class="qty">' +
                     '<button type="button" class="qty-btn qty-minus" data-id="' + esc(p.id) + '" aria-label="' + esc(t('card.ariaMinus', { name: label })) + '" disabled>−</button>' +
@@ -524,7 +521,7 @@
 
   function setQty(id, qty) {
     var picked = productById(id);
-    if (!picked || picked.comingSoon) return;  /* 입고 예정·오픈 예정 권호는 담기지 않습니다 */
+    if (!picked || picked.comingSoon) return;  /* 오픈 예정 권호는 담기지 않습니다 */
     var hadShipping = !!selectedShippingId();
     var next = Math.max(0, Math.min(99, qty));
     if (next === 0) delete cart[id]; else cart[id] = next;

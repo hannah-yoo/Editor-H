@@ -48,7 +48,7 @@
       'hero.bank': '우리은행 1002-758-265291 (예금주 유해나)',
 
       'shop.title': '매거진',
-      'shop.note': '입고와 발매가 시작되면 이곳에서 주문할 수 있어요.',
+      'shop.note': '권호별로 수량을 담아 주세요. 담은 수량에 따라 고를 수 있는 배송 방식이 달라져요.',
       'shop.noscript': '주문서를 사용하려면 브라우저에서 자바스크립트를 켜 주세요. 문의: <a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
       'order.title': '주문서',
@@ -385,8 +385,6 @@
       'card.preview': '미리보기',
       'card.cover': '표지',
       'card.picked': { one: '{n}권 담았어요', other: '{n}권 담았어요' },
-      'card.restockSoon': '입고 예정',
-      'card.restockSoonNote': '입고되는 대로 주문을 열어요.',
       'card.soon': '오픈 예정',
       'card.soonNote': '발매 후 주문할 수 있어요.',
       'card.ariaPrev': '이전 미리보기',
@@ -540,7 +538,7 @@
       'hero.bank': 'Woori Bank 1002-758-265291 (account holder 유해나)',
 
       'shop.title': 'Magazine',
-      'shop.note': 'Orders open here once the issues are back in stock or released.',
+      'shop.note': 'Add copies issue by issue. The shipping methods you can choose depend on how many copies you add.',
       'shop.noscript': 'Please turn on JavaScript in your browser to use the order form. Contact: <a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
       'order.title': 'Order Form',
@@ -880,8 +878,6 @@
       'card.preview': 'Preview',
       'card.cover': 'Cover',
       'card.picked': { one: '{n} copy added', other: '{n} copies added' },
-      'card.restockSoon': 'Restocking Soon',
-      'card.restockSoonNote': "Orders reopen as soon as it's back in stock.",
       'card.soon': 'Coming Soon',
       'card.soonNote': "Orders open once it's released.",
       'card.ariaPrev': 'Previous preview',
@@ -1035,7 +1031,7 @@
       'hero.bank': '友利银行 1002-758-265291（户名 유해나）',
 
       'shop.title': '杂志',
-      'shop.note': '补货或上架后即可在此下单。',
+      'shop.note': '请按期刊选择数量。可选的配送方式会随加入的数量而变化。',
       'shop.noscript': '请开启浏览器 JavaScript 以使用订单。咨询：<a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
       'order.title': '订单',
@@ -1372,8 +1368,6 @@
       'card.preview': '预览',
       'card.cover': '封面',
       'card.picked': { one: '已加入 {n}本', other: '已加入 {n}本' },
-      'card.restockSoon': '即将补货',
-      'card.restockSoonNote': '补货后即可订购。',
       'card.soon': '即将上架',
       'card.soonNote': '上架后即可下单。',
       'card.ariaPrev': '上一张预览',
@@ -1527,7 +1521,7 @@
       'hero.bank': 'ウリ銀行 1002-758-265291（口座名義 유해나）',
 
       'shop.title': 'マガジン',
-      'shop.note': '入荷・発売後、こちらからご注文いただけます。',
+      'shop.note': '号ごとに数量を入れてください。入れた冊数によって選べる配送方法が変わります。',
       'shop.noscript': '注文フォームを使うには、ブラウザのJavaScriptを有効にしてください。お問い合わせ：<a href="mailto:editor.h.books@gmail.com">editor.h.books@gmail.com</a>',
 
       'order.title': '注文フォーム',
@@ -1864,8 +1858,6 @@
       'card.preview': 'プレビュー',
       'card.cover': '表紙',
       'card.picked': { one: '{n}冊追加', other: '{n}冊追加' },
-      'card.restockSoon': '再入荷予定',
-      'card.restockSoonNote': '入荷次第、注文を再開します。',
       'card.soon': '近日発売',
       'card.soonNote': '発売後、ご注文いただけます。',
       'card.ariaPrev': '前のプレビュー',

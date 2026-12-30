@@ -18,7 +18,7 @@
     /* ======================= 한국어 ======================= */
     ko: {
       'meta.title': '에디터 H',
-      'meta.description': '독립출판물 장, 장, 장. 제1–4권호를 권당 9,000원에 보내드려요. 국내는 무통장입금, 해외는 이메일 문의로 주문해요.',
+      'meta.description': '독립출판물 장, 장, 장. 제1–4권호를 권당 9,000원에 보내드려요. 국내는 계좌이체, 해외는 이메일 문의로 주문해요.',
       'meta.ogTitle': '에디터 H (Editor H)',
       'meta.ogDescription': '장, 장, 장. 제1–4권호 — 권당 9,000원',
 
@@ -66,7 +66,7 @@
       'summary.shipNone': '배송 방식 선택 전',
       'summary.shipQuoted': '별도 안내',
 
-      'bank.title': '무통장입금',
+      'bank.title': '계좌이체',
       'bank.titleVenmo': 'Venmo',
       'bank.titleAlipay': '支付宝 (Alipay)',
       'bank.venmoHint': '보내실 때 주문자명을 메모에 적어 주세요.',
@@ -513,10 +513,10 @@
       'pay.portoneButton': '신용카드 · 간편결제 (테스트)',
       'pay.portoneNote': 'PG 심사 연동 테스트 중 (실제 결제·출금되지 않음)',
       'pay.portoneSending': '결제창을 여는 중…',
-      'pay.portoneSuccess': '테스트 결제가 확인되었어요. 실제 출금되지 않은 테스트 건이며, 정식 결제 오픈 전까지는 무통장입금으로 주문해 주세요.',
-      'pay.portoneCancel': '결제를 완료하지 않았어요. 다시 시도하거나 무통장입금으로 주문해 주세요.',
-      'pay.portoneError': '결제를 진행하지 못했어요. 잠시 후 다시 시도하거나 무통장입금으로 주문해 주세요.',
-      'pay.portoneUnavailable': '결제 모듈을 불러오지 못했어요. 잠시 후 다시 시도하거나 무통장입금으로 주문해 주세요.',
+      'pay.portoneSuccess': '테스트 결제가 확인되었어요. 실제 출금되지 않은 테스트 건이며, 정식 결제 오픈 전까지는 계좌이체으로 주문해 주세요.',
+      'pay.portoneCancel': '결제를 완료하지 않았어요. 다시 시도하거나 계좌이체으로 주문해 주세요.',
+      'pay.portoneError': '결제를 진행하지 못했어요. 잠시 후 다시 시도하거나 계좌이체으로 주문해 주세요.',
+      'pay.portoneUnavailable': '결제 모듈을 불러오지 못했어요. 잠시 후 다시 시도하거나 계좌이체으로 주문해 주세요.',
       'pay.portoneMore': '외 {n}건',
       'form.payNoteUsd': '<strong>Zelle · Venmo · PayPal</strong>로 먼저 보내 주신 뒤 주문서를 보내 주세요. 또는 위의 <strong>카드 결제(Stripe)</strong>를 바로 할 수 있어요.',
       'confirm.stripeTitle': '카드 결제가 완료됐어요',

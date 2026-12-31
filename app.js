@@ -3109,6 +3109,20 @@
       if (!addressSearchAvailable()) closeAddressSearch();
     });
 
+    /* 입금자명 — 주문자 이름을 미리 채우고, 손님이 입금자명을 직접 고치기 전까지 따라 바꿉니다 */
+    if (els.name && els.depositor) {
+      var depositorTouched = !!els.depositor.value.trim();
+      els.depositor.addEventListener('input', function () {
+        depositorTouched = els.depositor.value.trim() !== '' && els.depositor.value !== els.name.value;
+      });
+      els.name.addEventListener('input', function () {
+        if (depositorTouched) return;
+        els.depositor.value = els.name.value;
+        if (els.errDepositor && els.depositor.value.trim()) { els.errDepositor.textContent = ''; els.errDepositor.hidden = true; }
+        var dw = els.depositor.closest('.field'); if (dw && els.depositor.value.trim()) dw.classList.remove('has-error');
+      });
+    }
+
     ['depositor', 'deposit-date'].forEach(function (id) {
       var node = document.getElementById(id);
       if (!node) return;

@@ -500,6 +500,55 @@ function stripeRequest_(secret, method, path, params) {
   }
 }
 
+/* Stripe 결제 자동 확인 — 시간 기반 트리거(10분마다)로 돌립니다.
+ * 손님이 결제 후 사이트로 돌아오지 않고 창을 닫아도, 최근 3일 안에 결제가 끝난
+ * Checkout 세션을 Stripe에서 직접 읽어 판매내역 입금확인을 '확인완료'로 바꿉니다.
+ * 웹 앱 경로로는 불리지 않고, 금액이 주문 금액과 맞을 때만 바꿉니다. */
+function syncStripePayments() {
+  var secret = stripeSecret_();
+  if (!secret) { console.error('STRIPE_SECRET_KEY is not set'); return; }
+  var sheet = getSheet_(ORDER_SHEET, true);
+  if (!sheet || sheet.getLastRow() < 2) return;
+
+  var since = Math.floor(Date.now() / 1000) - 3 * 24 * 3600;
+  var startingAfter = '';
+  var updated = 0;
+  for (var page = 0; page < 10; page++) {
+    var path = '/checkout/sessions?limit=100&status=complete&created[gte]=' + since +
+      (startingAfter ? '&starting_after=' + encodeURIComponent(startingAfter) : '');
+    var res = stripeRequest_(secret, 'GET', path, null);
+    if (!res.ok || !res.body || !Array.isArray(res.body.data)) return;
+    var list = res.body.data;
+    for (var i = 0; i < list.length; i++) {
+      var session = list[i];
+      if (session.payment_status !== 'paid') continue;
+      var orderNo = String((session.metadata && session.metadata.order_id) || '').trim();
+      if (!/^EH-\d{8}-\d{4}$/.test(orderNo) || String(session.client_reference_id || '') !== orderNo) continue;
+
+      var lock = LockService.getScriptLock();
+      lock.waitLock(30000);
+      try {
+        var found = findOrderRow_(sheet, orderNo);
+        if (!found) continue;
+        if (String(found.row[O.depositStatus] || '').indexOf('확인완료') !== -1) continue;
+        var expected = Math.max(USD_MIN_CENTS, Math.round(Number(found.row[O.total]) / USD_KRW_RATE * 100));
+        var paidCents = Number(session.amount_total);
+        if (paidCents !== expected + stripeFeeCents_(expected) && paidCents !== expected) {
+          console.error('Stripe amount mismatch for ' + orderNo);
+          continue;
+        }
+        sheet.getRange(found.index + 2, O.depositStatus + 1).setValue('확인완료');
+        updated++;
+      } finally {
+        lock.releaseLock();
+      }
+    }
+    if (!res.body.has_more || !list.length) break;
+    startingAfter = list[list.length - 1].id;
+  }
+  if (updated) console.log('syncStripePayments: ' + updated + ' order(s) marked 확인완료');
+}
+
 /* 관리자 확인용 — 편집기에서 실행해 Stripe 연결을 점검합니다 (웹 앱 경로로는 불리지 않음) */
 function stripeProbe() {
   var secret = stripeSecret_();

@@ -128,6 +128,11 @@ function appendOrder_(data) {
   /* 같은 연락처로 10분에 5건이 넘으면 잠시 막습니다 */
   if (!orderAllowed_(data)) return json_({ ok: false, error: 'too_many_requests' });
 
+  /* 금액은 서버가 상품·권수·배송 방식으로 다시 계산합니다. 화면 금액과 다르면 받지 않습니다. */
+  var calc_ = computeOrderTotals_(data);
+  if (!calc_) return json_({ ok: false, error: 'invalid_order' });
+  if (Number(data.total) !== calc_.total) return json_({ ok: false, error: 'total_mismatch' });
+
   var sheet = getSheet_(ORDER_SHEET);
   ensureHeader_(sheet, ORDER_HEADERS);
 
@@ -153,16 +158,16 @@ function appendOrder_(data) {
     row[O.phone] = cell_(data.phone, 30);
     row[O.depositor] = cell_(data.depositor || data.name, 60);
     row[O.items] = cell_(data.itemsText || itemsToText_(data.items), 300);
-    row[O.qty] = Number(data.totalQty) || 0;
-    row[O.subtotal] = Number(data.subtotal) || 0;
+    row[O.qty] = calc_.qty;
+    row[O.subtotal] = calc_.gross - calc_.discount;
     row[O.shippingMethod] = cell_(data.shippingMethod, 30);
-    row[O.shippingFee] = Number(data.shippingFee) || 0;
-    row[O.total] = Number(data.total) || 0;
+    row[O.shippingFee] = calc_.shipFee;
+    row[O.total] = calc_.total;
     row[O.dropoff] = cell_(data.dropoff, 300);
     row[O.email] = cell_(data.email, 120);
     row[O.depositDate] = cell_(data.depositDate, 20);
     row[O.memo] = cell_(data.memo, 1000);
-    row[O.discount] = Number(data.discount) || 0;
+    row[O.discount] = calc_.discount;
     row[O.depositStatus] = '확인요청';
     row[O.shippingStatus] = '접수';
     row[O.tracking] = '';

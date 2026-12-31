@@ -1392,7 +1392,8 @@
       postcode: hasPostal ? els.postcode.value.trim() : (shipId === 'us' ? els.usZip.value.trim() : ''),
       address: hasPostal ? els.address.value.trim() : (shipId === 'us' ? els.usAddress.value.trim() : ''),
       address2: hasPostal ? els.address2.value.trim() : (shipId === 'us' && els.usAddress2 ? els.usAddress2.value.trim() : ''),
-      memo: els.memo.value.trim()
+      memo: els.memo.value.trim(),
+      website: (document.getElementById('order-hp') || { value: '' }).value
     };
   }
 
@@ -1510,6 +1511,7 @@
 
     postOrder(payload, function (status, json) {
       if (status === 'ok' && json && json.ok && json.checkoutUrl) {
+        if (json.orderId) payload.orderNo = String(json.orderId);
         /* Stripe로 떠나기 전에 이 브라우저에도 주문번호를 남겨 둡니다 */
         try { saveLocalOrder(payload); } catch (e) { /* 무시 */ }
         window.location.assign(json.checkoutUrl);
@@ -1875,7 +1877,9 @@
     var originalLabel = btn.innerHTML;
     btn.textContent = t('form.sending');
 
-    function done(status) {
+    function done(status, json) {
+      /* 서버가 주문번호를 새로 정해 주면 그 번호로 안내합니다 */
+      if (json && json.orderNo && /^EH-\d{8}-\d{4}$/.test(String(json.orderNo))) payload.orderNo = String(json.orderNo);
       btn.disabled = false;
       btn.innerHTML = originalLabel;
       /* innerHTML을 되살리면 버튼 안 금액 요소가 새로 생기므로 참조를 다시 잡습니다 */
@@ -2236,7 +2240,7 @@
       els.lookupName.focus();
       return;
     }
-    if (!q.code && !q.phone && !q.email && !q.date) {
+    if (!q.code && !q.phone && !q.email) {
       setLookupError(t('lookup.errNeed'));
       els.lookupOrder.focus();
       return;

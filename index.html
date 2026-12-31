@@ -16,15 +16,15 @@
 <meta property="og:description" content="장, 장, 장. 제1–4권호 — 권당 9,000원">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231y">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20261231y">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261231y">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231y">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231z">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20261231z">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261231z">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231z">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261231y">
-<script src="i18n.js?v=20261231y"></script>
+<link rel="stylesheet" href="styles.css?v=20261231z">
+<script src="i18n.js?v=20261231z"></script>
 </head>
 <body>
 <a class="skip-link" href="#shop" data-i18n="a11y.skip">본문으로 바로 가기</a>
@@ -178,6 +178,11 @@
         </aside>
 
         <form id="order-form" class="order-form" novalidate>
+          <!-- 스팸 방지용 빈칸 — 사람에게는 보이지 않고, 자동 입력 프로그램만 채웁니다 -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="order-hp">이 칸은 비워 두세요</label>
+            <input id="order-hp" name="hp-website" type="text" tabindex="-1" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </div>
           <fieldset class="fieldset">
             <legend class="fieldset-title"><span class="fieldset-num">01</span> <span data-i18n="form.orderer">주문자 정보</span></legend>
             <div class="field-grid">
@@ -684,7 +689,7 @@
               <label for="lookup-name"><span data-i18n="lookup.name">이름</span> <span class="req" data-i18n="form.required">필수</span></label>
               <input id="lookup-name" name="lookup-name" type="text" autocomplete="name" placeholder="주문자명 또는 입금자명" data-i18n-ph="lookup.namePh">
             </div>
-            <p class="lookup-tip" data-i18n="lookup.tip">이름(필수) + 아래 중 1개 이상 입력하면 조회돼요</p>
+            <p class="lookup-tip" data-i18n="lookup.tip">이름(필수) + 주문번호·연락처·이메일 중 1개 이상</p>
             <div class="field">
               <label for="lookup-order"><span data-i18n="lookup.code">주문번호 / 문의번호</span> <span class="opt" data-i18n="form.optional">선택</span></label>
               <input id="lookup-order" name="lookup-order" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EH-20261217-1234">
@@ -698,12 +703,12 @@
               <input id="lookup-email" name="lookup-email" type="email" inputmode="email" autocomplete="off" placeholder="example@mail.com" data-i18n-ph="form.emailPh">
             </div>
             <div class="field">
-              <label for="lookup-date"><span data-i18n="lookup.date">주문일 / 입금예정일</span> <span class="opt" data-i18n="form.optional">선택</span></label>
+              <label for="lookup-date"><span data-i18n="lookup.date">주문일 / 입금예정일</span> <span class="opt" data-i18n="lookup.dateOpt">선택 · 범위 좁히기</span></label>
               <input id="lookup-date" name="lookup-date" type="date">
             </div>
           </div>
 
-          <p class="lookup-hint" data-i18n-html="lookup.hint">이름과 함께 위 항목 중 <strong>하나 이상</strong>을 입력해 주세요. 입력한 정보가 일치하는 주문과 문의만 보여 줘요.</p>
+          <p class="lookup-hint" data-i18n-html="lookup.hint">이름과 함께 <strong>주문번호·연락처·이메일 중 하나</strong>를 입력해 주세요. 날짜는 결과를 좁힐 때만 써요.</p>
           <p class="error" id="err-lookup" hidden role="alert"></p>
           <button type="submit" class="btn btn-line lookup-submit" id="lookup-btn" data-i18n="lookup.button">조회하기</button>
         </form>
@@ -990,9 +995,9 @@
 
 <!-- 포트원 V2 브라우저 SDK — 국내 카드·간편결제 테스트 연동 (cdn.portone.io) -->
 <script src="https://cdn.portone.io/v2/browser-sdk.js" async></script>
-<script src="config.js?v=20261231y"></script>
-<script src="data/items.js?v=20261231y"></script>
-<script src="app.js?v=20261231y"></script>
+<script src="config.js?v=20261231z"></script>
+<script src="data/items.js?v=20261231z"></script>
+<script src="app.js?v=20261231z"></script>
 
 <!-- 주소 검색 — 다음/카카오 우편번호 서비스를 에디터 H 톤의 모달 안에 넣어 보여 줍니다 -->
 <dialog class="postcode-modal" id="postcode-modal" aria-labelledby="postcode-modal-title">

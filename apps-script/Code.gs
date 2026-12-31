@@ -122,14 +122,28 @@ function doPost(e) {
 }
 
 function appendOrder_(data) {
+  /* 숨긴 빈칸(honeypot)이 채워졌으면 봇으로 보고 조용히 접수하지 않습니다 */
+  if (String(data.website || '').trim()) return json_({ ok: true, orderNo: cell_(data.orderNo, 40) });
+
+  /* 같은 연락처로 10분에 5건이 넘으면 잠시 막습니다 */
+  if (!orderAllowed_(data)) return json_({ ok: false, error: 'too_many_requests' });
+
   var sheet = getSheet_(ORDER_SHEET);
   ensureHeader_(sheet, ORDER_HEADERS);
 
   var lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
-    if (data.orderNo && hasValue_(sheet, O.orderNo + 1, data.orderNo)) {
-      return json_({ ok: true, duplicate: true, orderNo: data.orderNo });
+    /* 주문번호는 서버가 확정합니다. 같은 번호가 이미 있으면
+       같은 사람의 재전송일 때만 '이미 접수됨', 다른 사람이면 새 번호를 줍니다. */
+    var existing = data.orderNo ? findOrderRow_(sheet, data.orderNo) : null;
+    if (existing) {
+      if (sameCustomer_(existing.row, data)) {
+        return json_({ ok: true, duplicate: true, orderNo: String(existing.row[O.orderNo] || '') });
+      }
+      data.orderNo = freshOrderNo_(sheet);
+    } else if (!/^EH-\d{8}-\d{4}$/.test(String(data.orderNo || ''))) {
+      data.orderNo = freshOrderNo_(sheet);
     }
 
     var row = [];
@@ -289,6 +303,11 @@ function createStripeCheckout_(data) {
 
   /* 이미 결제가 끝난 주문번호라면 다시 결제하지 않습니다 */
   var existing = findOrderRow_(sheet, orderNo);
+  if (existing && !sameCustomer_(existing.row, data)) {
+    /* 다른 손님의 주문번호와 겹치면 새 번호를 씁니다 (남의 주문을 덮어쓰지 않게) */
+    orderNo = freshOrderNo_(sheet);
+    existing = null;
+  }
   if (existing && String(existing.row[O.depositStatus] || '').indexOf('확인완료') !== -1) {
     return json_({ ok: false, error: 'already_paid', orderNo: orderNo });
   }
@@ -335,6 +354,7 @@ function createStripeCheckout_(data) {
   lock.waitLock(30000);
   try {
     var again = findOrderRow_(sheet, orderNo);
+    if (again && !sameCustomer_(again.row, data)) again = null;
     var row = [];
     row[O.orderedAt] = cell_(data.orderedAt || formatNow_(), 40);
     row[O.orderNo] = orderNo;
@@ -653,7 +673,8 @@ function lookup_(p) {
   }
 
   if (!name) return json_({ ok: false, error: 'name_required' });
-  if (!code && !email && !phone && !date) {
+  /* 이름 + 주문번호·연락처·이메일 중 하나가 꼭 있어야 합니다. 날짜는 더 좁히는 조건으로만 씁니다. */
+  if (!code && !email && !phone) {
     return json_({ ok: false, error: 'identifier_required' });
   }
   if (!lookupAllowed_(name)) {
@@ -754,6 +775,43 @@ function adminOrderJson_(r) {
   };
 }
 
+/* ===== 주문번호 · 주문 도배 방지 ===== */
+/* 오늘 날짜의 아직 안 쓴 주문번호 (EH-YYYYMMDD-NNNN) */
+function freshOrderNo_(sheet) {
+  var ymd = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');
+  var used = {};
+  if (sheet && sheet.getLastRow() >= 2) {
+    var nums = sheet.getRange(2, O.orderNo + 1, sheet.getLastRow() - 1, 1).getValues();
+    for (var i = 0; i < nums.length; i++) used[normOrderNo_(nums[i][0])] = true;
+  }
+  for (var t = 0; t < 200; t++) {
+    var no = 'EH-' + ymd + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+    if (!used[normOrderNo_(no)]) return no;
+  }
+  throw new Error('order_no_exhausted');
+}
+
+/* 시트의 주문 줄과 들어온 주문이 같은 손님인지 — 이름과 연락처 숫자가 모두 같을 때 */
+function sameCustomer_(row, data) {
+  return normName_(row[O.name]) === normName_(data && data.name) &&
+    digits_(row[O.phone]) === digits_(data && data.phone);
+}
+
+/* 같은 연락처(없으면 이름)로 10분에 5건까지만 받습니다 */
+function orderAllowed_(data) {
+  try {
+    var cache = CacheService.getScriptCache();
+    var who = digits_(data && data.phone) || normName_(data && data.name) || 'unknown';
+    var key = 'ord_' + digestHex_(who + '|ord').slice(0, 24);
+    var recent = Number(cache.get(key) || 0);
+    if (recent >= 5) return false;
+    cache.put(key, String(recent + 1), 600);
+    return true;
+  } catch (err) {
+    return true;
+  }
+}
+
 /* 주문번호 비교 — 공백·대소문자 차이를 없앱니다 */
 function normOrderNo_(value) {
   return String(value === undefined || value === null ? '' : value).replace(/\s+/g, '').toLowerCase();
@@ -773,11 +831,9 @@ function findOrders_(name, code, email, phone, date) {
     if (!hit && code && String(r[O.orderNo] || '').replace(/\s+/g, '').toLowerCase() === code) hit = true;
     if (!hit && email && String(r[O.email] || '').trim().toLowerCase() === email) hit = true;
     if (!hit && phone && digits_(r[O.phone]) === phone) hit = true;
-    if (!hit && date) {
-      if (String(r[O.orderedAt] || '').slice(0, 10) === date) hit = true;
-      if (formatDateCell_(r[O.depositDate]) === date) hit = true;
-    }
     if (!hit) continue;
+    if (date && String(r[O.orderedAt] || '').slice(0, 10) !== date &&
+        formatDateCell_(r[O.depositDate]) !== date) continue;
 
     out.push({
       orderNo: String(r[O.orderNo] || ''),
@@ -814,8 +870,8 @@ function findInquiries_(name, code, email, phone, date) {
     }
     if (!hit && email && String(contact).trim().toLowerCase() === email) hit = true;
     if (!hit && phone && digits_(contact) === phone && digits_(contact).length >= 9) hit = true;
-    if (!hit && date && String(r[Q.createdAt] || '').slice(0, 10) === date) hit = true;
     if (!hit) continue;
+    if (date && String(r[Q.createdAt] || '').slice(0, 10) !== date) continue;
 
     var answer = String(r[Q.answer] || '');
     out.push({
@@ -962,7 +1018,7 @@ function lookupAllowed_(name) {
     var byName = Number(cache.get(perName) || 0);
     if (byName >= 20) return false;
     var all = Number(cache.get('lk_all') || 0);
-    if (all >= 400) return false;
+    if (all >= 5000) return false;
     cache.put(perName, String(byName + 1), 600);
     cache.put('lk_all', String(all + 1), 600);
     return true;
